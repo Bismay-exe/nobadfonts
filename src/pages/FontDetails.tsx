@@ -12,6 +12,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Toast } from '@capacitor/toast';
 import FileManager from '../components/fonts/FileManager';
 import { createFontZipPackage, triggerBlobDownload } from '../utils/zipBuilder';
+import { fetchSimilarFonts } from '../utils/similarFonts';
 import {
     FontDetailsNav,
     FontHeroHeader,
@@ -61,34 +62,39 @@ export default function FontDetails() {
 
     // Similar Fonts State
     const [similarFonts, setSimilarFonts] = useState<Font[]>([]);
+    const fontRef = useRef<Font | null>(null);
+    fontRef.current = font;
 
     useEffect(() => {
-        if (!font || !font.category) return;
+        setIsFontLoaded(false);
+        setSimilarFonts([]);
+    }, [id]);
+
+    useEffect(() => {
+        const currentFont = fontRef.current;
+        if (!currentFont) return;
+
+        let isMounted = true;
 
         // Increment Views
         const incrementViews = async () => {
-            const viewedKey = `viewed_${font.id}`;
+            const viewedKey = `viewed_${currentFont.id}`;
             if (sessionStorage.getItem(viewedKey)) return;
 
-            await supabase.rpc('increment_font_views', { font_id: font.id });
+            await supabase.rpc('increment_font_views', { font_id: currentFont.id });
             sessionStorage.setItem(viewedKey, 'true');
         };
         incrementViews();
 
-        const fetchSimilar = async () => {
-            const { data } = await supabase.rpc('search_fonts', {
-                sort_by: 'trending',
-                filter_category: font.category
-            });
-
-            if (data) {
-                const similar = (data as any[])
-                    .filter(f => f.id !== font.id && f.family_role !== 'parent')
-                    .slice(0, 4);
-                setSimilarFonts(similar as Font[]);
+        fetchSimilarFonts(currentFont, 4).then((similar) => {
+            if (isMounted) {
+                setSimilarFonts(similar);
             }
+        });
+
+        return () => {
+            isMounted = false;
         };
-        fetchSimilar();
     }, [font?.id]);
 
     // Load Web Fonts
@@ -543,7 +549,7 @@ export default function FontDetails() {
                 </div>
 
                 {/* 3. Editorial Details & Taxonomy */}
-                <div id="details" className="scroll-mt-24 pt-4 space-y-4">
+                <div id="details" className="scroll-mt-24 pt-14 md:pt-34 space-y-4">
                     {showAdminControls && (
                         <div className="flex items-center justify-between flex-wrap gap-4 pb-2 border-b border-foreground/8">
                             <span className="font-mono text-xs uppercase tracking-widest text-muted">
@@ -593,7 +599,7 @@ export default function FontDetails() {
                 </div>
 
                 {/* 8. Similar Fonts */}
-                <div id="similar" className="hiddenz scroll-mt-24 pb-24">
+                <div id="similar" className="scroll-mt-24 pb-24">
                     <FontSimilarSection similarFonts={similarFonts} />
                 </div>
             </div>

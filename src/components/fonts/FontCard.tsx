@@ -49,20 +49,23 @@ const AutoSizingText = React.memo(
         text,
         fontId,
         isLoaded,
+        hasFailed = false,
         cardWidth,
     }: {
         text: string;
         fontId: string;
         isLoaded: boolean;
+        hasFailed?: boolean;
         cardWidth?: number;
     }) => {
         const containerRef = useRef<HTMLDivElement>(null);
         const textRef = useRef<HTMLDivElement>(null);
+        const isReady = isLoaded || hasFailed;
 
         const calculateFontSize = useCallback(() => {
             const textEl = textRef.current;
 
-            if (!textEl || !measurementCanvas || !isLoaded) return;
+            if (!textEl || !measurementCanvas || !isReady) return;
 
             let width = 0;
             if (cardWidth && cardWidth > 40) {
@@ -75,7 +78,7 @@ const AutoSizingText = React.memo(
             if (width <= 0) return;
 
             const roundedWidth = Math.round(width);
-            const cacheKey = `${fontId}:${text}:${roundedWidth}`;
+            const cacheKey = `${isLoaded ? fontId : 'fallback'}:${text}:${roundedWidth}`;
             const cached = fontSizeCache.get(cacheKey);
             if (cached) {
                 textEl.style.fontSize = `${cached}px`;
@@ -87,7 +90,9 @@ const AutoSizingText = React.memo(
 
             const base = 100;
 
-            ctx.font = `${base}px font-${fontId}, sans-serif`;
+            ctx.font = isLoaded
+                ? `${base}px 'font-${fontId}', sans-serif`
+                : `${base}px sans-serif`;
 
             const words = text.split(/\s+/);
 
@@ -106,7 +111,7 @@ const AutoSizingText = React.memo(
             fontSizeCache.set(cacheKey, fontSize);
 
             textEl.style.fontSize = `${fontSize}px`;
-        }, [text, fontId, isLoaded, cardWidth]);
+        }, [text, fontId, isLoaded, isReady, cardWidth]);
 
         useEffect(() => {
             calculateFontSize();
@@ -135,8 +140,8 @@ const AutoSizingText = React.memo(
                     className="max-w-full text-card-foreground text-center leading-tight transition-opacity duration-300 m-0 flex flex-col items-center justify-center py-2"
                     style={{
                         fontFamily: isLoaded ? `'font-${fontId}'` : "sans-serif",
-                        opacity: isLoaded ? 1 : 0,
-                        minHeight: isLoaded ? "auto" : "200px",
+                        opacity: isReady ? 1 : 0,
+                        minHeight: isReady ? "auto" : "200px",
                     }}
                 >
                     {text.split(/\s+/).map((word, i) => (
@@ -173,6 +178,7 @@ function FontCard({
     const [isFontLoaded, setIsFontLoaded] = useState(() =>
         font ? loadedFontsCache.has(font.id) : false,
     );
+    const [hasFontFailed, setHasFontFailed] = useState(false);
     const [localIsFavorited, setLocalIsFavorited] = useState(
         () => propIsFavorited ?? false,
     );
@@ -274,7 +280,15 @@ function FontCard({
     }, [font]);
 
     useEffect(() => {
-        if (!fontSource) return;
+        setHasFontFailed(false);
+        if (!fontSource) {
+            setHasFontFailed(true);
+            return;
+        }
+        if (loadedFontsCache.has(font.id)) {
+            setIsFontLoaded(true);
+            return;
+        }
 
         let isMounted = true;
         const { url, format } = fontSource;
@@ -293,6 +307,7 @@ function FontCard({
             .catch((err) => {
                 if (!isMounted) return;
                 console.error(`Failed to load font ${font.name}:`, err);
+                setHasFontFailed(true);
             });
 
         return () => {
@@ -396,7 +411,7 @@ function FontCard({
                                     className={`w-full h-full bg-foreground/5 rounded-4xl flex items-center justify-center transition-all duration-300 ease-in-out min-h-40
                                     ${isExpanded ? "p-0" : "p-0"}`}
                                 >
-                                    <div className="border border-foreground/10 rounded-4xl overflow-hidden">
+                                    <div className="w-full border border-foreground/10 rounded-4xl overflow-hidden">
                                         <img
                                             src={font.preview_image_url || font.gallery_images?.[0]}
                                             alt={`${font.name} font preview specimen`}
@@ -412,6 +427,7 @@ function FontCard({
                                         text={customText || font.name}
                                         fontId={font.id}
                                         isLoaded={isFontLoaded}
+                                        hasFailed={hasFontFailed}
                                         cardWidth={cardWidth}
                                     />
                                 </div>
@@ -532,85 +548,71 @@ function FontCard({
                         </div>
 
                         {/* Expanded Content Section */}
-                        <div className={`${isExpanded ? 'translate-y-0' : '-ztranslate-y-full h-0'}  transition-all duration-300 ease-in-out relative z-99`}
-                        // initial={false}
-                        // style={{
-                        // height: isExpanded ? "auto" : 0,
-                        // opacity: isExpanded ? 1 : 0,
-                        // overflow: "hidden",
-                        // y: isExpanded ? 0 : -10,
-                        // }}
-                        // transition={{ duration: 0.25 }}
+                        <div
+                            aria-hidden={!isExpanded}
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out relative z-20 ${isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'}`}
                         >
-                            <div className="w-full px-2 pb-4 pt-2 flex flex-col gap-3 overflow-hidden">
-                                <div className="w-full h-full">
-                                    <div className="flex justify-between items-start gap-4">
-                                        <div className="flex flex-col">
-                                            <h1 className="text-2xl font-bold tracking-tight mb-0.5 group/title">
-                                                {font.name}
-                                            </h1>
-                                            <p className="text-sm text-muted tracking-wide">
-                                                by{" "}
+                            <div className="overflow-hidden min-h-0">
+                                <div className="w-full px-2 pb-4 pt-2 flex flex-col gap-3">
+                                    <div className="w-full h-full">
+                                        <div className="flex justify-between items-start gap-4">
+                                            <div className="flex flex-col">
+                                                <h1 className="text-2xl font-bold tracking-tight mb-0.5 group/title">
+                                                    {font.name}
+                                                </h1>
+                                                <p className="text-sm text-muted tracking-wide">
+                                                    by{" "}
+                                                    <Link
+                                                        to={`/designers/${encodeURIComponent((font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || '')}`}
+                                                        onClick={(e) => e.stopPropagation()}
+                                                        className="text-foreground hover:underline decoration-1 underline-offset-4 font-medium"
+                                                    >
+                                                        {(font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || 'Unknown'}
+                                                    </Link>
+                                                </p>
+                                            </div>
+
+                                            {/* View Font Button */}
+                                            <div className={`group/arrow relative flex justify-end items-center gap-0`}>
                                                 <Link
-                                                    to={`/designers/${encodeURIComponent((font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || '')}`}
-                                                    className="text-foreground hover:underline decoration-1 underline-offset-4 font-medium"
+                                                    to={`/fonts/${font.slug || font.id}`}
+                                                    aria-label={`View ${font.name} font details and specimen`}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                    }}
+                                                    className={`group-hover/arrow:-translate-x-1z rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 w-15z pl-3 pr-1 group-hover/arrow:pr-3 rounded-l-2xl pointer-events-auto cursor-pointer`}
                                                 >
-                                                    {(font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || 'Unknown'}
+                                                    View
                                                 </Link>
-                                            </p>
+                                                <Link
+                                                    to={`/fonts/${font.slug || font.id}`}
+                                                    aria-label={`View ${font.name} font details and specimen`}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                    }}
+                                                    className={`zgroup-hover/arrow:pl-2 flex justify-center items-center text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 group-hover/arrow:rounded-l-2xl w-8z pl-1 pr-3 group-hover/arrow:pl-3 rounded-l-none rounded-r-2xl pointer-events-auto cursor-pointer`}
+                                                >
+                                                    <svg className="group-hover/arrow:rotate-45 transition-transform duration-300 ease-in-out" width="12" height="12" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
+                                                    </svg>
+                                                </Link>
+                                            </div>
                                         </div>
-
-                                        {/* View Font Button */}
-                                        <div className={`group/arrow relative flex justify-end items-center gap-0`}>
-                                            <Link
-                                                to={`/fonts/${font.slug || font.id}`}
-                                                aria-label={`View ${font.name} font details and specimen`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                }}
-                                                className={`group-hover/arrow:-translate-x-1z rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 w-15z pl-3 pr-1 group-hover/arrow:pr-3 rounded-l-2xl pointer-events-auto cursor-pointer`}
-                                            >
-                                                View
-                                            </Link>
-                                            <Link
-                                                to={`/fonts/${font.slug || font.id}`}
-                                                aria-label={`View ${font.name} font details and specimen`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                }}
-                                                className={`zgroup-hover/arrow:pl-2 flex justify-center items-center text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 group-hover/arrow:rounded-l-2xl w-8z pl-1 pr-3 group-hover/arrow:pl-3 rounded-l-none rounded-r-2xl pointer-events-auto cursor-pointer`}
-                                            >
-                                                <svg className="group-hover/arrow:rotate-45 transition-transform duration-300 ease-in-out" width="12" height="12" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                        {/* <Link
-                                            to={`/fonts/${font.slug || font.id}`}
-                                            aria-label={`View ${font.name} font details and specimen`}
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                            }}
-                                            className={`flex justify-center items-center gap-1 text-muted hover:text-foreground transition-all duration-300 ease-in-out py-2 px-3 rounded-full pointer-events-auto cursor-pointer hover:rotate-45`}
-                                        >
-                                            <svg width="20" height="20" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
-                                            </svg>
-                                        </Link> */}
                                     </div>
-                                </div>
 
-                                {/* Bottom Row: Tags */}
-                                <div className={`flex flex-wrap gap-1.5 mt-1`}>
-                                    {displayTags.map((tag, i) => (
-                                        <Link
-                                            key={i}
-                                            to={`?categories=${tag}`}
-                                            className="bg-card-background /10 text-foreground/40 hover:bg-foreground/90 hover:text-background text-[10px] md:text-[12px] px-2.5 py-1.5 rounded-full tracking-wide font-normal font- zuppercase transition-colors duration-300 ease-in-out"
-                                        >
-                                            {tag}
-                                        </Link>
-                                    ))}
+                                    {/* Bottom Row: Tags */}
+                                    <div className={`flex flex-wrap gap-1.5 mt-1`}>
+                                        {displayTags.map((tag, i) => (
+                                            <Link
+                                                key={i}
+                                                to={`/fonts?categories=${encodeURIComponent(tag)}`}
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="bg-card-background /10 text-foreground/40 hover:bg-foreground/90 hover:text-background text-[10px] md:text-[12px] px-2.5 py-1.5 rounded-full tracking-wide font-normal font- zuppercase transition-colors duration-300 ease-in-out"
+                                            >
+                                                {tag}
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </div>
