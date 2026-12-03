@@ -1,4 +1,4 @@
-import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save } from 'lucide-react';
+import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Toast } from '@capacitor/toast';
@@ -32,6 +32,25 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
     const [showUrlInput, setShowUrlInput] = useState(false);
     const [urlInput, setUrlInput] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [editUrl, setEditUrl] = useState('');
+
+    // Only links hosted outside our storage can be edited.
+    const isExternalLink = (item: GalleryItem) =>
+        item.type === 'url' && !item.url.includes('/storage/v1/object/public/fonts/');
+
+    const handleApplyEdit = () => {
+        const next = editUrl.trim();
+        const current = galleryState.find(item => item.id === editingId);
+        if (current && next !== current.url) {
+            if (!/^https?:\/\/\S+$/i.test(next)) {
+                Toast.show({ text: 'Enter a full http(s) image link.', duration: 'short' });
+                return;
+            }
+            setGalleryState(prev => prev.map(item => item.id === editingId ? { ...item, url: next, size: 0 } : item));
+        }
+        setEditingId(null);
+    };
 
     const handleRemoveGalleryItem = (index: number) => {
         setGalleryState(prev => prev.filter((_, i) => i !== index));
@@ -80,6 +99,10 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
 
     const handleSaveGallery = async () => {
         if (!font || !user) return;
+        if (editingId) {
+            await Toast.show({ text: 'Apply or cancel the link you are editing first.', duration: 'short' });
+            return;
+        }
         if (!confirm('Save changes to gallery?')) return;
 
         setIsSaving(true);
@@ -202,12 +225,45 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                             >
                                 <Trash2 size={14} />
                             </button>
+                            {isExternalLink(item) && (
+                                <button
+                                    onClick={() => { setEditingId(item.id); setEditUrl(item.url); }}
+                                    className="flex items-center gap-1 px-2 py-1 text-[10px] font-bold bg-muted text-foreground rounded-full hover:opacity-80"
+                                >
+                                    <Pencil size={10} /> Edit link
+                                </button>
+                            )}
                             {index === 0 && (
                                 <span className="absolute top-2 left-2 bg-accent text-background text-[10px] font-bold px-2 py-0.5 rounded-full">
                                     PREVIEW
                                 </span>
                             )}
                         </div>
+
+                        {editingId === item.id && (
+                            <div className="absolute inset-0 z-10 bg-background flex flex-col justify-center gap-2 p-2">
+                                <input
+                                    type="url"
+                                    value={editUrl}
+                                    onChange={e => setEditUrl(e.target.value)}
+                                    onKeyDown={e => {
+                                        if (e.key === 'Enter') handleApplyEdit();
+                                        if (e.key === 'Escape') setEditingId(null);
+                                    }}
+                                    aria-label="Image link"
+                                    className="w-full bg-background border border-foreground/20 rounded-lg px-2 py-1 text-xs text-foreground focus:outline-none focus:border-accent"
+                                    autoFocus
+                                />
+                                <div className="flex justify-center gap-2">
+                                    <button onClick={handleApplyEdit} aria-label="Apply link" className="bg-accent text-background p-1.5 rounded-lg">
+                                        <Check size={12} />
+                                    </button>
+                                    <button onClick={() => setEditingId(null)} aria-label="Cancel link edit" className="bg-muted text-foreground p-1.5 rounded-lg">
+                                        <X size={12} />
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                     </div>
                 ))}
 

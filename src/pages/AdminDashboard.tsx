@@ -13,6 +13,7 @@ import AnalyticsSection from '../components/admin/AnalyticsSection';
 import FontResearchPanel from '../components/admin/FontResearchPanel';
 import GitHubDiscoveryTab from '../components/admin/github/GitHubDiscoveryTab';
 import ProcessingQueueTab from '../components/admin/ProcessingQueueTab';
+import ImageSyncTab from '../components/admin/ImageSyncTab';
 import SEO from '../components/shared/SEO';
 
 type FontResearchRow = Database['public']['Tables']['font_research']['Row'];
@@ -24,7 +25,7 @@ type FontRow = Database['public']['Tables']['fonts']['Row'];
 
 export default function AdminDashboard() {
     const { user, profile, loading: authLoading } = useAuth();
-    const [activeTab, setActiveTab] = useState<'requests' | 'users' | 'files' | 'curation' | 'analytics' | 'research' | 'github' | 'queue'>('requests');
+    const [activeTab, setActiveTab] = useState<'requests' | 'users' | 'files' | 'curation' | 'analytics' | 'research' | 'github' | 'queue' | 'images'>('requests');
     const [pendingQueueCount, setPendingQueueCount] = useState<number>(0);
 
     // State for Requests
@@ -477,6 +478,17 @@ export default function AdminDashboard() {
                                 {pendingQueueCount}
                             </span>
                         )}
+                    </motion.button>
+                    <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        onClick={async () => {
+                            await Haptics.impact({ style: ImpactStyle.Light });
+                            setActiveTab('images');
+                        }}
+                        className={`px-6 py-2 rounded-full font-bold border-2 border-foreground/15 transition-all ${activeTab === 'images' ? 'bg-accent text-black shadow-[4px_4px_0px_0px_rgba(var(--color-foreground),1)]' : 'bg-card-background text-foreground hover:border-accent'
+                            }`}
+                    >
+                        Image Sync
                     </motion.button>
                 </div>
             </div>
@@ -1026,6 +1038,8 @@ export default function AdminDashboard() {
                                 <GitHubDiscoveryTab />
                             </div>
                         )}
+
+                        {activeTab === 'images' && <ImageSyncTab />}
 
                         {activeTab === 'queue' && (
                             <ProcessingQueueTab onPendingCountChange={setPendingQueueCount} />

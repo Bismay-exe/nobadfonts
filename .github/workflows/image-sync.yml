@@ -1,0 +1,60 @@
+name: Image Sync
+
+# Copies externally linked gallery images into Supabase Storage.
+# Results appear on the website under /admin -> Image Sync.
+
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST daily
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only list what would be downloaded'
+        type: boolean
+        default: true
+      limit:
+        description: 'Maximum number of fonts (0 = all)'
+        type: string
+        default: '3'
+      font_id:
+        description: 'Optional: only this font id'
+        type: string
+        required: false
+      skip_hosts:
+        description: 'Optional: comma-separated hosts to leave as links'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test the sync scripts
+        run: node --test scripts/image-sync/sync.test.js
+
+      - name: Sync images
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IMAGE_SYNC_DRY_RUN: ${{ inputs.dry_run }}
+          IMAGE_SYNC_LIMIT: ${{ inputs.limit }}
+          IMAGE_SYNC_FONT_ID: ${{ inputs.font_id }}
+          IMAGE_SYNC_SKIP_HOSTS: ${{ inputs.skip_hosts || vars.IMAGE_SYNC_SKIP_HOSTS }}
+        run: node scripts/image-sync/index.js
