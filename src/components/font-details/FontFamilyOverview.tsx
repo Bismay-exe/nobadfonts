@@ -21,7 +21,7 @@ export default function FontFamilyOverview({ font }: { font: Font }) {
   const subfamilies = sortSubfamilies(font.subfamilies || []);
 
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-background">
+    <main className="min-h-screen bg-background text-foreground selection:bg-selection-bg selection:text-selection-text">
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-24 md:px-8 md:pt-32">
         <Link
           to="/fonts"

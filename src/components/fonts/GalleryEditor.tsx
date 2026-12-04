@@ -1,5 +1,5 @@
-import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save } from 'lucide-react';
-import { useState } from 'react';
+import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save, GripVertical } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Toast } from '@capacitor/toast';
 
@@ -32,6 +32,84 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
     const [showUrlInput, setShowUrlInput] = useState(false);
     const [urlInput, setUrlInput] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+    const [draggedId, setDraggedId] = useState<string | null>(null);
+    const dragSessionRef = useRef<{
+        id: string;
+        startX: number;
+        startY: number;
+        active: boolean;
+    } | null>(null);
+
+    useEffect(() => {
+        const handlePointerMove = (e: PointerEvent) => {
+            const session = dragSessionRef.current;
+            if (!session) return;
+
+            if (!session.active) {
+                const distance = Math.hypot(e.clientX - session.startX, e.clientY - session.startY);
+                if (distance < 5) return;
+                session.active = true;
+                setDraggedId(session.id);
+            }
+
+            const elements = document.elementsFromPoint(e.clientX, e.clientY);
+            const targetCard = elements
+                .map(el => el.closest('[data-gallery-id]'))
+                .find((el): el is HTMLElement => el !== null);
+            const targetId = targetCard?.getAttribute('data-gallery-id');
+
+            if (!targetId || targetId === session.id) return;
+
+            setGalleryState(prev => {
+                const fromIndex = prev.findIndex(item => item.id === session.id);
+                const toIndex = prev.findIndex(item => item.id === targetId);
+                if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return prev;
+
+                const next = [...prev];
+                const [moved] = next.splice(fromIndex, 1);
+                next.splice(toIndex, 0, moved);
+                return next;
+            });
+        };
+
+        const endDrag = () => {
+            if (!dragSessionRef.current) return;
+            dragSessionRef.current = null;
+            setDraggedId(null);
+        };
+
+        window.addEventListener('pointermove', handlePointerMove);
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        return () => {
+            window.removeEventListener('pointermove', handlePointerMove);
+            window.removeEventListener('pointerup', endDrag);
+            window.removeEventListener('pointercancel', endDrag);
+        };
+    }, []);
+
+    const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>, itemId: string) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        const target = e.target as HTMLElement;
+        const fromHandle = Boolean(target.closest('[data-drag-handle]'));
+
+        // On touch devices, require the dedicated handle so page scrolling still works.
+        if (e.pointerType === 'touch' && !fromHandle) return;
+
+        if (!fromHandle && target.closest('button, input, a, label')) return;
+
+        if (fromHandle) {
+            e.preventDefault();
+        }
+
+        dragSessionRef.current = {
+            id: itemId,
+            startX: e.clientX,
+            startY: e.clientY,
+            active: false,
+        };
+    };
 
     const handleRemoveGalleryItem = (index: number) => {
         setGalleryState(prev => prev.filter((_, i) => i !== index));
@@ -174,42 +252,85 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-6">
-                {galleryState.map((item, index) => (
-                    <div key={item.id} className="relative group aspect-square bg-black rounded-xl border border-white/10 overflow-hidden">
-                        <img src={item.url} alt={`Gallery specimen preview ${index + 1}`} className="w-full h-full object-cover" />
+            <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-6 ${draggedId ? 'select-none' : ''}`}>
+                {galleryState.map((item, index) => {
+                    const isDragging = draggedId === item.id;
+                    return (
+                        <div
+                            key={item.id}
+                            data-gallery-id={item.id}
+                            onPointerDown={(e) => handleCardPointerDown(e, item.id)}
+                            className={`relative group aspect-square bg-black rounded-xl border overflow-hidden transition-transform duration-150 ${isDragging
+                                ? 'border-accent ring-2 ring-accent scale-[0.97] opacity-75 z-10 cursor-grabbing shadow-lg'
+                                : 'border-white/10 cursor-grab'
+                                }`}
+                        >
+                            <img
+                                src={item.url}
+                                alt={`Gallery specimen preview ${index + 1}`}
+                                draggable={false}
+                                className="w-full h-full object-cover pointer-events-none select-none"
+                            />
 
-                        <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
-                            <div className="flex gap-2">
+                            <div className="absolute top-2 left-2 z-10 space-x-1">
+                                <span className="bg-foreground border border-background/50 text-background text-[14px] font-inter font-bold px-2 py-1 rounded-full pointer-events-none">
+                                    {index + 1}
+                                </span>
+
+                                {index === 0 && (
+                                    <span className="bg-foreground border border-background/50 text-background text-[14px] font-inter font-bold px-2 py-1 rounded-full pointer-events-none">
+                                        PREVIEW
+                                    </span>
+                                )}
+                            </div>
+
+                            <div
+                                data-drag-handle
+                                title="Drag to reorder"
+                                aria-label={`Drag to reorder image ${index + 1}`}
+                                className="absolute top-2 right-2 z-10 p-1 rounded-lg bg-background/80 text-foreground/80 border border-foreground/10 touch-none cursor-grab active:cursor-grabbing opacity-80 sm:opacity-60 group-hover:opacity-100 transition-opacity"
+                            >
+                                <GripVertical size={14} />
+                            </div>
+
+                            <div
+                                className={`absolute inset-0 bg-background/80 transition-opacity flex flex-col items-center justify-center gap-2 ${draggedId
+                                    ? 'opacity-0 pointer-events-none'
+                                    : 'opacity-0 group-hover:opacity-100'
+                                    }`}
+                            >
+                                <div className="flex gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleMoveGalleryItem(index, 'left')}
+                                        disabled={index === 0}
+                                        aria-label="Move image left"
+                                        className="p-1.5 bg-muted text-foreground rounded-full hover:opacity-80 disabled:opacity-50"
+                                    >
+                                        <MoveLeft size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleMoveGalleryItem(index, 'right')}
+                                        disabled={index === galleryState.length - 1}
+                                        aria-label="Move image right"
+                                        className="p-1.5 bg-muted text-foreground rounded-full hover:opacity-80 disabled:opacity-50"
+                                    >
+                                        <MoveRight size={14} />
+                                    </button>
+                                </div>
                                 <button
-                                    onClick={() => handleMoveGalleryItem(index, 'left')}
-                                    disabled={index === 0}
-                                    className="p-1.5 bg-muted text-foreground rounded-full hover:opacity-80 disabled:opacity-50"
+                                    type="button"
+                                    onClick={() => handleRemoveGalleryItem(index)}
+                                    aria-label="Remove image"
+                                    className="p-1.5 bg-warning/20 text-warning border border-warning/50 rounded-full hover:bg-warning hover:text-background mt-1 transition-all"
                                 >
-                                    <MoveLeft size={14} />
-                                </button>
-                                <button
-                                    onClick={() => handleMoveGalleryItem(index, 'right')}
-                                    disabled={index === galleryState.length - 1}
-                                    className="p-1.5 bg-muted text-foreground rounded-full hover:opacity-80 disabled:opacity-50"
-                                >
-                                    <MoveRight size={14} />
+                                    <Trash2 size={14} />
                                 </button>
                             </div>
-                            <button
-                                onClick={() => handleRemoveGalleryItem(index)}
-                                className="p-1.5 bg-warning/20 text-warning border border-warning/50 rounded-full hover:bg-warning hover:text-background mt-1 transition-all"
-                            >
-                                <Trash2 size={14} />
-                            </button>
-                            {index === 0 && (
-                                <span className="absolute top-2 left-2 bg-accent text-background text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                    PREVIEW
-                                </span>
-                            )}
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
 
                 <div className="aspect-square flex flex-col gap-2">
                     <label className="flex-1 flex flex-col items-center justify-center border border-dashed border-zinc-700 rounded-xl hover:border-white/50 hover:bg-white/5 cursor-pointer transition-colors duration-300 ease-in-out bg-black/20">
@@ -253,7 +374,7 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                 </div>
             </div>
             <p className="text-xs text-zinc-500 italic text-center mt-4">
-                Tip: The first image will be used as the main preview card.
+                Tip: Drag images to reorder (or use arrows). The first image will be used as the main preview card.
             </p>
         </div>
     );

@@ -393,7 +393,7 @@ export default function FontTester({ font }: FontTesterProps) {
                         autoResize(e.target);
                     }}
                     onFocus={(e) => autoResize(e.target)}
-                    className="w-full bg-transparent resize-none! outline-none! border-none! p-8 md:p-12 overflow-hidden placeholder-muted/50 selection:bg-muted/30"
+                    className="w-full bg-transparent resize-none! outline-none! border-none! p-8 md:p-12 overflow-hidden placeholder-muted/50 selection:bg-selection-bg"
                     style={{
                         fontFamily: `"${fontName}", sans-serif`,
                         fontSize: `${fontSize}px`,

@@ -251,7 +251,7 @@ export const Filters = React.memo(
                                     placeholder="Search fonts..."
                                     value={localQuery}
                                     onChange={(e) => handleQueryChange(e.target.value)}
-                                    className="flex-1 w-0 min-w-40 lg:min-w-64 border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/50 px-2 lg:px-4 h-11 selection:text-accent"
+                                    className="flex-1 w-0 min-w-40 lg:min-w-64 border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/50 px-2 lg:px-4 h-11 selection:text-selection-text"
                                 />
                             </div>
                         </Squircle>

@@ -34,7 +34,7 @@ export default function NotFound() {
                 description="The page or font specimen you are looking for does not exist on NoBadFonts. Explore our curated catalog of free and open-source fonts."
                 noindex
             />
-            <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 selection:bg-foreground selection:text-background">
+            <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 selection:bg-selection-bg selection:text-selection-text">
                 <div className="max-w-2xl w-full text-center space-y-10">
 
                     {/* Visual 404 Specimen */}

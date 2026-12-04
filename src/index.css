@@ -24,6 +24,8 @@ body {
   --color-accent: #ff90e8;
   --color-warning: #ff0000;
   --color-success: #bdf522;
+  --color-selection-bg: #64c6ff36;
+  --color-selection-text: #64C6FF;
   --radius: 0.5rem;
 }
 
@@ -38,6 +40,8 @@ body {
   --color-accent: #ff90e8;
   --color-warning: #ff0000;
   --color-success: #bdf522;
+  --color-selection-bg: #64c6ff56;
+  --color-selection-text: #64C6FF;
 }
 
 [data-theme="darka"] {
@@ -111,6 +115,8 @@ body {
   --color-accent: var(--color-accent);
   --color-warning: var(--color-warning);
   --color-success: var(--color-success);
+  --color-selection-bg: var(--color-selection-bg);
+  --color-selection-text: var(--color-selection-text);
 
   /* Animations */
   --animate-accordion-down: accordion-down 0.2s ease-out;

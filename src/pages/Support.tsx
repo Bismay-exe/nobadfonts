@@ -182,7 +182,7 @@ export default function Support() {
                 title="Support | NoBadFonts"
                 description="Get help with the NoBadFonts browser extension: common questions, backup, accounts and reporting bugs."
             />
-            <div className="min-h-[80vh] px-4 py-16 sm:py-24 selection:bg-foreground selection:text-background">
+            <div className="min-h-[80vh] px-4 py-16 sm:py-24 selection:bg-selection-bg selection:text-selection-text">
                 <div className="mx-auto max-w-3xl space-y-16">
                     <header className="space-y-4 text-center">
                         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-foreground/10 bg-card-background text-foreground">

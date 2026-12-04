@@ -15,7 +15,7 @@ const Hero = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState("");
 
-    const handleSearch = (e:any) => {
+    const handleSearch = (e: any) => {
         e.preventDefault();
 
         const query = searchQuery.trim();
@@ -53,7 +53,7 @@ const Hero = () => {
     }, []);
 
     return (
-        <div ref={containerRef} className="@container zmax-w-480 min-h-screen text-foreground font-mono selection:bg-primary/0 selection:text-foreground overflow-hidden flex flex-col">
+        <div ref={containerRef} className="@container zmax-w-480 min-h-screen text-foreground font-mono selection:bg-selection-bg selection:text-selection-text overflow-hidden flex flex-col">
 
             {/* Main Content */}
             <main className="flex-1 flex flex-col justify-center items-center relative py-14 bg-blackz mt-14 md:mt-18 mx-2 mb-0 md:mb-2"
@@ -160,7 +160,7 @@ const Hero = () => {
                                     className="absolute right-2 top-2 h-10 w-10 bg-foreground text-background rounded-xl flex items-center justify-center group-focus-within:bg-foreground transition-colors duration-300 ease-in-out disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                     </svg>
                                 </button>
                             </form>

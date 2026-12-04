@@ -39,7 +39,7 @@ class ErrorBoundary extends Component<Props, State> {
     public render() {
         if (this.state.hasError) {
             return (
-                <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-6 selection:bg-foreground selection:text-background">
+                <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-6 selection:bg-selection-bg selection:text-selection-text">
                     <div className="max-w-xl w-full bg-card-background border border-border rounded-3xl p-8 md:p-10 shadow-2xl text-center space-y-6">
 
                         {/* Icon Badge */}

@@ -440,7 +440,7 @@ export default function FontDetails() {
         'https://nobadfonts.in/banner/og.png';
 
     return (
-        <div className="min-h-screen bg-background text-foreground relative selection:bg-accent selection:text-background">
+        <div className="min-h-screen bg-background text-foreground relative selection:bg-selection-bg selection:text-selection-text">
             <SEO
                 title={`${font.name} by ${(font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || 'Unknown'}`}
                 description={`Download ${font.name}, a ${font.tags ? font.tags.join(', ') : 'unique'} font${font.designer ? ` by ${font.designer}` : ''}. Free ZIP package includes WOFF2, TTF/OTF, LICENSE.txt, and README.txt on NoBadFonts.`}
