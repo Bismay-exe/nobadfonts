@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { useAuth } from "../../contexts/AuthContext";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { cn } from "../../lib/utils";
-import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, X, Menu, Star, ShieldAlert, LayoutDashboard, Bot, ArrowLeft, Loader2, Share2 } from "lucide-react";
+import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, X, Menu, Star, ShieldAlert, LayoutDashboard, Bot, Loader2, Share2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "../../contexts/ThemeContext";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
