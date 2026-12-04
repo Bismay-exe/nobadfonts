@@ -1,4 +1,4 @@
-import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save, GripVertical } from 'lucide-react';
+import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Save, Pencil, GripVertical } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Toast } from '@capacitor/toast';
@@ -32,6 +32,8 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
     const [showUrlInput, setShowUrlInput] = useState(false);
     const [urlInput, setUrlInput] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [editUrl, setEditUrl] = useState('');
     const [draggedId, setDraggedId] = useState<string | null>(null);
     const dragSessionRef = useRef<{
         id: string;
@@ -39,6 +41,23 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
         startY: number;
         active: boolean;
     } | null>(null);
+
+    // Only links hosted outside our storage can be edited.
+    const isExternalLink = (item: GalleryItem) =>
+        item.type === 'url' && !item.url.includes('/storage/v1/object/public/fonts/');
+
+    const handleApplyEdit = () => {
+        const next = editUrl.trim();
+        const current = galleryState.find(item => item.id === editingId);
+        if (current && next !== current.url) {
+            if (!/^https?:\/\/\S+$/i.test(next)) {
+                Toast.show({ text: 'Enter a full http(s) image link.', duration: 'short' });
+                return;
+            }
+            setGalleryState(prev => prev.map(item => item.id === editingId ? { ...item, url: next, size: 0 } : item));
+        }
+        setEditingId(null);
+    };
 
     useEffect(() => {
         const handlePointerMove = (e: PointerEvent) => {
@@ -89,6 +108,7 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
     }, []);
 
     const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>, itemId: string) => {
+        if (editingId === itemId) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
         const target = e.target as HTMLElement;
@@ -158,6 +178,10 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
 
     const handleSaveGallery = async () => {
         if (!font || !user) return;
+        if (editingId) {
+            await Toast.show({ text: 'Apply or cancel the link you are editing first.', duration: 'short' });
+            return;
+        }
         if (!confirm('Save changes to gallery?')) return;
 
         setIsSaving(true);
@@ -236,6 +260,7 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                 <h3 className="font-bold text-xl text-foreground">Edit Gallery Images</h3>
                 <div className="flex gap-2">
                     <button
+                        type="button"
                         onClick={onClose}
                         className="px-4 py-2 text-sm font-bold text-muted hover:text-foreground"
                         disabled={isSaving}
@@ -243,6 +268,7 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                         Cancel
                     </button>
                     <button
+                        type="button"
                         onClick={handleSaveGallery}
                         disabled={isSaving}
                         className="flex items-center gap-2 px-6 py-2 bg-accent text-background rounded-full font-bold text-sm hover:scale-105 transition-transform disabled:opacity-50"
@@ -272,17 +298,11 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                                 className="w-full h-full object-cover pointer-events-none select-none"
                             />
 
-                            <div className="absolute top-2 left-2 z-10 space-x-1">
-                                <span className="bg-foreground border border-background/50 text-background text-[14px] font-inter font-bold px-2 py-1 rounded-full pointer-events-none">
-                                    {index + 1}
+                            {index === 0 && (
+                                <span className="absolute top-2 left-2 z-10 bg-accent text-background text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">
+                                    PREVIEW
                                 </span>
-
-                                {index === 0 && (
-                                    <span className="bg-foreground border border-background/50 text-background text-[14px] font-inter font-bold px-2 py-1 rounded-full pointer-events-none">
-                                        PREVIEW
-                                    </span>
-                                )}
-                            </div>
+                            )}
 
                             <div
                                 data-drag-handle
@@ -327,7 +347,41 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                                 >
                                     <Trash2 size={14} />
                                 </button>
+                                {isExternalLink(item) && (
+                                    <button
+                                        type="button"
+                                        onClick={() => { setEditingId(item.id); setEditUrl(item.url); }}
+                                        className="flex items-center gap-1 px-2 py-1 text-[10px] font-bold bg-muted text-foreground rounded-full hover:opacity-80"
+                                    >
+                                        <Pencil size={10} /> Edit link
+                                    </button>
+                                )}
                             </div>
+
+                            {editingId === item.id && (
+                                <div className="absolute inset-0 z-20 bg-background flex flex-col justify-center gap-2 p-2">
+                                    <input
+                                        type="url"
+                                        value={editUrl}
+                                        onChange={e => setEditUrl(e.target.value)}
+                                        onKeyDown={e => {
+                                            if (e.key === 'Enter') handleApplyEdit();
+                                            if (e.key === 'Escape') setEditingId(null);
+                                        }}
+                                        aria-label="Image link"
+                                        className="w-full bg-background border border-foreground/20 rounded-lg px-2 py-1 text-xs text-foreground focus:outline-none focus:border-accent"
+                                        autoFocus
+                                    />
+                                    <div className="flex justify-center gap-2">
+                                        <button type="button" onClick={handleApplyEdit} aria-label="Apply link" className="bg-accent text-background p-1.5 rounded-lg">
+                                            <Check size={12} />
+                                        </button>
+                                        <button type="button" onClick={() => setEditingId(null)} aria-label="Cancel link edit" className="bg-muted text-foreground p-1.5 rounded-lg">
+                                            <X size={12} />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     );
                 })}
@@ -356,15 +410,16 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
                                 autoFocus
                                 onKeyDown={e => e.key === 'Enter' && handleAddGalleryUrl()}
                             />
-                            <button onClick={handleAddGalleryUrl} className="bg-accent text-background px-2 rounded-lg hover:opacity-80">
+                            <button type="button" onClick={handleAddGalleryUrl} className="bg-accent text-background px-2 rounded-lg hover:opacity-80">
                                 <Check size={12} />
                             </button>
-                            <button onClick={() => setShowUrlInput(false)} className="bg-muted text-foreground px-2 rounded-lg hover:opacity-80">
+                            <button type="button" onClick={() => setShowUrlInput(false)} className="bg-muted text-foreground px-2 rounded-lg hover:opacity-80">
                                 <X size={12} />
                             </button>
                         </div>
                     ) : (
                         <button
+                            type="button"
                             onClick={() => setShowUrlInput(true)}
                             className="h-8 flex items-center justify-center gap-1 border border-dashed border-zinc-700 rounded-xl hover:border-white/50 hover:bg-white/5 transition-colors duration-300 ease-in-out bg-black/20 text-xs font-bold text-zinc-500"
                         >
