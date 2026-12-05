@@ -5,6 +5,8 @@ import {
     Pencil,
     X,
     ChevronDown,
+    LayoutGrid,
+    List,
 } from "lucide-react";
 import type { FontFilterParams } from "../../types/font";
 import React, { useState, useRef, useEffect } from "react";
@@ -16,6 +18,8 @@ interface FiltersProps {
     onChange: (filters: FontFilterParams) => void;
     viewMode?: "font" | "image";
     onViewModeChange?: (mode: "font" | "image") => void;
+    layoutMode?: "masonry" | "list";
+    onLayoutModeChange?: (mode: "masonry" | "list") => void;
     showExpandToggle?: boolean;
     allExpanded?: boolean;
     onToggleAll?: () => void;
@@ -131,6 +135,8 @@ export const Filters = React.memo(
         onChange,
         viewMode,
         onViewModeChange,
+        layoutMode = "masonry",
+        onLayoutModeChange,
         showExpandToggle,
         allExpanded,
         onToggleAll,
@@ -391,21 +397,37 @@ export const Filters = React.memo(
                                                 </g>
                                             </svg>
                                         </Squircle>
-
                                         {/* Separator & Expand Toggle */}
                                         {showExpandToggle && onToggleAll && (
                                             <>
-                                                <div className="w-px h-6 bg-card-foreground mx-1"></div>
+                                                <div
+                                                    className={`w-px h-6 bg-card-foreground mx-1 ${layoutMode === "list" ? "hidden md:block" : ""
+                                                        }`}
+                                                ></div>
                                                 <Squircle
                                                     radius={40}
-                                                    onClick={async () => {
-                                                        closeAllPanels();
-                                                        await Haptics.impact({ style: ImpactStyle.Medium });
-                                                        window.scrollTo({ top: 0, behavior: "smooth" });
-                                                        onToggleAll();
-                                                    }}
-                                                    className="h-9 w-9 flex justify-center items-center text-background hover:text-background hover:bg-card-foreground transition-all duration-300 active:scale-80 select-none"
-                                                    title={allExpanded ? "Collapse All" : "Expand All"}
+                                                    onClick={
+                                                        layoutMode === "list"
+                                                            ? undefined
+                                                            : async () => {
+                                                                closeAllPanels();
+                                                                await Haptics.impact({ style: ImpactStyle.Medium });
+                                                                window.scrollTo({ top: 0, behavior: "smooth" });
+                                                                onToggleAll();
+                                                            }
+                                                    }
+                                                    aria-disabled={layoutMode === "list"}
+                                                    className={`h-9 w-9 justify-center items-center transition-all duration-300 select-none ${layoutMode === "list"
+                                                            ? "hidden md:flex text-background/35 cursor-not-allowed"
+                                                            : "flex text-background hover:text-background hover:bg-card-foreground active:scale-80 cursor-pointer"
+                                                        }`}
+                                                    title={
+                                                        layoutMode === "list"
+                                                            ? "Expand/Collapse disabled in list view"
+                                                            : allExpanded
+                                                                ? "Collapse All"
+                                                                : "Expand All"
+                                                    }
                                                 >
                                                     {allExpanded ? (
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16">
@@ -423,6 +445,50 @@ export const Filters = React.memo(
                                 </Squircle>
                             </>
                         )}
+
+                        {/* 7. Layout Toggle Group */}
+                        <Squircle
+                            radius={40}
+                            className="bg-background/15"
+                        >
+                            <div className="flex justify-center items-center h-10 xl:h-11 py-1 px-1">
+                                {/* Separator & Layout Mode (Masonry vs List) */}
+                                {onLayoutModeChange && (
+                                    <>
+                                        <Squircle
+                                            radius={40}
+                                            onClick={async () => {
+                                                closeAllPanels();
+                                                await Haptics.impact({ style: ImpactStyle.Light });
+                                                onLayoutModeChange("masonry");
+                                            }}
+                                            className={`h-9 w-9 flex justify-center items-center transition-all duration-300 select-none cursor-pointer ${layoutMode === "masonry"
+                                                ? "bg-background text-foreground shadow-sm"
+                                                : "text-background hover:text-background hover:bg-card-foreground"
+                                                }`}
+                                            title="Masonry View"
+                                        >
+                                            <LayoutGrid size={18} strokeWidth={2.2} />
+                                        </Squircle>
+                                        <Squircle
+                                            radius={40}
+                                            onClick={async () => {
+                                                closeAllPanels();
+                                                await Haptics.impact({ style: ImpactStyle.Light });
+                                                onLayoutModeChange("list");
+                                            }}
+                                            className={`h-9 w-9 flex justify-center items-center transition-all duration-300 select-none cursor-pointer ${layoutMode === "list"
+                                                ? "bg-background text-foreground shadow-sm"
+                                                : "text-background hover:text-background hover:bg-card-foreground"
+                                                }`}
+                                            title="Specimen List View"
+                                        >
+                                            <List size={18} strokeWidth={2.2} />
+                                        </Squircle>
+                                    </>
+                                )}
+                            </div>
+                        </Squircle>
                     </div>
                 </Squircle>
 

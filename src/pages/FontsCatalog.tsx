@@ -5,6 +5,7 @@ import { useViewMode } from '../hooks/useViewMode';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { Filters } from '../components/fonts/Filters';
 import FontCard from '../components/fonts/FontCard';
+import FontSpecimen from '../components/fonts/FontSpecimen';
 import EmptyState from '../components/shared/EmptyState';
 import { useFonts } from '../hooks/useFonts';
 import type { FontFilterParams } from '../types/font';
@@ -50,6 +51,7 @@ export default function FontsCatalog() {
     }, [setSearchParams]);
 
     const [viewMode, setViewMode] = useViewMode();
+    const [layoutMode, setLayoutMode] = useState<'masonry' | 'list'>('masonry');
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
     const [globalExpanded, setGlobalExpanded] = useState(true);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
@@ -226,7 +228,7 @@ export default function FontsCatalog() {
                 keywords={['free fonts', 'font catalog', 'typography', ...activeCategories]}
                 schema={catalogSchema}
             />
-            <div className="relative px-4 pt-0 md:pt-6 w-full">
+            <div className={`${layoutMode === 'list' ? 'px-0' : 'px-0'}  relative pt-0 md:pt-6 w-full`}>
                 {/* Header */}
                 <div className="mb-10 text-center px-4 sm:px-8 relative z-30">
                     <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-foreground/85 mb-4">Catalog</h1>
@@ -242,6 +244,8 @@ export default function FontsCatalog() {
                         onChange={handleFiltersChange}
                         viewMode={viewMode}
                         onViewModeChange={setViewMode}
+                        layoutMode={layoutMode}
+                        onLayoutModeChange={setLayoutMode}
                         showExpandToggle={true} // Enable on all screens
                         allExpanded={globalExpanded}
                         onToggleAll={() => {
@@ -294,17 +298,32 @@ export default function FontsCatalog() {
                         </div>
                     ) : fonts.length > 0 ? (
                         <>
-                            <div className={`masonic-grid select-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
-                                <Masonry
-                                    items={items}
-                                    itemKey={(data) => data.id}
-                                    columnCount={columns}
-                                    columnGutter={16}
-                                    itemHeightEstimate={280}
-                                    overscanBy={3}
-                                    render={MasonryCard}
-                                />
-                            </div>
+                            {layoutMode === 'list' ? (
+                                <div className={`${viewMode == "image" ? 'space-y-5' : ''} border-t border-foreground/10`}>
+                                    {items.map((item) => (
+                                        <FontSpecimen
+                                            key={item.id}
+                                            font={item}
+                                            viewMode={item.viewMode}
+                                            customText={item.customText}
+                                            isFavorited={item.isFavorited}
+                                            onFavoriteChange={item.onFavoriteChange}
+                                        />
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className={`masonic-grid select-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
+                                    <Masonry
+                                        items={items}
+                                        itemKey={(data) => data.id}
+                                        columnCount={columns}
+                                        columnGutter={16}
+                                        itemHeightEstimate={280}
+                                        overscanBy={3}
+                                        render={MasonryCard}
+                                    />
+                                </div>
+                            )}
                             {/* Invisible div that triggers intersection observer when user scrolls near the bottom */}
                             <div ref={bottomRef} className="h-1 w-full" />
                         </>

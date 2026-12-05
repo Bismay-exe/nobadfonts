@@ -40,6 +40,8 @@ const Onboarding = React.lazy(() => import('./pages/Onboarding'));
 const UserBoards = React.lazy(() => import('./pages/boards/UserBoards'));
 const BoardDetail = React.lazy(() => import('./pages/boards/BoardDetail'));
 const BoardShare = React.lazy(() => import('./pages/boards/BoardShare'));
+const CuratedBoards = React.lazy(() => import('./pages/boards/CuratedBoards'));
+const CuratedBoardDetail = React.lazy(() => import('./pages/boards/CuratedBoardDetail'));
 const DocsLayout = React.lazy(() => import('./components/layout/DocsLayout').then(m => ({ default: m.DocsLayout })));
 const DocRenderer = React.lazy(() => import('./pages/docs/DocRenderer'));
 const Moods = React.lazy(() => import('./pages/Moods'));
@@ -156,6 +158,8 @@ function AppContent() {
                     <Route index element={<Home />} />
                     <Route path="fonts" element={<FontsCatalog />} />
                     <Route path="pairing" element={<FontPairing />} />
+                    <Route path="boards" element={<CuratedBoards />} />
+                    <Route path="boards/:slug" element={<CuratedBoardDetail />} />
                     <Route path="upload" element={<Upload />} />
                     {/* Own profile routes */}
                     <Route path="@me" element={<Profile />} />
