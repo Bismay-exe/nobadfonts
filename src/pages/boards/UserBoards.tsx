@@ -7,6 +7,7 @@ import { useBoards, type Board } from '../../hooks/useBoards';
 import { useSavedBoards } from '../../hooks/useSavedBoards';
 import BoardCard from '../../components/boards/BoardCard2';
 import { Bookmark } from 'lucide-react';
+import NotFound from '../NotFound';
 
 interface UserProfile {
   id: string;
@@ -210,14 +211,7 @@ export default function UserBoards() {
   }
 
   if (notFound || !ownerProfile) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground">
-        <p className="text-5xl mb-4">🔍</p>
-        <h1 className="text-2xl font-black mb-2">User not found</h1>
-        <p className="text-muted mb-6">No user with username <strong>@{username}</strong> exists.</p>
-        <Link to="/" className="text-accent hover:underline text-sm font-semibold">← Back to home</Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   // Saved boards as Board objects (for non-owners we hide saved tab)

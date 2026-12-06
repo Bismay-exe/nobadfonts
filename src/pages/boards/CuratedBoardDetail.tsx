@@ -33,6 +33,7 @@ import {
 import { useAdminControls } from '../../hooks/useAdminControls';
 import { useAuth } from '../../contexts/AuthContext';
 import { useViewMode } from '../../hooks/useViewMode';
+import NotFound from '../NotFound';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import { supabase } from '../../lib/supabase';
 import type { Font, FontFilterParams } from '../../types/font';
@@ -469,26 +470,7 @@ export default function CuratedBoardDetail() {
   }
 
   if (notFound || !board) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground px-6 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted mb-3">
-          404 · Curated Board
-        </p>
-        <h1 className="text-3xl sm:text-5xl font-inter-tight font-semibold mb-3">
-          Board not found
-        </h1>
-        <p className="text-muted max-w-md mb-8">
-          This curated board does not exist or is still being prepared as a draft.
-        </p>
-        <Link
-          to="/boards"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-sm font-semibold"
-        >
-          <ArrowLeft size={16} />
-          Back to Curated Boards
-        </Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const accentColor = board.accent_color || 'var(--color-foreground)';

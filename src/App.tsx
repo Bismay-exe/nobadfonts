@@ -1,5 +1,5 @@
 import React, { useEffect, Suspense } from 'react';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import { ScrollRestoration } from './components/layout/ScrollRestoration';
 import { UploadProvider } from './contexts/UploadContext';
@@ -22,7 +22,7 @@ const Bag = React.lazy(() => import('./pages/Bag'));
 const FontDetails = React.lazy(() => import('./pages/FontDetails'));
 const Auth = React.lazy(() => import('./pages/Auth'));
 const Profile = React.lazy(() => import('./pages/Profile'));
-const UserProfile = React.lazy(() => import('./pages/UserProfile'));
+// const UserProfile = React.lazy(() => import('./pages/UserProfile'));
 const Upload = React.lazy(() => import('./pages/Upload'));
 const Members = React.lazy(() => import('./pages/Members'));
 const MemberDetails = React.lazy(() => import('./pages/MemberDetails'));
@@ -84,6 +84,11 @@ function OnboardingGuard({ children }: { children: React.ReactNode }) {
   }, [needsOnboarding, loading, isExempt, navigate, location.pathname]);
 
   return <>{children}</>;
+}
+
+function RedirectUserProfileToBoards() {
+  const { username } = useParams<{ username: string }>();
+  return <Navigate to={`/${username}/boards`} replace />;
 }
 
 function AppContent() {
@@ -185,8 +190,9 @@ function AppContent() {
                     {/* Font tools */}
                     <Route path="playground" element={<FontPlayground />} />
                     <Route path="type-swap" element={<TypeSwap />} />
-                    {/* Other user's profile & boards */}
-                    <Route path=":username" element={<UserProfile />} />
+                    {/* Other user's profile & boards (temporary redirect from /:username to /:username/boards) */}
+                    <Route path=":username" element={<RedirectUserProfileToBoards />} />
+                    {/* <Route path=":username" element={<UserProfile />} /> */}
                     <Route path=":username/boards" element={<UserBoards />} />
                     <Route path=":username/board/:boardSlug" element={<BoardDetail />} />
                     <Route path="*" element={<NotFound />} />

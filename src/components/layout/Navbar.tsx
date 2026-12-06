@@ -27,6 +27,12 @@ export interface NavLinkItem {
     disabled?: boolean;
 }
 
+export interface DesktopNavLinkItem {
+    name: string;
+    path: string;
+    badge?: string;
+}
+
 function StatusBadge({
     status,
     badge,
@@ -51,7 +57,7 @@ function StatusBadge({
                 : "ml-1.5 text-[10px] px-1.5 py-0.5";
 
     const colorClasses = isSoon
-        ? "bg-foreground/10 text-muted border border-border/40"
+        ? "bg-foreground/10 backdrop-blur-2xl text-muted border border-border/40"
         : isBeta
             ? "bg-accent/15 text-accent border border-accent/30"
             : "bg-muted/20 text-foreground/80 border border-border/40";
@@ -369,6 +375,45 @@ export default function Navbar() {
         },
     ]
 
+    const desktopNavLinks: DesktopNavLinkItem[] = useMemo(
+        () => [
+            {
+                name: "Fonts",
+                path: "/fonts",
+            },
+            {
+                name: "Pairing",
+                path: "/pairing",
+            },
+            {
+                name: "CLI",
+                path: "/cli",
+                badge: "NEW",
+            },
+            {
+                name: "Boards",
+                path: "/boards",
+            },
+            ...(profile?.role === "member" || profile?.role === "admin"
+                ? [
+                    {
+                        name: "Members",
+                        path: "/members"
+                    },
+                    {
+                        name: "Admin",
+                        path: "/admin",
+                    },
+                    {
+                        name: "Upload",
+                        path: "/upload",
+                    },
+                ]
+                : []),
+        ],
+        [profile?.role],
+    );
+
     return (
         <>
             <nav
@@ -441,39 +486,26 @@ export default function Navbar() {
 
                             {/* Desktop Navigation */}
                             <div className={cn(
-                                "hidden zxl:flex items-center gap-1 ",
+                                "hidden xl:flex items-center gap-1 ",
                                 isScrolled ? "" : "",
                             )}
                             >
-                                {navLinks.map((link) => {
-                                    // const Icon = link.icon;
+                                {desktopNavLinks.map((link) => {
                                     const isActive = location.pathname === link.path;
-                                    if (link.disabled) {
-                                        return (
-                                            <span
-                                                key={link.path}
-                                                className="relative px-4 py-2 rounded-full text-sm font-inter-tight font-medium tracking-wider flex items-center gap-2 opacity-40 cursor-not-allowed select-none text-muted"
-                                            >
-                                                {link.svg}
-                                                {link.name}
-                                                <StatusBadge status={link.status} badge={link.badge} size="sm" />
-                                            </span>
-                                        );
-                                    }
+
                                     return (
                                         <Link
                                             key={link.path}
                                             to={link.path}
                                             className={cn(
-                                                "relative px-4 py-2 rounded-full text-sm font-inter-tight font-medium tracking-wider transition-all duration-200 flex items-center gap-2",
-                                                isActive
-                                                    ? "text-foreground"
-                                                    : "text-muted hover:text-foreground",
+                                                "relative px-4 py-2 rounded-full text-sm font-inter zfont-medium transition-colors duration-300 ease-in-out items-center gap-2 flex",
+                                                isActive ? "text-foreground font-semibold" : "text-muted/50 hover:text-foreground/80"
                                             )}
                                         >
-                                            {link.svg}
                                             {link.name}
-                                            <StatusBadge status={link.status} badge={link.badge} size="sm" />
+                                            {link.badge && (
+                                                <span className="text-[10px] font-normal font-muted bg-foreground/15 rounded-full px-2 py-1">{link.badge}</span>
+                                            )}
                                         </Link>
                                     );
                                 })}

@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import SEO from '../../components/shared/SEO';
 import type { Board, BoardFont } from '../../hooks/useBoards';
+import NotFound from '../NotFound';
 
 interface BoardOwner {
   id: string;
@@ -58,14 +59,7 @@ export default function BoardShare() {
     </div>
   );
 
-  if (notFound || !board) return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground">
-      <p className="text-5xl mb-4">🔗</p>
-      <h1 className="text-2xl font-black mb-2">Invalid share link</h1>
-      <p className="text-muted mb-6">This link may have expired or doesn't exist.</p>
-      <Link to="/" className="text-accent hover:underline text-sm font-semibold">← Back to home</Link>
-    </div>
-  );
+  if (notFound || !board) return <NotFound />;
 
   return (
     <div className="min-h-screen bg-background">

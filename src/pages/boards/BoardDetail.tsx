@@ -14,6 +14,7 @@ import FontCard from '../../components/fonts/FontCard';
 import type { FontFilterParams } from '../../types/font';
 import { Masonry } from "masonic";
 import { useSavedBoards } from '../../hooks/useSavedBoards';
+import NotFound from '../NotFound';
 
 interface BoardOwner {
   id: string;
@@ -261,14 +262,7 @@ const username = rawUsername?.replace(/^@/, '');
     </div>
   );
 
-  if (notFound || !board || !owner) return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground">
-      <p className="text-5xl mb-4">🔒</p>
-      <h1 className="text-2xl font-black mb-2">Board not found</h1>
-      <p className="text-muted mb-6">This board doesn't exist or is private.</p>
-      <Link to="/" className="text-foreground hover:underline text-sm font-medium">← Back to home</Link>
-    </div>
-  );
+  if (notFound || !board || !owner) return <NotFound />;
 
   return (
     <div className="pt-24 min-h-screen bg-background">

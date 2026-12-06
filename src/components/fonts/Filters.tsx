@@ -251,7 +251,7 @@ export const Filters = React.memo(
                             </div>
 
                             {/* 2. Search Input (Desktop Only) */}
-                            <div className="hidden lg:block h-full bg-background/0">
+                            <div className="hidden lg:flex items-center h-full bg-background/0">
                                 <input
                                     type="text"
                                     placeholder="Search fonts..."
@@ -259,6 +259,12 @@ export const Filters = React.memo(
                                     onChange={(e) => handleQueryChange(e.target.value)}
                                     className="flex-1 w-0 min-w-40 lg:min-w-64 border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/50 px-2 lg:px-4 h-11 selection:text-selection-text"
                                 />
+                                <button
+                                    onClick={() => handleQueryChange("")}
+                                    className={`${localQuery ? 'text-background/60 hover:text-background' : 'opacity-0'}`}
+                                >
+                                    <X size={20} strokeWidth={2.5} />
+                                </button>
                             </div>
                         </Squircle>
 
@@ -418,8 +424,8 @@ export const Filters = React.memo(
                                                     }
                                                     aria-disabled={layoutMode === "list"}
                                                     className={`h-9 w-9 justify-center items-center transition-all duration-300 select-none ${layoutMode === "list"
-                                                            ? "hidden md:flex text-background/35 cursor-not-allowed"
-                                                            : "flex text-background hover:text-background hover:bg-card-foreground active:scale-80 cursor-pointer"
+                                                        ? "hidden md:flex text-background/35 cursor-not-allowed"
+                                                        : "flex text-background hover:text-background hover:bg-card-foreground active:scale-80 cursor-pointer"
                                                         }`}
                                                     title={
                                                         layoutMode === "list"
@@ -636,7 +642,7 @@ export const Filters = React.memo(
                 {isSortOpen && (
                     <Squircle
                         radius={30}
-                        className="w-45 mb-2 ml-0 lg:ml-102 bg-foreground animate-in fade-in slide-in-from-bottom-2 duration-300"
+                        className="w-45 mb-2 ml-0 lg:ml-78 bg-foreground animate-in fade-in slide-in-from-bottom-2 duration-300"
                     >
                         <div className="flex flex-col zitems-center gap-2 p-4 lg:p-2">
                             {/* <h3 className="w-full text-xl sm:text-xl md:text-2xl font-medium tracking-wide text-background px-3 py-2 cursor-default">

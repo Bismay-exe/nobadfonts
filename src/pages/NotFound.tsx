@@ -1,31 +1,37 @@
-import React, { useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Search, Home, ArrowRight, Compass, Sparkles } from 'lucide-react';
+import gsap from 'gsap';
 import SEO from '../components/shared/SEO';
-
-const POPULAR_SHORTCUTS = [
-    { label: 'Sans-Serif', path: '/fonts?categories=sans' },
-    { label: 'Serif', path: '/fonts?categories=serif' },
-    { label: 'Display', path: '/fonts?categories=display' },
-    { label: 'Monospace', path: '/fonts?categories=monospace' },
-    { label: 'Variable', path: '/fonts?query=variable' },
-    { label: 'Font Pairings', path: '/pairing' },
-    { label: 'Submit Font', path: '/upload' },
-];
+import VariableProximity from '../components/home/components/VariableProximity';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 
 export default function NotFound() {
-    const [searchQuery, setSearchQuery] = useState('');
+    const containerRef = useRef<HTMLDivElement>(null);
+    const titleRef = useRef<HTMLHeadingElement>(null);
+
     const navigate = useNavigate();
 
-    const handleSearch = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (searchQuery.trim()) {
-            navigate(`/fonts?query=${encodeURIComponent(searchQuery.trim())}`);
-        } else {
-            navigate('/fonts');
-        }
-    };
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+            tl.from('.hero-line', {
+                y: 100,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                skewY: 2,
+            }, '-=0.4');
+
+            tl.from('.hero-content', {
+                y: 20,
+                opacity: 0,
+                duration: 0.8,
+            }, '-=0.8');
+        }, containerRef);
+
+        return () => ctx.revert();
+    }, []);
 
     return (
         <>
@@ -34,117 +40,146 @@ export default function NotFound() {
                 description="The page or font specimen you are looking for does not exist on NoBadFonts. Explore our curated catalog of free and open-source fonts."
                 noindex
             />
-            <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 selection:bg-selection-bg selection:text-selection-text">
-                <div className="max-w-2xl w-full text-center space-y-10">
-
-                    {/* Visual 404 Specimen */}
-                    <div className="relative flex flex-col items-center justify-center">
-                        <motion.div
-                            initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ duration: 0.5, ease: 'easeOut' }}
-                            className="relative select-none"
+            <div
+                ref={containerRef}
+                className="@container min-h-screen text-foreground font-mono selection:bg-selection-bg selection:text-selection-text overflow-hidden flex flex-col"
+            >
+                <main className="flex-1 flex flex-col justify-center items-center relative py-14 mt-14 md:mt-18 mx-2 mb-0 md:mb-2">
+                    <div className="relative z-10 text-center mx-auto w-full">
+                        {/* Heading */}
+                        <h1
+                            ref={titleRef}
+                            className="text-[15cqw] uppercase font-abc-gravity leading-[0.8]"
+                            style={{ fontFamily: "'Abc Gravity Variable', sans-serif" }}
                         >
-                            <span className="text-[28vw] md:text-[180px] font-black tracking-tighter leading-none text-transparent bg-clip-text bg-linear-to-b from-foreground to-foreground/15 drop-shadow-[0_10px_30px_rgba(0,0,0,0.1)]">
-                                404
-                            </span>
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="text-xs uppercase tracking-[0.3em] font-mono px-3 py-1 rounded-full bg-card-background border border-foreground/10 text-muted shadow-md">
-                                    Missing Glyph
+                            <div>
+                                <span className="hero-line block whitespace-nowrap">
+                                    <VariableProximity
+                                        label="4"
+                                        className=""
+                                        fromFontVariationSettings="'wght' 100, 'wdth' 59"
+                                        toFontVariationSettings="'wght' 900, 'wdth' 150"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
+                                    <VariableProximity
+                                        label="0"
+                                        className=""
+                                        fromFontVariationSettings="'wght' 900, 'wdth' 150"
+                                        toFontVariationSettings="'wght' 100, 'wdth' 50"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
+                                    <VariableProximity
+                                        label="4"
+                                        className="italic"
+                                        fromFontVariationSettings="'wght' 200, 'wdth' 85"
+                                        toFontVariationSettings="'wght' 900, 'wdth' 150"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
                                 </span>
                             </div>
-                        </motion.div>
+                            {/* <div>
+                                <span className="hero-line block whitespace-nowrap">
+                                    <VariableProximity
+                                        label="Glyph"
+                                        className="italic"
+                                        fromFontVariationSettings="'wght' 100, 'wdth' 59"
+                                        toFontVariationSettings="'wght' 900, 'wdth' 120"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
+                                    {' '}
+                                    <VariableProximity
+                                        label="Off"
+                                        className=""
+                                        fromFontVariationSettings="'wght' 700, 'wdth' 115"
+                                        toFontVariationSettings="'wght' 900, 'wdth' 50"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
+                                    {' '}
+                                    <VariableProximity
+                                        label="Grid."
+                                        className=""
+                                        fromFontVariationSettings="'wght' 200, 'wdth' 85"
+                                        toFontVariationSettings="'wght' 900, 'wdth' 150"
+                                        containerRef={containerRef}
+                                        radius={120}
+                                        falloff="gaussian"
+                                    />
+                                </span>
+                            </div> */}
+                        </h1>
 
-                        <motion.div
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.2, duration: 0.5 }}
-                            className="space-y-3 mt-4"
-                        >
-                            <h1 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground">
-                                Oops! This page is off the grid.
-                            </h1>
-                            <p className="text-sm md:text-base text-muted max-w-md mx-auto leading-relaxed">
-                                The font specimen, designer page, or link you followed could not be found or has been moved to a new home.
-                            </p>
-                        </motion.div>
+                        {/* Subtext & Actions */}
+                        <div className="px-6 sm:px-8 md:px-26">
+                            <div className="hero-content mt-8 md:mt-12 max-w-xl mx-auto flex flex-col items-center gap-8">
+                                <p className="text-md md:text-xl text-muted leading-none font-medium font-inter">
+                                    This page or specimen you are looking
+                                    <br className="zmd:hidden" /> for doesn't exist.
+                                </p>
+
+                                <div className="flex font-inter gap-2 text-background">
+                                    <button
+                                        onClick={async (e) => {
+                                            e.preventDefault();
+                                            await Haptics.impact({ style: ImpactStyle.Light });
+                                            navigate(-1);
+                                        }}
+                                        aria-label="Go back to previous page"
+                                        className={`group/arrow relative flex justify-end items-center gap-0`}>
+                                        <div
+                                            className={`bg-foreground flex justify-center items-center group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 group-hover/arrow:rounded-r-3xl group-hover/arrow:rounded-l-3xl w-8z pr-1 pl-4 group-hover/arrow:pr-5 group-hover/arrow:pl-5 rounded-r-none rounded-l-3xl pointer-events-auto cursor-pointer`}
+                                        >
+                                            <svg className="h-3 w-3 group-hover/arrow:h-3.5 group-hover/arrow:w-3.5 group-hover/arrow: -rotate-135 transition-transform duration-300 ease-in-out"
+                                            viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
+                                            </svg>
+                                        </div>
+                                        <div
+                                            className={`bg-foreground rounded-l-none group-hover/arrow:rounded-l-lg group-hover/arrow:rounded-r-lg flex justify-center items-center gap-1 group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 w-15z pl-1 pr-4 group-hover/arrow:pl-4 rounded-r-3xl pointer-events-auto cursor-pointer`}
+                                        >
+                                            Go back
+                                        </div>
+                                    </button>
+
+                                    <Link
+                                        to={`/fonts/`}
+                                        aria-label="View all fonts"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                        }}
+                                        className={`group/arrow relative flex justify-end items-center gap-0`}>
+                                        <div
+                                            className={`bg-foreground rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 w-15z pl-4 pr-1 group-hover/arrow:pr-4 rounded-l-lg pointer-events-auto cursor-pointer`}
+                                        >
+                                            Browse fonts
+                                        </div>
+                                        <div
+                                            className={`bg-foreground flex justify-center items-center group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 group-hover/arrow:rounded-l-3xl group-hover/arrow:rounded-r-3xl w-8z pl-1 pr-4 group-hover/arrow:pl-5 group-hover/arrow:pr-5 rounded-l-none rounded-r-lg pointer-events-auto cursor-pointer`}
+                                        >
+                                            <svg className="h-3 w-3 group-hover/arrow:h-3.5 group-hover/arrow:w-3.5 group-hover/arrow:rotate-45 transition-transform duration-300 ease-in-out" 
+                                            // width="12" height="12"
+                                            viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
+                                            </svg>
+                                        </div>
+                                    </Link>
+                                    {/* <button className="flex bg-foreground text-background border-border border-2 rounded-xl px-4 py-2 cursor-pointer">
+                                        Back to home
+                                    </button> */}
+                                </div>
+                            </div>
+                        </div>
                     </div>
-
-                    {/* Search Bar */}
-                    <motion.form
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.3, duration: 0.5 }}
-                        onSubmit={handleSearch}
-                        className="relative max-w-lg mx-auto"
-                    >
-                        <div className="relative flex items-center">
-                            <Search className="absolute left-4 text-muted" size={18} />
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search fonts, styles, or designers..."
-                                className="w-full bg-card-background border border-foreground/10 rounded-2xl py-3.5 pl-11 pr-24 text-sm text-foreground placeholder-muted/70 shadow-sm focus:outline-none focus:border-accent transition-colors duration-300 ease-in-out"
-                            />
-                            <button
-                                type="submit"
-                                className="absolute right-2 px-4 py-2 bg-foreground text-background text-xs font-bold uppercase tracking-wider rounded-xl hover:opacity-90 transition-opacity"
-                            >
-                                Search
-                            </button>
-                        </div>
-                    </motion.form>
-
-                    {/* Popular Tags / Short cuts */}
-                    <motion.div
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.4, duration: 0.5 }}
-                        className="space-y-3"
-                    >
-                        <div className="text-xs uppercase tracking-widest font-semibold text-muted/70 flex items-center justify-center gap-1.5">
-                            <Sparkles size={13} />
-                            <span>Try Exploring</span>
-                        </div>
-                        <div className="flex flex-wrap justify-center gap-2">
-                            {POPULAR_SHORTCUTS.map(item => (
-                                <Link
-                                    key={item.label}
-                                    to={item.path}
-                                    className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-foreground/10 bg-foreground/3 text-foreground hover:bg-foreground hover:text-background transition-all"
-                                >
-                                    {item.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* Primary Actions */}
-                    <motion.div
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.5, duration: 0.5 }}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4"
-                    >
-                        <Link
-                            to="/"
-                            className="w-full sm:w-auto px-6 py-3 rounded-full bg-foreground text-background font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95"
-                        >
-                            <Home size={16} />
-                            <span>Return to Homepage</span>
-                        </Link>
-                        <Link
-                            to="/fonts"
-                            className="w-full sm:w-auto px-6 py-3 rounded-full border border-foreground/15 bg-card-background text-foreground font-bold text-sm flex items-center justify-center gap-2 hover:bg-foreground/5 transition-all active:scale-95"
-                        >
-                            <Compass size={16} />
-                            <span>Explore Catalog</span>
-                            <ArrowRight size={14} />
-                        </Link>
-                    </motion.div>
-
-                </div>
+                </main>
             </div>
         </>
     );

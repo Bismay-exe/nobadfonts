@@ -34,6 +34,7 @@ import LoadingState from '../components/shared/LoadingState';
 import FontFamilyOverview from '../components/font-details/FontFamilyOverview';
 import { usePageReady } from '../components/transitions/PageTransition';
 import { useAdminControls } from '../hooks/useAdminControls';
+import NotFound from './NotFound';
 
 export default function FontDetails() {
     const { id } = useParams();
@@ -348,32 +349,7 @@ export default function FontDetails() {
 
     if (loading) return <LoadingState />;
     if (error || !font) {
-        return (
-            <main className="pt-24 flex min-h-screen flex-col justify-center items-center bg-background text-foreground">
-                {/* <header className="px-6 py-5 sm:px-10">
-                    <a href="/" className="text-lg font-bold tracking-tight">
-                        NoBadFonts
-                    </a>
-                </header> */}
-
-                <section className="flex flex-col items-start justify-center px-6 sm:px-10">
-                    <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-                        Hmm... <br className='sm:hidden w-2' />this font <br className='' />doesn't exist.
-                    </h1>
-
-                    <p className="mt-5 text-sm text-neutral-500 sm:text-base font-inter-tight tracking-wider max-w-xl">
-                        We couldn't track down the typeface you're looking for. <br className='sm:block w-2' />It may have been moved, or the URL might be incorrect.
-                    </p>
-
-                    <a
-                        href="/fonts"
-                        className="mt-8 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-80"
-                    >
-                        Explore fonts
-                    </a>
-                </section>
-            </main>
-        );
+        return <NotFound />;
     }
 
     if (font.family_role === 'parent') return <FontFamilyOverview font={font} />;

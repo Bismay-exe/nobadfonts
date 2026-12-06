@@ -5,7 +5,8 @@ import { useAuth } from '../contexts/AuthContext';
 import SEO from '../components/shared/SEO';
 import BoardCard from '../components/boards/BoardCard2';
 import type { Board } from '../hooks/useBoards';
-import { LayoutGrid, ArrowRight, ArrowLeft } from 'lucide-react';
+import { LayoutGrid, ArrowRight } from 'lucide-react';
+import NotFound from './NotFound';
 
 interface OtherUserProfile {
   id: string;
@@ -134,17 +135,7 @@ export default function UserProfile() {
   }
 
   if (notFound || !userProfile) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground px-4 text-center">
-        <p className="text-5xl mb-4">🔍</p>
-        <h1 className="text-2xl font-black mb-2">User Not Found</h1>
-        <p className="text-muted mb-6">No user with username <strong>@{username}</strong> exists.</p>
-        <Link to="/" className="text-accent hover:underline text-sm font-semibold inline-flex items-center gap-1.5">
-          <ArrowLeft size={16} />
-          Back to home
-        </Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const getSocialItemFromUrl = (url: string): SocialItem => {
@@ -259,7 +250,7 @@ export default function UserProfile() {
 
           {/* Bio */}
           {userProfile.bio && (
-            <p className="mt-4 max-w-xl text-base text-foreground/75 font-normal leading-relaxed">
+            <p className="mt-4 max-w-xl text-center text-base text-foreground/75 font-normal leading-relaxed">
               {userProfile.bio}
             </p>
           )}

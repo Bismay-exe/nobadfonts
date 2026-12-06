@@ -23,6 +23,7 @@ import { supabase } from '../lib/supabase';
 import SEO from '../components/shared/SEO';
 import { motion } from 'framer-motion';
 import type { FontFilterParams } from '../types/font';
+import NotFound from './NotFound';
 
 const MasonryCard = ({ data, width }: { data: any; width: number }) => {
     const props = {
@@ -128,14 +129,7 @@ export default function MoodDetail() {
     const columns = width > 1280 ? 4 : width > 1024 ? 3 : width > 640 ? 2 : 1;
 
     if (!mood) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground">
-                <p className="text-5xl mb-4">🌍</p>
-                <h1 className="text-2xl font-black mb-2">Mood not found</h1>
-                <p className="text-muted mb-6">This design world doesn't exist yet.</p>
-                <Link to="/moods" className="text-foreground hover:underline font-medium">← Browse all moods</Link>
-            </div>
-        );
+        return <NotFound />;
     }
 
     // Build CSS vars and map them to standard theme vars so child components adapt

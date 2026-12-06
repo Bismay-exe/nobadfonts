@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
+import NotFound from './NotFound';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import FontCard from '../components/fonts/FontCard';
@@ -183,13 +184,7 @@ export default function MemberDetails() {
         </div>
     );
 
-    if (!profile) return (
-        <div className="pt-24 mx-auto px-4 py-20 text-center">
-            <SEO title="Member Not Found" noindex url={`/members/${id}`} />
-            <h1 className="text-4xl font-black mb-4">Member Not Found</h1>
-            <Link to="/members" className="text-blue-600 hover:underline">Back to Members</Link>
-        </div>
-    );
+    if (!profile) return <NotFound />;
 
     return (
         <div className="pt-24 mx-auto">
