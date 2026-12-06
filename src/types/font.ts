@@ -16,5 +16,5 @@ export type Font = Database['public']['Tables']['fonts']['Row'] & {
 export interface FontFilterParams {
   query?: string;
   categories?: string[];
-  sortBy?: 'trending' | 'popular' | 'editor-picks' | 'featured' | 'newest' | 'alphabetical' | 'alpha';
+  sortBy?: 'trending' | 'popular' | 'editor-picks' | 'featured' | 'newest' | 'oldest' | 'alphabetical' | 'alpha';
 }

@@ -126,6 +126,7 @@ const SORT_OPTIONS = [
     { id: "editor-picks", label: "Editor’s picks" },
     { id: "featured", label: "Featured" },
     { id: "newest", label: "Newest" },
+    { id: "oldest", label: "Oldest" },
     { id: "alpha", label: "A-Z" },
 ];
 

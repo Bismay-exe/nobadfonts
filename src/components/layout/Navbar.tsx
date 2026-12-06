@@ -324,9 +324,9 @@ export default function Navbar() {
     const otherLinks: NavLinkItem[] = [
         {
             name: "Favourites",
-            path: "/@me/favourites",
+            path: user ? "/@me/favourites" : "/auth",
             icon: Star,
-            disabled: true,
+            disabled: false,
             status: undefined,
             svg: (
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">

@@ -38,6 +38,7 @@ const CookiePolicy = React.lazy(() => import('./pages/legal/SiteCookies'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
 const Onboarding = React.lazy(() => import('./pages/Onboarding'));
 const UserBoards = React.lazy(() => import('./pages/boards/UserBoards'));
+const UserFavourites = React.lazy(() => import('./pages/UserFavourites'));
 const BoardDetail = React.lazy(() => import('./pages/boards/BoardDetail'));
 const BoardShare = React.lazy(() => import('./pages/boards/BoardShare'));
 const CuratedBoards = React.lazy(() => import('./pages/boards/CuratedBoards'));
@@ -169,6 +170,7 @@ function AppContent() {
                     {/* Own profile routes */}
                     <Route path="@me" element={<Profile />} />
                     <Route path="@me/boards" element={<UserBoards />} />
+                    <Route path="@me/favourites" element={<UserFavourites />} />
                     <Route path="@me/board/:boardSlug" element={<BoardDetail />} />
                     <Route path="settings/connected-apps" element={<ConnectedApps />} />
                     <Route path="members" element={<Members />} />
@@ -194,6 +196,7 @@ function AppContent() {
                     <Route path=":username" element={<RedirectUserProfileToBoards />} />
                     {/* <Route path=":username" element={<UserProfile />} /> */}
                     <Route path=":username/boards" element={<UserBoards />} />
+                    <Route path=":username/favourites" element={<UserFavourites />} />
                     <Route path=":username/board/:boardSlug" element={<BoardDetail />} />
                     <Route path="*" element={<NotFound />} />
                   </Route>
