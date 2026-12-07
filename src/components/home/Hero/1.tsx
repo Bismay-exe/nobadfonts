@@ -1,7 +1,7 @@
 'use client';
 
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+// import { useState } from "react";
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Link } from 'react-router-dom';
@@ -13,17 +13,17 @@ const Hero = () => {
     const titleRef = useRef<HTMLHeadingElement>(null);
 
     const navigate = useNavigate();
-    const [searchQuery, setSearchQuery] = useState("");
+    // const [searchQuery, setSearchQuery] = useState("");
 
-    const handleSearch = (e: any) => {
-        e.preventDefault();
+    // const handleSearch = (e: any) => {
+    //     e.preventDefault();
 
-        const query = searchQuery.trim();
+    //     const query = searchQuery.trim();
 
-        if (!query) return;
+    //     if (!query) return;
 
-        navigate(`/fonts?query=${encodeURIComponent(query)}`);
-    };
+    //     navigate(`/fonts?query=${encodeURIComponent(query)}`);
+    // };
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
@@ -144,7 +144,7 @@ const Hero = () => {
                             </p>
 
                             {/* Search Bar / CTA */}
-                            <form onSubmit={handleSearch} className="w-full max-w-md relative group scale-75 md:scale-100 text-muted font-sans">
+                            {/* <form onSubmit={handleSearch} className="w-full max-w-md relative group scale-75 md:scale-100 text-muted font-sans">
                                 <input
                                     type="text"
                                     value={searchQuery}
@@ -170,7 +170,57 @@ const Hero = () => {
                                 <Link to={`/fonts?query=thunder`} className="cursor-pointer hover:text-foreground transition-all duration-300 ease-in-out">Thunder</Link>
                                 <Link to={`/fonts?query=offbit`} className="cursor-pointer hover:text-foreground transition-all duration-300 ease-in-out">Offbit</Link>
                                 <Link to={`/fonts?query=pilowlava`} className="cursor-pointer hover:text-foreground transition-all duration-300 ease-in-out">Pilowlava</Link>
-                            </div>
+                            </div> */}
+
+                            <div className="flex font-inter gap-2 text-background">
+                                    <button
+                                        onClick={async (e) => {
+                                            e.preventDefault();
+                                            navigate(-1);
+                                        }}
+                                        aria-label="Go back to previous page"
+                                        className={`group/arrow relative flex justify-end items-center gap-0`}>
+                                        <div
+                                            className={`bg-foreground flex justify-center items-center group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 group-hover/arrow:rounded-r-3xl group-hover/arrow:rounded-l-3xl w-8z pr-1 pl-4 group-hover/arrow:pr-5 group-hover/arrow:pl-5 rounded-r-none rounded-l-3xl pointer-events-auto cursor-pointer`}
+                                        >
+                                            <svg className="h-3 w-3 group-hover/arrow:h-3.5 group-hover/arrow:w-3.5 group-hover/arrow: -rotate-135 transition-transform duration-300 ease-in-out"
+                                            viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
+                                            </svg>
+                                        </div>
+                                        <div
+                                            className={`bg-foreground rounded-l-none group-hover/arrow:rounded-l-lg group-hover/arrow:rounded-r-lg flex justify-center items-center gap-1 group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 w-15z pl-1 pr-4 group-hover/arrow:pl-4 rounded-r-3xl pointer-events-auto cursor-pointer`}
+                                        >
+                                            Go back
+                                        </div>
+                                    </button>
+
+                                    <Link
+                                        to={`/fonts/`}
+                                        aria-label="View all fonts"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                        }}
+                                        className={`group/arrow relative flex justify-end items-center gap-0`}>
+                                        <div
+                                            className={`bg-foreground rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 w-15z pl-4 pr-1 group-hover/arrow:pr-4 rounded-l-lg pointer-events-auto cursor-pointer`}
+                                        >
+                                            Browse fonts
+                                        </div>
+                                        <div
+                                            className={`bg-foreground flex justify-center items-center group-hover/arrow:text-background transition-all duration-300 ease-in-out h-10 group-hover/arrow:rounded-l-3xl group-hover/arrow:rounded-r-3xl w-8z pl-1 pr-4 group-hover/arrow:pl-5 group-hover/arrow:pr-5 rounded-l-none rounded-r-lg pointer-events-auto cursor-pointer`}
+                                        >
+                                            <svg className="h-3 w-3 group-hover/arrow:h-3.5 group-hover/arrow:w-3.5 group-hover/arrow:rotate-45 transition-transform duration-300 ease-in-out" 
+                                            // width="12" height="12"
+                                            viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0 65.5L49 16.5C49 16.5 40 17.5 30.5 16.5C21 15.5 13 10.5 13 10.5L15 4.5C15 4.5 27 11.5 43 10.5C59 9.5 65 0 65 0L70 4.5C70 4.5 60 14 59.5 28.5C59 43 65 54.5 65 54.5L60 57.5C60 57.5 56 49 54 40.5C52 32 53 20.5 53 20.5L4 69.5H3L0 66.5V65.5Z" fill="currentColor" />
+                                            </svg>
+                                        </div>
+                                    </Link>
+                                    {/* <button className="flex bg-foreground text-background border-border border-2 rounded-xl px-4 py-2 cursor-pointer">
+                                        Back to home
+                                    </button> */}
+                                </div>
                         </div>
                     </div>
                 </div>

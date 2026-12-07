@@ -74,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const signInWithGoogle = useCallback(async () => {
         const isNative = Capacitor.isNativePlatform();
-        const redirectTo = isNative ? 'nobadfonts://auth' : window.location.origin;
+        const redirectTo = isNative ? 'nobadfonts://auth' : `${window.location.origin}/auth`;
 
         const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',

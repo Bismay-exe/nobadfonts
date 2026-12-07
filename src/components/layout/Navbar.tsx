@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { useAuth } from "../../contexts/AuthContext";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { cn } from "../../lib/utils";
-import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, Search, X, Menu, Star, ShieldAlert, LayoutDashboard, Bot } from "lucide-react";
+import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, Search, X, Menu, Star, ShieldAlert, LayoutDashboard } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "../../contexts/ThemeContext";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
@@ -213,7 +213,7 @@ export default function Navbar() {
                 path: "/pairing",
                 icon: Combine,
                 disabled: false,
-                status: "beta",
+                status: undefined,
                 svg: (
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 15 15">
                         <path fill="currentColor" d="M3.5 5A1.5 1.5 0 0 0 2 6.5V8h3V6.5A1.5 1.5 0 0 0 3.5 5" />
@@ -260,20 +260,20 @@ export default function Navbar() {
                     </svg>
                 ),
             },
-            {
-                name: "Moods",
-                path: "/moods",
-                icon: BookOpen,
-                status: "soon",
-                svg: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64">
-                        <path fill="currentColor" d="M31.096 62h-4.891s5.02-18.473 5.213-30.574c.014-.838 1.164-.838 1.164 0C32.582 48.862 31.096 62 31.096 62m26.889-40.164c-9.24-6.425-22.98 7.2-24.522 9.138c.873 1.571 6.095 21.527 16.962 20.817c10.104-.658 8.646-12.536 4.267-14.841c5.278.041 11.593-9.343 3.293-15.114" />
-                        <path fill="currentColor" d="M46.571 7.935c-3.203-9.883-13.61-5.449-14.572-.513c-1.323-5.26-11.473-9.185-14.57.521c-3.449 10.808 13.355 20.356 14.56 21.946c1.2-1.264 18.032-11.321 14.582-21.954" />
-                        <path fill="currentColor" d="M6.013 21.836c-8.298 5.771-1.98 15.155 3.295 15.114c-4.38 2.306-5.836 14.183 4.267 14.841c10.868.709 16.065-19.245 16.937-20.816c-1.596-1.938-15.317-15.52-24.499-9.139" />
-                    </svg>
-                ),
-                disabled: true,
-            },
+            // {
+            //     name: "Moods",
+            //     path: "/moods",
+            //     icon: BookOpen,
+            //     status: "soon",
+            //     svg: (
+            //         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64">
+            //             <path fill="currentColor" d="M31.096 62h-4.891s5.02-18.473 5.213-30.574c.014-.838 1.164-.838 1.164 0C32.582 48.862 31.096 62 31.096 62m26.889-40.164c-9.24-6.425-22.98 7.2-24.522 9.138c.873 1.571 6.095 21.527 16.962 20.817c10.104-.658 8.646-12.536 4.267-14.841c5.278.041 11.593-9.343 3.293-15.114" />
+            //             <path fill="currentColor" d="M46.571 7.935c-3.203-9.883-13.61-5.449-14.572-.513c-1.323-5.26-11.473-9.185-14.57.521c-3.449 10.808 13.355 20.356 14.56 21.946c1.2-1.264 18.032-11.321 14.582-21.954" />
+            //             <path fill="currentColor" d="M6.013 21.836c-8.298 5.771-1.98 15.155 3.295 15.114c-4.38 2.306-5.836 14.183 4.267 14.841c10.868.709 16.065-19.245 16.937-20.816c-1.596-1.938-15.317-15.52-24.499-9.139" />
+            //         </svg>
+            //     ),
+            //     disabled: true,
+            // },
             ...(profile?.role === "member" || profile?.role === "admin"
                 ? [
                     {
@@ -361,18 +361,18 @@ export default function Navbar() {
                 </svg>
             ),
         },
-        {
-            name: "MCP",
-            path: "/mcp",
-            icon: Bot,
-            svg: (
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">
-                    <path fill="currentColor" d="M9.052 1.684a1 1 0 0 1 1.896.633l-4 12a1 1 0 0 1-1.896-.633zM3.293 4.293a1 1 0 1 1 1.414 1.414L2.414 8l2.293 2.293a1 1 0 1 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414zm8 0a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L13.586 8l-2.293-2.293a1 1 0 0 1 0-1.414" />
-                </svg>
-            ),
-            status: "soon",
-            disabled: true,
-        },
+        // {
+        //     name: "MCP",
+        //     path: "/mcp",
+        //     icon: Bot,
+        //     svg: (
+        //         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">
+        //             <path fill="currentColor" d="M9.052 1.684a1 1 0 0 1 1.896.633l-4 12a1 1 0 0 1-1.896-.633zM3.293 4.293a1 1 0 1 1 1.414 1.414L2.414 8l2.293 2.293a1 1 0 1 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414zm8 0a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L13.586 8l-2.293-2.293a1 1 0 0 1 0-1.414" />
+        //         </svg>
+        //     ),
+        //     status: "soon",
+        //     disabled: true,
+        // },
     ]
 
     const desktopNavLinks: DesktopNavLinkItem[] = useMemo(
