@@ -8,6 +8,7 @@ import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import TurnstileWidget from '../components/shared/TurnstileWidget';
 import SEO from '../components/shared/SEO';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 type AuthStep =
     | 'login-email'
@@ -251,8 +252,9 @@ export default function Auth() {
     const handleLoginEmailSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         resetError();
-        if (!email.trim()) {
-            setError('Please enter your email address.');
+        const cleanEmail = email.trim();
+        if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            setError('Please enter a valid email address.');
             return;
         }
         setPassword('');
@@ -383,8 +385,8 @@ export default function Auth() {
         if (!validateSecurityChecks()) return;
 
         const cleanEmail = email.trim();
-        if (!cleanEmail) {
-            setError('Please enter your email address.');
+        if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            setError('Please enter a valid email address.');
             return;
         }
 
@@ -587,7 +589,7 @@ export default function Auth() {
                         </p>
 
                         <form onSubmit={handleLoginEmailSubmit} className="space-y-3.5">
-                            <input
+                            <SmoothInput
                                 type="email"
                                 required
                                 autoFocus
@@ -632,7 +634,7 @@ export default function Auth() {
                         </p>
 
                         <form onSubmit={handleLoginPasswordSubmit} className="space-y-3.5">
-                            <input
+                            <SmoothInput
                                 type="password"
                                 required
                                 autoFocus
@@ -678,7 +680,7 @@ export default function Auth() {
                             OTP
                         </h1>
                         <p className="text-xs sm:text-sm text-foreground/80 mt-1 mb-6">
-                            Enter the 8 digit otp sent to your email address.
+                            Enter the 6 digit otp sent to your email address.
                         </p>
 
                         <form onSubmit={handleVerifyForgotOtp} className="space-y-4">
@@ -731,7 +733,7 @@ export default function Auth() {
                         </p>
 
                         <form onSubmit={handleSaveNewPassword} className="space-y-3.5">
-                            <input
+                            <SmoothInput
                                 type="password"
                                 required
                                 minLength={6}
@@ -764,7 +766,7 @@ export default function Auth() {
                         </p>
 
                         <form onSubmit={handleSignupEmailSubmit} className="space-y-3.5">
-                            <input
+                            <SmoothInput
                                 type="email"
                                 required
                                 autoFocus
@@ -805,7 +807,7 @@ export default function Auth() {
                             OTP
                         </h1>
                         <p className="text-xs sm:text-sm text-foreground/80 mt-1 mb-6">
-                            Enter the 8 digit otp sent to your email address.
+                            Enter the 6 digit otp sent to your email address.
                         </p>
 
                         <form onSubmit={handleVerifySignupOtp} className="space-y-4">
@@ -854,7 +856,7 @@ export default function Auth() {
                         </p>
 
                         <form onSubmit={handleCreatePasswordSubmit} className="space-y-3.5">
-                            <input
+                            <SmoothInput
                                 type="password"
                                 required
                                 minLength={6}

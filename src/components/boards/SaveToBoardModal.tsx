@@ -4,6 +4,7 @@ import { useBoards } from '../../hooks/useBoards';
 import { useAuth } from '../../contexts/AuthContext';
 import type { Board } from '../../hooks/useBoards';
 import { Check, CheckCheck, Globe, Lock, Plus, X } from 'lucide-react';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface SaveToBoardModalProps {
   fontId: string;
@@ -256,7 +257,7 @@ export default function SaveToBoardModal({ fontId, isOpen, onClose }: SaveToBoar
           <div className='w-full'>
             {isCreating ? (
               <div className="space-y-2">
-                <input
+                <SmoothInput
                   autoFocus
                   type="text"
                   placeholder="Board name..."

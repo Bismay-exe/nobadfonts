@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Toast } from '@capacitor/toast';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 export interface DownloadUrlItem {
     url: string;
@@ -261,8 +262,8 @@ export default function ProcessingQueueTab({ onPendingCountChange }: ProcessingQ
             {/* Filters & Search Row */}
             <div className="flex flex-col md:flex-row gap-3">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" size={16} />
-                    <input
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-muted" size={16} />
+                    <SmoothInput
                         type="text"
                         placeholder="Search by font name, slug, designer, or source URL..."
                         value={searchQuery}

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, Hash, CornerDownLeft, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { getAllDocItems } from '../../config/docsNav';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface DocsSearchModalProps {
   isOpen: boolean;
@@ -86,13 +87,14 @@ export const DocsSearchModal: React.FC<DocsSearchModalProps> = ({ isOpen, onClos
           }}
         >
           <Search className="w-5 h-5 shrink-0" style={{ color: 'var(--color-muted)' }} />
-          <input
+          <SmoothInput
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search documentation, guides, CLI commands..."
+            wrapperClassName="flex-1 min-w-0"
             className="w-full bg-transparent text-sm focus:outline-none"
             style={{ color: 'var(--color-foreground)' }}
           />

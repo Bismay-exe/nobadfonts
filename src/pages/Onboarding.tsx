@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { getSafeReturnPath } from '../lib/oauthReturn';
 import SEO from '../components/shared/SEO';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 const DEFAULT_AVATARS = [
   'https://api.dicebear.com/8.x/thumbs/svg?seed=nbf1&backgroundColor=0ea5e9',
@@ -262,7 +263,7 @@ export default function Onboarding() {
             )}
 
             <form onSubmit={handleStep1} className="space-y-3.5">
-              <input
+              <SmoothInput
                 type="text"
                 required
                 autoFocus
@@ -274,10 +275,10 @@ export default function Onboarding() {
 
               <div>
                 <div className="relative">
-                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xs text-muted/75 select-none">
+                  <span className="pointer-events-none absolute left-5 top-1/2 z-10 -translate-y-1/2 text-xs text-muted/75 select-none">
                     @
                   </span>
-                  <input
+                  <SmoothInput
                     type="text"
                     required
                     placeholder="username"

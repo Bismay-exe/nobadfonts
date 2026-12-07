@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Masonry } from 'masonic';
 import { scrollPositions } from '../components/layout/ScrollRestoration';
-import { useViewMode } from '../hooks/useViewMode';
+import { useExpandedMode, useLayoutMode, useViewMode } from '../hooks/useViewMode';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { Filters } from '../components/fonts/Filters';
 import FontCard from '../components/fonts/FontCard';
@@ -102,9 +102,9 @@ export default function UserFavourites() {
     );
 
     const [viewMode, setViewMode] = useViewMode();
-    const [layoutMode, setLayoutMode] = useState<'masonry' | 'list'>('masonry');
+    const [layoutMode, setLayoutMode] = useLayoutMode('masonry');
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
-    const [globalExpanded, setGlobalExpanded] = useState(true);
+    const [globalExpanded, setGlobalExpanded] = useExpandedMode(true);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
     const [isBulkToggling, setIsBulkToggling] = useState(false);
     const bulkToggleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);

@@ -15,6 +15,7 @@ import GitHubDiscoveryTab from '../components/admin/github/GitHubDiscoveryTab';
 import ProcessingQueueTab from '../components/admin/ProcessingQueueTab';
 import ImageSyncTab from '../components/admin/ImageSyncTab';
 import SEO from '../components/shared/SEO';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 type FontResearchRow = Database['public']['Tables']['font_research']['Row'];
 type FontSourceRow = Database['public']['Tables']['font_sources']['Row'];
@@ -563,14 +564,14 @@ export default function AdminDashboard() {
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                                     <h2 className="text-2xl font-bold">All Users</h2>
                                     <div className="relative w-full md:w-64">
-                                        <input
+                                        <SmoothInput
                                             type="text"
                                             placeholder="Search users..."
                                             value={searchUsers}
                                             onChange={(e) => setSearchUsers(e.target.value)}
                                             className="w-full pl-10 pr-4 py-2 border-2 border-border rounded-full focus:outline-none focus:bg-foreground/3 transition-all font-bold text-sm bg-transparent text-foreground"
                                         />
-                                        <Search className="absolute left-3 top-2.5 text-muted" size={18} />
+                                        <Search className="pointer-events-none absolute left-3 top-2.5 z-10 text-muted" size={18} />
                                     </div>
                                 </div>
                                 <div className="overflow-x-auto">
@@ -644,14 +645,14 @@ export default function AdminDashboard() {
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                                     <h2 className="text-2xl font-bold">Storage & Files</h2>
                                     <div className="relative w-full md:w-64">
-                                        <input
+                                        <SmoothInput
                                             type="text"
                                             placeholder="Search files..."
                                             value={searchFiles}
                                             onChange={(e) => setSearchFiles(e.target.value)}
                                             className="w-full pl-10 pr-4 py-2 border-2 border-border rounded-full focus:outline-none focus:bg-foreground/3 transition-all font-bold text-sm bg-transparent text-foreground"
                                         />
-                                        <Search className="absolute left-3 top-2.5 text-muted" size={18} />
+                                        <Search className="pointer-events-none absolute left-3 top-2.5 z-10 text-muted" size={18} />
                                     </div>
                                 </div>
 
@@ -766,14 +767,14 @@ export default function AdminDashboard() {
                                         Site Curation
                                     </h2>
                                     <div className="relative w-full md:w-64">
-                                        <input
+                                        <SmoothInput
                                             type="text"
                                             placeholder="Search fonts..."
                                             value={searchCuration}
                                             onChange={(e) => setSearchCuration(e.target.value)}
                                             className="w-full pl-10 pr-4 py-2 border-2 border-border rounded-full focus:outline-none focus:bg-foreground/3 transition-all font-bold text-sm bg-transparent text-foreground"
                                         />
-                                        <Search className="absolute left-3 top-2.5 text-muted" size={18} />
+                                        <Search className="pointer-events-none absolute left-3 top-2.5 z-10 text-muted" size={18} />
                                     </div>
                                 </div>
                                 <div className="bg-card-background rounded-2xl border-2 border-border overflow-hidden">
@@ -950,8 +951,8 @@ export default function AdminDashboard() {
                                 {/* Filters + Search */}
                                 <div className="flex flex-col md:flex-row gap-3 mb-6">
                                     <div className="relative flex-1">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" size={16} />
-                                        <input
+                                        <Search className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-muted" size={16} />
+                                        <SmoothInput
                                             type="text"
                                             placeholder="Search fonts..."
                                             value={searchResearch}

@@ -9,6 +9,7 @@ import type { FontFilterParams } from '../types/font';
 import { ArrowLeft, Image as Globe, Twitter, Instagram, Linkedin, Coffee, Palette } from 'lucide-react';
 import { Masonry } from 'masonic';
 import { useWindowSize } from '../hooks/useWindowSize';
+import { useExpandedMode } from '../hooks/useViewMode';
 import Filters from '../components/fonts/Filters';
 import { CustomLock } from '../components/ui/CustomIcons';
 import SEO from '../components/shared/SEO';
@@ -41,7 +42,7 @@ export default function MemberDetails() {
     const [filters, setFilters] = useState<FontFilterParams>({ query: '', categories: [], sortBy: 'newest' });
     const [viewMode, setViewMode] = useState<'font' | 'image'>('font');
     const [customText, setCustomText] = useState('');
-    const [globalExpanded, setGlobalExpanded] = useState(false);
+    const [globalExpanded, setGlobalExpanded] = useExpandedMode(false);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
     const [isBulkToggling, setIsBulkToggling] = useState(false);
     const bulkToggleTimeoutRef = useRef<any>(null);
@@ -59,7 +60,7 @@ export default function MemberDetails() {
         if (bulkToggleTimeoutRef.current) clearTimeout(bulkToggleTimeoutRef.current);
         bulkToggleTimeoutRef.current = setTimeout(() => setIsBulkToggling(false), 450);
         setExpandedFontId(null);
-    }, []);
+    }, [setGlobalExpanded]);
 
     const goBack = useCallback(() => {
         if (window.history.length > 1) {

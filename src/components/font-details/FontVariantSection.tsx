@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import VariantList from '../fonts/VariantList';
 import type { Font } from '../../types/font';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface FontVariantSectionProps {
     font: Font;
@@ -47,7 +48,7 @@ export default function FontVariantSection({
                                 </button>
                             )}
                         </div> */}
-                        <input
+                        <SmoothInput
                             type="text"
                             value={variantPreviewText}
                             onChange={(e) => setVariantPreviewText(e.target.value)}

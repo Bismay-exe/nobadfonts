@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Toast } from '@capacitor/toast';
 import { cn } from '../../lib/utils';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface StagedChange {
     variantId: string;
@@ -319,7 +320,7 @@ export default function FileManager({ font, user, onClose, onSaveSuccess }: File
                                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center pb-3 border-b border-foreground/5">
                                     <div className="w-full md:w-1/3">
                                         {variant.isCustom ? (
-                                            <input
+                                            <SmoothInput
                                                 type="text"
                                                 value={variant.name}
                                                 onChange={(e) => updateAddedVariantName(variant.id, e.target.value)}

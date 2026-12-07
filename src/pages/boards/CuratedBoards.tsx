@@ -106,7 +106,7 @@ export default function CuratedBoards() {
       <div className="px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Editorial Masthead */}
         <header className="pb-4 space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="pb-2 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-4 max-w-3xl">
               <h1 className="text-5xl sm:text-7xl md:text-8xl font-inter-tight font-medium tracking-tight text-foreground leading-[0.95]">
                 Boards
@@ -125,13 +125,17 @@ export default function CuratedBoards() {
                   </span>
                   Boards
                 </div>
-                <div className="h-8 w-px bg-foreground/10" />
-                <div>
-                  <span className="block text-2xl font-inter-tight font-semibold text-foreground tracking-tight">
-                    {totalFontsCurated}
-                  </span>
-                  Placements
-                </div>
+                {showAdminControls && (
+                  <>
+                    <div className="h-8 w-px bg-foreground/10" />
+                    <div>
+                      <span className="block text-2xl font-inter-tight font-semibold text-foreground tracking-tight">
+                        {totalFontsCurated}
+                      </span>
+                      Placements
+                    </div>
+                  </>
+                )}
               </div>
 
               {showAdminControls && (
@@ -151,7 +155,7 @@ export default function CuratedBoards() {
           </div>
 
           {/* Search & Tag Filters */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* <div className="relative w-full md:max-w-sm">
               <Search
                 size={16}
@@ -195,7 +199,7 @@ export default function CuratedBoards() {
                 </div>
               )}
 
-              {allTags.length > 0 && (
+              {/* {allTags.length > 0 && (
                 <>
                   <button
                     type="button"
@@ -221,7 +225,7 @@ export default function CuratedBoards() {
                     </button>
                   ))}
                 </>
-              )}
+              )} */}
             </div>
           </div>
         </header>

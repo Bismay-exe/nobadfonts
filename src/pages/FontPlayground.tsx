@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import SEO from '../components/shared/SEO';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Share2, Plus, X, ChevronDown } from 'lucide-react';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 interface PlaygroundFont {
     id: string;
@@ -272,7 +273,7 @@ export default function FontPlayground() {
                                             style={{ maxHeight: '300px' }}
                                         >
                                             <div className="p-2 border-b border-border/30">
-                                                <input
+                                                <SmoothInput
                                                     autoFocus
                                                     type="text"
                                                     placeholder="Search fonts..."
@@ -284,7 +285,7 @@ export default function FontPlayground() {
                                             <div className="overflow-y-auto" style={{ maxHeight: '240px' }}>
                                                 {fontsLoading ? (
                                                     <div className="flex justify-center py-6">
-                                                        <div className="w-5 h-5 rounded-full border-2 border-foreground/10 border-t-[var(--color-foreground)] animate-spin" />
+                                                        <div className="w-5 h-5 rounded-full border-2 border-foreground/10 border-t-foreground animate-spin" />
                                                     </div>
                                                 ) : filteredFonts.map(font => (
                                                     <button
@@ -434,7 +435,7 @@ function PlaygroundCanvas({ slot }: { slot: FontSlot }) {
         >
             {slot.font ? (
                 <p
-                    className="w-full text-center select-text break-words"
+                    className="w-full text-center select-text wrap-break-word"
                     style={{
                         fontFamily,
                         fontSize: `${slot.fontSize}px`,

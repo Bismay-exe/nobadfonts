@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { scrollPositions } from '../components/layout/ScrollRestoration';
-import { useViewMode } from '../hooks/useViewMode';
+import { useExpandedMode, useLayoutMode, useViewMode } from '../hooks/useViewMode';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { Filters } from '../components/fonts/Filters';
 import FontCard from '../components/fonts/FontCard';
@@ -51,9 +51,9 @@ export default function FontsCatalog() {
     }, [setSearchParams]);
 
     const [viewMode, setViewMode] = useViewMode();
-    const [layoutMode, setLayoutMode] = useState<'masonry' | 'list'>('masonry');
+    const [layoutMode, setLayoutMode] = useLayoutMode('masonry');
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
-    const [globalExpanded, setGlobalExpanded] = useState(true);
+    const [globalExpanded, setGlobalExpanded] = useExpandedMode(true);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
     const [isBulkToggling, setIsBulkToggling] = useState(false);
     const bulkToggleTimeoutRef = useRef<any>(null);

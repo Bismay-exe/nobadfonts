@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Image as ImageIcon, LayoutGrid, X, Sparkles, Trash2 } from 'lucide-react';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 import {
   slugifyBoardTitle,
   type CuratedBoard,
@@ -205,7 +206,7 @@ export default function CuratedBoardModal({
                 <label htmlFor="cb-title" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                   Title *
                 </label>
-                <input
+                <SmoothInput
                   id="cb-title"
                   type="text"
                   value={title}
@@ -220,7 +221,7 @@ export default function CuratedBoardModal({
                 <label htmlFor="cb-slug" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                   URL Slug *
                 </label>
-                <input
+                <SmoothInput
                   id="cb-slug"
                   type="text"
                   value={slug}
@@ -239,7 +240,7 @@ export default function CuratedBoardModal({
               <label htmlFor="cb-subtitle" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                 Editorial Kicker / Subtitle
               </label>
-              <input
+              <SmoothInput
                 id="cb-subtitle"
                 type="text"
                 value={subtitle}
@@ -268,7 +269,7 @@ export default function CuratedBoardModal({
                 <label htmlFor="cb-tags" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                   Tags (comma-separated)
                 </label>
-                <input
+                <SmoothInput
                   id="cb-tags"
                   type="text"
                   value={tagsInput}
@@ -296,7 +297,7 @@ export default function CuratedBoardModal({
               <label htmlFor="cb-cover" className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                 Cover Image URL (Optional — leaves live font specimen if blank)
               </label>
-              <input
+              <SmoothInput
                 id="cb-cover"
                 type="url"
                 value={coverImageUrl}
@@ -364,12 +365,13 @@ export default function CuratedBoardModal({
                     style={{ backgroundColor: hex }}
                   />
                 ))}
-                <input
+                <SmoothInput
                   type="text"
                   value={accentColor}
                   onChange={(e) => setAccentColor(e.target.value)}
                   aria-label="Custom accent hex"
-                  className="w-24 px-2.5 py-1 rounded-lg bg-foreground/4 border border-foreground/10 text-xs font-mono text-foreground"
+                  wrapperClassName="w-24"
+                  className="w-full px-2.5 py-1 rounded-lg bg-foreground/4 border border-foreground/10 text-xs font-mono text-foreground"
                 />
               </div>
             </div>

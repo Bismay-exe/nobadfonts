@@ -29,7 +29,7 @@ import {
     type ScrollProgressSection,
 } from '../components/font-details';
 import AdminOgImageManager from '../components/fonts/AdminOgImageManager';
-import ContextPreview from '../components/fonts/ContextPreview';
+// import ContextPreview from '../components/fonts/ContextPreview';
 import LoadingState from '../components/shared/LoadingState';
 import FontFamilyOverview from '../components/font-details/FontFamilyOverview';
 import { usePageReady } from '../components/transitions/PageTransition';
@@ -339,7 +339,7 @@ export default function FontDetails() {
             { id: 'tester', label: 'Type Tester' },
             { id: 'integration', label: 'Integration' },
             { id: 'glyphs', label: 'Glyphs' },
-            { id: 'context', label: 'Context' },
+            // { id: 'context', label: 'Context' },
         ];
         if (similarFonts && similarFonts.length > 0) {
             list.push({ id: 'similar', label: 'Similar' });
@@ -562,7 +562,7 @@ export default function FontDetails() {
                 </div>
 
                 {/* 7. Real-World Context Preview */}
-                <div id="context" className="hidden scroll-mt-24 space-y-8 mt-40">
+                {/* <div id="context" className="hidden scroll-mt-24 space-y-8 mt-40">
                     <div className="flex justify-center items-center gap-4 py-10">
                         <h2 className="relative flex justify-end items-center text-4xl sm:text-6xl md:text-8xl font-inter-tight font-medium zuppercase ztracking-widest text-foreground">
                             Real-World <br className='md:hidden' />Context
@@ -572,7 +572,7 @@ export default function FontDetails() {
                     <div className="">
                         <ContextPreview fontFamily={font.name} />
                     </div>
-                </div>
+                </div> */}
 
                 {/* 8. Similar Fonts */}
                 <div id="similar" className="scroll-mt-24 pb-24">

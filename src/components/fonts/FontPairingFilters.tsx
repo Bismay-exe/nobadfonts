@@ -1,6 +1,7 @@
 import { Search, Type, Image } from 'lucide-react';
 import type { FontFilterParams } from '../../types/font';
 import { useState, useCallback, useMemo } from 'react';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface FiltersProps {
     filters: FontFilterParams;
@@ -155,14 +156,14 @@ export default function FontPairingFilters({ filters, onChange, viewMode, onView
                 <div className='flex gap-2 w-full'>
                     {/* Search */}
                     <div className="relative w-full">
-                        <input
+                        <SmoothInput
                             type="text"
                             placeholder="Search fonts..."
                             value={filters.query || ''}
                             onChange={(e) => handleChange('query', e.target.value)}
                             className="w-full pl-10 pr-4 py-2 border border-border bg-muted/10 rounded-full focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
                         />
-                        <Search className="absolute left-3 top-3 text-foreground" size={18} />
+                        <Search className="pointer-events-none absolute left-3 top-3 z-10 text-foreground" size={18} />
                     </div>
 
 

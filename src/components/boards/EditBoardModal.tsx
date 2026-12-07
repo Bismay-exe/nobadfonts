@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Board } from '../../hooks/useBoards';
 import { X } from 'lucide-react';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface EditBoardModalProps {
   board: Board;
@@ -102,7 +103,7 @@ export default function EditBoardModal({ board, isOpen, onClose, onUpdate, onDel
               <label htmlFor="board-name" className="block text-sm font-medium text-foreground mb-1.5">
                 Board Name
               </label>
-              <input
+              <SmoothInput
                 id="board-name"
                 type="text"
                 value={name}

@@ -18,6 +18,7 @@ import {
     ChevronDown, ChevronUp, RotateCcw, Star
 } from 'lucide-react';
 import { Toast } from '@capacitor/toast';
+import { SmoothInput } from '../../ui/skiper-ui/SmoothCarpetInput';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -322,8 +323,9 @@ function CandidateQueue({ onSelectCandidate }: { onSelectCandidate: (c: FontCand
         <div className="space-y-4">
             {/* Filters */}
             <div className="flex flex-wrap gap-3 items-center">
-                <input type="text" placeholder="Search family or repo..." value={search} onChange={e => setSearch(e.target.value)}
-                    className="flex-1 min-w-48 px-4 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
+                <SmoothInput type="text" placeholder="Search family or repo..." value={search} onChange={e => setSearch(e.target.value)}
+                    wrapperClassName="flex-1 min-w-48"
+                    className="w-full px-4 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
                 <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as StatusFilter)}
                     className="px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none cursor-pointer">
                     <option value="all">All statuses</option>
@@ -480,8 +482,9 @@ function CandidateDetail({ candidate, onBack, onActionComplete }: {
                     <div className="space-y-3">
                         <label className="block">
                             <span className="text-xs font-semibold text-muted">Family Name</span>
-                            <input value={editedFamily} onChange={e => setEditedFamily(e.target.value)}
-                                className="w-full mt-1 px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
+                            <SmoothInput value={editedFamily} onChange={e => setEditedFamily(e.target.value)}
+                                wrapperClassName="w-full mt-1"
+                                className="w-full px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
                         </label>
                         <label className="block">
                             <span className="text-xs font-semibold text-muted">Description</span>
@@ -490,8 +493,9 @@ function CandidateDetail({ candidate, onBack, onActionComplete }: {
                         </label>
                         <label className="block">
                             <span className="text-xs font-semibold text-muted">Designer</span>
-                            <input value={editedDesigner} onChange={e => setEditedDesigner(e.target.value)}
-                                className="w-full mt-1 px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
+                            <SmoothInput value={editedDesigner} onChange={e => setEditedDesigner(e.target.value)}
+                                wrapperClassName="w-full mt-1"
+                                className="w-full px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-accent transition-colors" />
                         </label>
                         {Object.keys(metadata).length > 0 && (
                             <div className="rounded-xl border border-foreground/8 bg-foreground/2 p-3 space-y-1.5">
@@ -600,8 +604,9 @@ function CandidateDetail({ candidate, onBack, onActionComplete }: {
             {candidate.status === 'needs_review' && (
                 <div className="flex flex-wrap gap-3 pt-2 border-t border-foreground/8">
                     <div className="flex gap-2 flex-1 min-w-48">
-                        <input value={rejectionReason} onChange={e => setRejectionReason(e.target.value)} placeholder="Rejection reason..."
-                            className="flex-1 px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-red-500/50 transition-colors" />
+                        <SmoothInput value={rejectionReason} onChange={e => setRejectionReason(e.target.value)} placeholder="Rejection reason..."
+                            wrapperClassName="flex-1 min-w-0"
+                            className="w-full px-3 py-2 rounded-xl border-2 border-foreground/12 bg-background text-foreground text-sm outline-none focus:border-red-500/50 transition-colors" />
                         <motion.button whileTap={{ scale: 0.95 }} onClick={() => void doAction('reject')} disabled={processing}
                             className="px-4 py-2 rounded-xl border-2 border-red-500/40 bg-red-500/10 text-red-400 text-sm font-bold flex items-center gap-1.5 hover:bg-red-500/20 transition-colors disabled:opacity-50">
                             <XCircle size={14} />Reject

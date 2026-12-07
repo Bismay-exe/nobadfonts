@@ -24,6 +24,7 @@ import FontCard from '../../components/fonts/FontCard';
 import FontSpecimen from '../../components/fonts/FontSpecimen';
 import Filters from '../../components/fonts/Filters';
 import CuratedBoardModal from '../../components/boards/CuratedBoardModal';
+import { SmoothInput } from '../../components/ui/skiper-ui/SmoothCarpetInput';
 import {
   useCuratedBoards,
   type CuratedBoard,
@@ -32,7 +33,7 @@ import {
 } from '../../hooks/useCuratedBoards';
 import { useAdminControls } from '../../hooks/useAdminControls';
 import { useAuth } from '../../contexts/AuthContext';
-import { useViewMode } from '../../hooks/useViewMode';
+import { useExpandedMode, useLayoutMode, useViewMode } from '../../hooks/useViewMode';
 import NotFound from '../NotFound';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import { supabase } from '../../lib/supabase';
@@ -85,7 +86,7 @@ export default function CuratedBoardDetail() {
 
   // Interactive filter & view state
   const [specimenText, setSpecimenText] = useState('');
-  const [layoutMode, setLayoutMode] = useState<'masonry' | 'list'>('list');
+  const [layoutMode, setLayoutMode] = useLayoutMode('list');
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -98,7 +99,7 @@ export default function CuratedBoardDetail() {
     sortBy: 'trending',
   });
   const [cardViewMode, setCardViewMode] = useViewMode();
-  const [globalExpanded, setGlobalExpanded] = useState(true);
+  const [globalExpanded, setGlobalExpanded] = useExpandedMode(true);
   const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
   const [isBulkToggling, setIsBulkToggling] = useState(false);
   const bulkToggleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -542,7 +543,7 @@ export default function CuratedBoardDetail() {
                 alt={board.title}
                 className="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none"
               />
-              <div className="opacity-100 absolute inset-0 bg-linear-to-t from-black zvia-transparent to-transparent pointer-events-none" />
+              <div className="opacity-100 absolute inset-0 bg-linear-to-t from-[#111111] zvia-transparent to-transparent pointer-events-none" />
             </>
           ) : (
             <div
@@ -626,9 +627,9 @@ export default function CuratedBoardDetail() {
             <div className="relative">
               <Search
                 size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+                className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-muted"
               />
-              <input
+              <SmoothInput
                 type="text"
                 value={catalogQuery}
                 onChange={(e) => setCatalogQuery(e.target.value)}
@@ -818,7 +819,7 @@ export default function CuratedBoardDetail() {
                   const noteBlock =
                     editingNoteId === entry.id && showAdminControls ? (
                       <div className="flex items-center gap-2 max-w-2xl pt-1">
-                        <input
+                        <SmoothInput
                           type="text"
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
@@ -827,7 +828,8 @@ export default function CuratedBoardDetail() {
                             if (e.key === 'Escape') setEditingNoteId(null);
                           }}
                           placeholder="Why was this font curated into this board?"
-                          className="flex-1 px-3.5 py-2 rounded-xl bg-card-background border border-foreground/15 text-sm text-foreground focus:outline-none focus:border-foreground"
+                          wrapperClassName="flex-1 min-w-0"
+                          className="w-full px-3.5 py-2 rounded-xl bg-card-background border border-foreground/15 text-sm text-foreground focus:outline-none focus:border-foreground"
                           autoFocus
                         />
                         <button

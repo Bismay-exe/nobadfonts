@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
-import { useViewMode } from '../hooks/useViewMode';
+import { useExpandedMode, useViewMode } from '../hooks/useViewMode';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { supabase } from '../lib/supabase';
 import FontCard from '../components/fonts/FontCard';
@@ -39,7 +39,7 @@ export default function DesignerFonts() {
     const [viewMode, setViewMode] = useViewMode();
     const [customText, setCustomText] = useState('');
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
-    const [globalExpanded, setGlobalExpanded] = useState(true);
+    const [globalExpanded, setGlobalExpanded] = useExpandedMode(true);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
     const [isBulkToggling, setIsBulkToggling] = useState(false);
     const bulkToggleTimeoutRef = useRef<any>(null);
@@ -150,7 +150,7 @@ export default function DesignerFonts() {
         if (bulkToggleTimeoutRef.current) clearTimeout(bulkToggleTimeoutRef.current);
         bulkToggleTimeoutRef.current = setTimeout(() => setIsBulkToggling(false), 450);
         setExpandedFontId(null);
-    }, [globalExpanded]);
+    }, [globalExpanded, setGlobalExpanded]);
 
     const columns =
         width > 1280 ? 4 :

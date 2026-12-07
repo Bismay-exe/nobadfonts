@@ -5,6 +5,7 @@ import { type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPoi
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { SmoothInput } from "../ui/skiper-ui/SmoothCarpetInput";
 import { MOODS, type MoodDefinition } from "@/config/moods";
 import { POPULAR_TAGS } from "@/config/search-fallbacks";
 import type { Font } from "@/types/font";
@@ -1243,7 +1244,7 @@ export function MorphingSearchChips({
           </div>
 
           {/* Input */}
-          <input
+          <SmoothInput
             ref={inputRef}
             type="text"
             role="combobox"
@@ -1259,8 +1260,9 @@ export function MorphingSearchChips({
             onFocus={() => setOpen(true)}
             onClick={() => setOpen(true)}
             onKeyDown={onKeyDown}
+            wrapperClassName="flex-1 min-w-0"
             className={cn(
-              "bg-transparent text-white outline-none placeholder:text-white/35 disabled:cursor-not-allowed text-ellipsis flex-1 min-w-0",
+              "bg-transparent text-white outline-none placeholder:text-white/35 disabled:cursor-not-allowed text-ellipsis w-full",
               isCompact ? "h-7 text-xs" : "h-9 text-sm",
             )}
           />

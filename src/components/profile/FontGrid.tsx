@@ -4,6 +4,7 @@ import FontCard from '../fonts/FontCard';
 import Filters from '../fonts/Filters';
 import type { Font, FontFilterParams } from '../../types/font';
 import { useWindowSize } from '../../hooks/useWindowSize';
+import { useExpandedMode } from '../../hooks/useViewMode';
 
 interface FontGridProps {
     fonts: Font[];
@@ -28,7 +29,7 @@ export default function FontGrid({ fonts, emptyMessage = "No fonts found.", load
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
     const [filters, setFilters] = useState<FontFilterParams>({ query: '', categories: [], sortBy: 'newest' });
     const [customText, setCustomText] = useState('');
-    const [globalExpanded, setGlobalExpanded] = useState(false);
+    const [globalExpanded, setGlobalExpanded] = useExpandedMode(false);
     const [bulkToggleVersion, setBulkToggleVersion] = useState(0);
     const [isBulkToggling, setIsBulkToggling] = useState(false);
     const bulkToggleTimeoutRef = useRef<any>(null);
@@ -40,7 +41,7 @@ export default function FontGrid({ fonts, emptyMessage = "No fonts found.", load
         if (bulkToggleTimeoutRef.current) clearTimeout(bulkToggleTimeoutRef.current);
         bulkToggleTimeoutRef.current = setTimeout(() => setIsBulkToggling(false), 450);
         setExpandedFontId(null);
-    }, []);
+    }, [setGlobalExpanded]);
 
     const columns =
         width > 1280 ? 4 :

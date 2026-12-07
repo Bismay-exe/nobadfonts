@@ -2,6 +2,7 @@ import { Trash2, MoveLeft, MoveRight, ImageIcon, Link as LinkIcon, Check, X, Sav
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Toast } from '@capacitor/toast';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 interface GalleryItem {
     id: string;
@@ -360,7 +361,7 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
 
                             {editingId === item.id && (
                                 <div className="absolute inset-0 z-20 bg-background flex flex-col justify-center gap-2 p-2">
-                                    <input
+                                    <SmoothInput
                                         type="url"
                                         value={editUrl}
                                         onChange={e => setEditUrl(e.target.value)}
@@ -401,12 +402,13 @@ export default function GalleryEditor({ font, user, initialImages, initialSizes,
 
                     {showUrlInput ? (
                         <div className="flex gap-1 h-8">
-                            <input
+                            <SmoothInput
                                 type="url"
                                 value={urlInput}
                                 onChange={e => setUrlInput(e.target.value)}
                                 placeholder="https://..."
-                                className="flex-1 min-w-0 bg-background/50 border border-foreground/20 rounded-lg px-2 text-xs text-foreground focus:outline-none focus:border-accent"
+                                wrapperClassName="flex-1 min-w-0"
+                                className="w-full bg-background/50 border border-foreground/20 rounded-lg px-2 text-xs text-foreground focus:outline-none focus:border-accent"
                                 autoFocus
                                 onKeyDown={e => e.key === 'Enter' && handleAddGalleryUrl()}
                             />

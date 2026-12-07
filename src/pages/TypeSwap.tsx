@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase';
 import SEO from '../components/shared/SEO';
 import { ChevronDown, RefreshCw } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 interface TemplateFont {
     id: string;
@@ -509,7 +510,7 @@ function FontSelectorDropdown({
                             style={{ maxHeight: '280px' }}
                         >
                             <div className="p-2 border-b border-border/30">
-                                <input
+                                <SmoothInput
                                     autoFocus
                                     type="text"
                                     placeholder="Search..."

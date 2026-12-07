@@ -4,6 +4,7 @@ import { X, Plus, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { cn } from '../../lib/utils';
+import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
 
 export const NOBADFONTS_AVATARS = [
     'https://api.dicebear.com/8.x/thumbs/svg?seed=nbf1&backgroundColor=0ea5e9',
@@ -403,7 +404,7 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                             <div className="w-full sm:w-auto space-y-6">
                                 <div>
                                     <label className="block text-sm font-medium text-muted/60 mb-1.5 pl-2 tracking-wider uppercase">Full Name</label>
-                                    <input
+                                    <SmoothInput
                                         type="text"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
@@ -415,8 +416,8 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                                 <div>
                                     <label className="block text-sm font-medium text-muted/60 mb-1.5 pl-2 tracking-wider uppercase">Username</label>
                                     <div className="relative">
-                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/40 font-bold">@</span>
-                                        <input
+                                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted/40 font-bold">@</span>
+                                        <SmoothInput
                                             type="text"
                                             value={username}
                                             onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
@@ -446,7 +447,7 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                             <div className="space-y-3">
                                 {/* Personal Website */}
                                 <div className="relative">
-                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/40">
+                                    <span className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted/40">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 32 32">
                                             <g fill="currentColor">
                                                 <path d="M27.527 4.318c-3.09-3.09-8.12-3.09-11.21 0l-4 4q-.34.345-.63.72a9.1 9.1 0 0 1 3.84-.131q.387.068.77.17l.009.062l2.421-2.421a4.52 4.52 0 0 1 6.4 0c1.76 1.77 1.77 4.64 0 6.4l-4 4c-.76.76-1.73 1.17-2.72 1.28c-1.31.14-2.68-.27-3.68-1.28a4.5 4.5 0 0 1-1.24-2.417a3.25 3.25 0 0 0-1.886.91l-1.086 1.087a7.9 7.9 0 0 0 1.812 2.82a7.86 7.86 0 0 0 4.21 2.19a7.99 7.99 0 0 0 7-2.2l4-4c3.08-3.07 3.08-8.1-.01-11.19" />
@@ -454,7 +455,7 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                                             </g>
                                         </svg>
                                     </span>
-                                    <input
+                                    <SmoothInput
                                         type="url"
                                         value={website}
                                         onChange={(e) => setWebsite(e.target.value)}
@@ -467,10 +468,10 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                                 {socialLinks.map((link, idx) => (
                                     <div key={idx} className="flex items-center gap-2">
                                         <div className="relative flex-1">
-                                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/60 flex items-center justify-center">
+                                            <span className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted/60 flex items-center justify-center">
                                                 {getSocialIcon(link)}
                                             </span>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={link}
                                                 onChange={(e) => {
@@ -513,11 +514,11 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                             </div>
                         </div>
 
-                        <div>
+                        {/* <div>
                             <label className="block text-sm font-medium text-muted/60 mb-1.5 pl-2 tracking-wider uppercase">Donations</label>
                             <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/40 font-bold">paypal.me/</span>
-                                <input
+                                <span className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted/40 font-bold">paypal.me/</span>
+                                <SmoothInput
                                     type="text"
                                     value={paypalMe}
                                     onChange={(e) => setPaypalMe(e.target.value)}
@@ -525,7 +526,7 @@ export default function SettingsForm({ isOpen, onCancel }: { isOpen?: boolean; o
                                     placeholder="username"
                                 />
                             </div>
-                        </div>
+                        </div> */}
 
                         <div className="flex justify-end gap-3 pt-4 border-t border-border/40 mt-6">
                             <button

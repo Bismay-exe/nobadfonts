@@ -12,6 +12,7 @@ import type { FontFilterParams } from "../../types/font";
 import React, { useState, useRef, useEffect } from "react";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { Squircle } from "react-ios-corners";
+import { SmoothInput } from "../ui/skiper-ui/SmoothCarpetInput";
 
 interface FiltersProps {
     filters: FontFilterParams;
@@ -253,12 +254,13 @@ export const Filters = React.memo(
 
                             {/* 2. Search Input (Desktop Only) */}
                             <div className="hidden lg:flex items-center h-full bg-background/0">
-                                <input
+                                <SmoothInput
                                     type="text"
                                     placeholder="Search fonts..."
                                     value={localQuery}
                                     onChange={(e) => handleQueryChange(e.target.value)}
-                                    className="flex-1 w-0 min-w-40 lg:min-w-64 border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/50 px-2 lg:px-4 h-11 selection:text-selection-text"
+                                    wrapperClassName="flex-1 min-w-40 lg:min-w-64"
+                                    className="w-full border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/50 px-2 lg:px-4 h-11 selection:text-selection-text"
                                 />
                                 <button
                                     onClick={() => handleQueryChange("")}
@@ -408,7 +410,7 @@ export const Filters = React.memo(
                                         {showExpandToggle && onToggleAll && (
                                             <>
                                                 <div
-                                                    className={`w-px h-6 bg-card-foreground mx-1 ${layoutMode === "list" ? "hidden md:block" : ""
+                                                    className={`w-px h-6 bg-muted mx-1 ${layoutMode === "list" ? "hidden md:block" : ""
                                                         }`}
                                                 ></div>
                                                 <Squircle
@@ -475,7 +477,13 @@ export const Filters = React.memo(
                                                 }`}
                                             title="Masonry View"
                                         >
-                                            <LayoutGrid size={18} strokeWidth={2.2} />
+                                            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5.94827 0.114293C4.58478 -0.0380976 3.17574 -0.0380976 1.81224 0.114293C0.935063 0.212331 0.22576 0.903085 0.122317 1.78752C-0.0407725 3.18194 -0.0407724 4.59061 0.122317 5.98503C0.22576 6.86947 0.935063 7.56022 1.81224 7.65826C3.17574 7.81065 4.58478 7.81065 5.94827 7.65826C6.82545 7.56022 7.53475 6.86947 7.6382 5.98503C7.80129 4.59061 7.80129 3.18194 7.6382 1.78752C7.53475 0.903085 6.82545 0.212331 5.94827 0.114293Z" fill="currentColor" />
+                                                <path d="M5.94827 10.1143C4.58478 9.9619 3.17574 9.9619 1.81224 10.1143C0.935063 10.2123 0.22576 10.9031 0.122317 11.7875C-0.0407725 13.1819 -0.0407724 14.5906 0.122317 15.985C0.22576 16.8695 0.935063 17.5602 1.81224 17.6583C3.17574 17.8106 4.58478 17.8106 5.94827 17.6583C6.82545 17.5602 7.53475 16.8695 7.6382 15.985C7.80129 14.5906 7.80129 13.1819 7.6382 11.7875C7.53475 10.9031 6.82545 10.2123 5.94827 10.1143Z" fill="currentColor" />
+                                                <path d="M15.9483 0.114293C14.5848 -0.0380976 13.1758 -0.0380976 11.8123 0.114293C10.9351 0.212331 10.2258 0.903085 10.1223 1.78752C9.95924 3.18194 9.95924 4.59061 10.1223 5.98503C10.2258 6.86947 10.9351 7.56022 11.8123 7.65826C13.1758 7.81065 14.5848 7.81065 15.9483 7.65826C16.8255 7.56022 17.5348 6.86947 17.6382 5.98503C17.8013 4.59061 17.8013 3.18194 17.6382 1.78752C17.5348 0.903085 16.8255 0.212331 15.9483 0.114293Z" fill="currentColor" />
+                                                <path d="M15.9483 10.1143C14.5848 9.9619 13.1758 9.9619 11.8123 10.1143C10.9351 10.2123 10.2258 10.9031 10.1223 11.7875C9.95924 13.1819 9.95924 14.5906 10.1223 15.985C10.2258 16.8695 10.9351 17.5602 11.8123 17.6583C13.1758 17.8106 14.5848 17.8106 15.9483 17.6583C16.8255 17.5602 17.5348 16.8695 17.6382 15.985C17.8013 14.5906 17.8013 13.1819 17.6382 11.7875C17.5348 10.9031 16.8255 10.2123 15.9483 10.1143Z" fill="currentColor" />
+                                            </svg>
+
                                         </Squircle>
                                         <Squircle
                                             radius={40}
@@ -490,7 +498,11 @@ export const Filters = React.memo(
                                                 }`}
                                             title="Specimen List View"
                                         >
-                                            <List size={18} strokeWidth={2.2} />
+                                            <svg width="17" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M15.8684 0.354485C11.0353 -0.118162 6.16763 -0.118162 1.33455 0.354485C0.899828 0.396998 0.533759 0.695141 0.399995 1.1072C-0.133332 2.75012 -0.133332 4.5423 0.399995 6.18522C0.533758 6.59728 0.899827 6.89542 1.33455 6.93793C6.16763 7.41058 11.0353 7.41058 15.8684 6.93793C16.3031 6.89542 16.6692 6.59728 16.8029 6.18522C17.3363 4.5423 17.3363 2.75012 16.8029 1.1072C16.6692 0.695141 16.3031 0.396998 15.8684 0.354485Z" fill="currentColor" />
+                                                <path d="M15.8684 9.85449C11.0353 9.38184 6.16763 9.38184 1.33455 9.85449C0.899828 9.897 0.533759 10.1951 0.399995 10.6072C-0.133332 12.2501 -0.133332 14.0423 0.399995 15.6852C0.533758 16.0973 0.899827 16.3954 1.33455 16.4379C6.16763 16.9106 11.0353 16.9106 15.8684 16.4379C16.3031 16.3954 16.6692 16.0973 16.8029 15.6852C17.3363 14.0423 17.3363 12.2501 16.8029 10.6072C16.6692 10.1951 16.3031 9.897 15.8684 9.85449Z" fill="currentColor" />
+                                            </svg>
+
                                         </Squircle>
                                     </>
                                 )}
@@ -516,12 +528,13 @@ export const Filters = React.memo(
                                 className="bg-card-foreground"
                             >
                                 <div className="flex items-center gap-2 px-4 py-2">
-                                    <input
+                                    <SmoothInput
                                         ref={searchInputRef}
                                         type="text"
                                         placeholder="Search fonts..."
                                         value={localQuery}
                                         onChange={(e) => handleQueryChange(e.target.value)}
+                                        wrapperClassName="flex-1 min-w-0"
                                         className="bg-transparent border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/40 w-full"
                                     />
                                     {localQuery && (
@@ -553,12 +566,13 @@ export const Filters = React.memo(
                                 className="bg-card-foreground"
                             >
                                 <div className="flex items-center gap-2 px-4 py-2">
-                                    <input
+                                    <SmoothInput
                                         ref={customTextInputRef}
                                         type="text"
                                         placeholder="Type something..."
                                         value={localCustomText}
                                         onChange={(e) => handleCustomTextChange(e.target.value)}
+                                        wrapperClassName="flex-1 min-w-0"
                                         className="bg-transparent border-none! outline-none! text-background text-lg font-inter-tight font-medium placeholder:text-background/40 w-full"
                                     />
                                     {localCustomText && (

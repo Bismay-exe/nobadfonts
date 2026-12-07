@@ -18,6 +18,7 @@ import { extractRichFontMetadata } from '../utils/fontMetadataExtractor';
 import { JsonImportModal, type FontFormState } from '../components/fonts/JsonImportModal';
 import { cleanUrl, isValid1001FontsUrl, normalize1001FontsUrl } from '../utils/urlHelper';
 import TurnstileWidget from '../components/shared/TurnstileWidget';
+import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
 
 export const LICENSE_OPTIONS = [
     {
@@ -1271,7 +1272,7 @@ const Upload = () => {
                                 <div className="flex justify-between items-start mb-4">
                                     <div>
                                         {variant.isCustom ? (
-                                            <input
+                                            <SmoothInput
                                                 type="text"
                                                 value={variant.name}
                                                 onChange={(e) => updateVariantName(variant.id, e.target.value)}
@@ -1372,7 +1373,7 @@ const Upload = () => {
                             <label className="block font-bold mb-1 uppercase text-sm">
                                 Font Name <span className="text-warning">*</span>
                             </label>
-                            <input
+                            <SmoothInput
                                 value={formState.name}
                                 onChange={(e) => handleFieldChange('name', e.target.value)}
                                 placeholder="e.g. Cabinet Grotesk"
@@ -1389,7 +1390,7 @@ const Upload = () => {
                             <label className="block font-bold mb-1 uppercase text-sm">
                                 Designer <span className="text-xs font-normal text-muted lowercase">(optional)</span>
                             </label>
-                            <input
+                            <SmoothInput
                                 value={formState.designer}
                                 onChange={(e) => handleFieldChange('designer', e.target.value)}
                                 placeholder="e.g. Matthieu Salvaggio (or leave blank)"
@@ -1474,7 +1475,7 @@ const Upload = () => {
                             ))}
                         </div>
                         <div className="pt-2">
-                            <input
+                            <SmoothInput
                                 type="url"
                                 value={formState.licenseUrl}
                                 onChange={(e) => handleFieldChange('licenseUrl', e.target.value)}
@@ -1599,7 +1600,7 @@ const Upload = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Foundry</label>
-                                            <input
+                                            <SmoothInput
                                                 value={formState.foundry}
                                                 onChange={(e) => handleFieldChange('foundry', e.target.value)}
                                                 placeholder="e.g. Indian Type Foundry"
@@ -1608,7 +1609,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Publisher</label>
-                                            <input
+                                            <SmoothInput
                                                 value={formState.publisher}
                                                 onChange={(e) => handleFieldChange('publisher', e.target.value)}
                                                 placeholder="e.g. Fontshare"
@@ -1682,7 +1683,7 @@ const Upload = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Official Website</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.officialWebsite}
                                                 onChange={(e) => handleFieldChange('officialWebsite', e.target.value)}
@@ -1692,7 +1693,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Official Font Page</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.officialFontPage}
                                                 onChange={(e) => handleFieldChange('officialFontPage', e.target.value)}
@@ -1702,7 +1703,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">GitHub Repository</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.githubUrl}
                                                 onChange={(e) => handleFieldChange('githubUrl', e.target.value)}
@@ -1712,7 +1713,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Purchase / Commercial URL</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.purchaseUrl}
                                                 onChange={(e) => handleFieldChange('purchaseUrl', e.target.value)}
@@ -1722,7 +1723,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Free Download URL</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.freeDownloadUrl}
                                                 onChange={(e) => handleFieldChange('freeDownloadUrl', e.target.value)}
@@ -1732,7 +1733,7 @@ const Upload = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold mb-1 uppercase">Google Fonts URL</label>
-                                            <input
+                                            <SmoothInput
                                                 type="url"
                                                 value={formState.googleFontsUrl}
                                                 onChange={(e) => handleFieldChange('googleFontsUrl', e.target.value)}
@@ -1858,11 +1859,12 @@ const Upload = () => {
                     <div className="flex gap-2">
                         {showUrlInput ? (
                             <div className="flex items-center gap-2">
-                                <input
+                                <SmoothInput
                                     type="url"
                                     value={urlInput}
                                     onChange={e => setUrlInput(e.target.value)}
                                     placeholder="https://..."
+                                    wrapperClassName="w-auto"
                                     className="bg-background border-2 border-border rounded-xl px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-foreground"
                                     autoFocus
                                 />
@@ -1901,7 +1903,7 @@ const Upload = () => {
                         <p className="text-[10px] text-muted mb-2">
                             Paste the font page URL and the pipeline will automatically fetch all specimen images and the download ZIP when processing.
                         </p>
-                        <input
+                        <SmoothInput
                             type="url"
                             value={source1001Fonts}
                             onChange={(e) => setSource1001Fonts(e.target.value)}

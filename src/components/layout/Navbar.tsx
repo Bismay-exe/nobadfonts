@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { useAuth } from "../../contexts/AuthContext";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { cn } from "../../lib/utils";
-import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, Search, X, Menu, Star, ShieldAlert, LayoutDashboard } from "lucide-react";
+import { Type, Combine, Terminal, Users, Shield, Plus, Sun, Moon, UserRound, BookOpen, Search, X, Menu, Star, ShieldAlert, LayoutDashboard, Bot } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "../../contexts/ThemeContext";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
@@ -321,7 +321,7 @@ export default function Navbar() {
         [profile?.role],
     );
 
-    const otherLinks: NavLinkItem[] = [
+    const userLinks: NavLinkItem[] = [
         {
             name: "Favourites",
             path: user ? "/@me/favourites" : "/auth",
@@ -354,7 +354,7 @@ export default function Navbar() {
             disabled: false,
             status: undefined,
             svg: (
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2.048 18.566A2 2 0 0 0 4 21h16a2 2 0 0 0 1.952-2.434l-2-9A2 2 0 0 0 18 8H6a2 2 0 0 0-1.952 1.566z"
                         className="fill-current" />
                     <path d="M8 11V6a4 4 0 0 1 8 0v5" />
@@ -366,13 +366,24 @@ export default function Navbar() {
         //     path: "/mcp",
         //     icon: Bot,
         //     svg: (
-        //         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">
-        //             <path fill="currentColor" d="M9.052 1.684a1 1 0 0 1 1.896.633l-4 12a1 1 0 0 1-1.896-.633zM3.293 4.293a1 1 0 1 1 1.414 1.414L2.414 8l2.293 2.293a1 1 0 1 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414zm8 0a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L13.586 8l-2.293-2.293a1 1 0 0 1 0-1.414" />
+        //         <svg width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+        //             <path d="M0.5 6.5C0.5 3.18629 3.13463 0.5 6.38461 0.5H13.359C15.646 0.5 17.5 2.39035 17.5 4.72222C17.5 7.05409 15.646 8.94444 13.359 8.94444H6.26007C4.93601 8.94444 3.86264 7.85003 3.86264 6.5C3.86264 5.14997 4.93601 4.05556 6.26007 4.05556H13.1099C13.471 4.05556 13.7637 4.35403 13.7637 4.72222C13.7637 5.09041 13.471 5.38889 13.1099 5.38889H6.26007C5.65822 5.38889 5.17033 5.88635 5.17033 6.5C5.17033 7.11365 5.65822 7.61111 6.26007 7.61111H13.359C14.9238 7.61111 16.1923 6.31771 16.1923 4.72222C16.1923 3.12673 14.9238 1.83333 13.359 1.83333H6.38461C3.85685 1.83333 1.80769 3.92267 1.80769 6.5C1.80769 9.07733 3.85685 11.1667 6.38462 11.1667H13.1099C13.471 11.1667 13.7637 11.4651 13.7637 11.8333C13.7637 12.2015 13.471 12.5 13.1099 12.5H6.38462C3.13463 12.5 0.5 9.81371 0.5 6.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" stroke-linecap="round" stroke="currentColor" />
         //         </svg>
         //     ),
         //     status: "soon",
-        //     disabled: true,
+        //     disabled: false,
         // },
+        {
+            name: "Connected Apps",
+            path: "/connected-apps",
+            icon: Bot,
+            svg: (
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 1792 1792">
+                    <path fill="currentColor" d="M1755 453q37 38 37 90.5t-37 90.5l-401 400l150 150l-160 160q-163 163-389.5 186.5T543 1430l-362 362H0v-181l362-362q-124-185-100.5-411.5T448 448l160-160l150 150l400-401q38-37 91-37t90 37t37 90.5t-37 90.5L939 619l234 234l401-400q38-37 91-37t90 37" />
+                </svg>
+            ),
+            disabled: false,
+        },
     ]
 
     const desktopNavLinks: DesktopNavLinkItem[] = useMemo(
@@ -882,21 +893,21 @@ export default function Navbar() {
                                                     setDesktopMenuOpen(false);
                                                 }}
                                                 className={cn(
-                                                    "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-100 ease-in-out",
+                                                    "flex items-center justify-betweenz gap-4 rounded-xl px-1 py-1 text-sm font-medium transition-colors duration-100 ease-in-out",
                                                     isActive
                                                         ? "bg-border text-foreground"
                                                         : "text-foreground hover:bg-foreground/10"
                                                 )}
                                             >
+                                                <span className={cn("bg-foreground/0 p-2.5 rounded-lg", isActive ? "text-foreground" : "text-muted group-hover:text-foreground text-[16px]")}>
+                                                    {link.svg}
+                                                </span>
                                                 <span className={cn(
                                                     "font-inter-tight flex items-center gap-1.5 transition-colors duration-200",
                                                     isActive ? "text-foreground" : "text-muted group-hover:text-foreground"
                                                 )}>
                                                     {link.name}
                                                     <StatusBadge status={link.status} badge={link.badge} size="sm" />
-                                                </span>
-                                                <span className={cn(isActive ? "text-foreground" : "text-muted group-hover:text-foreground")}>
-                                                    {link.svg}
                                                 </span>
                                             </Link>
                                         );
@@ -907,7 +918,7 @@ export default function Navbar() {
 
                                 {/* other links */}
                                 <div className="space-y-0.5">
-                                    {otherLinks.map((link) => {
+                                    {userLinks.map((link) => {
                                         const isActive = location.pathname === link.path;
                                         if (link.disabled) {
                                             return (
@@ -915,6 +926,7 @@ export default function Navbar() {
                                                     key={link.path}
                                                     className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium opacity-40 cursor-not-allowed select-none text-muted"
                                                 >
+                                                    <span className="text-muted/60">{link.svg}</span>
                                                     <span className="font-inter-tight flex items-center gap-1.5 text-muted">
                                                         {link.name}
                                                         {link.name === "Bag" && bagCount > 0 && (
@@ -924,7 +936,6 @@ export default function Navbar() {
                                                         )}
                                                         <StatusBadge status={link.status} badge={link.badge} size="sm" />
                                                     </span>
-                                                    <span className="text-muted/60">{link.svg}</span>
                                                 </div>
                                             );
                                         }
@@ -940,12 +951,15 @@ export default function Navbar() {
                                                     setDesktopMenuOpen(false);
                                                 }}
                                                 className={cn(
-                                                    "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-100 ease-in-out",
+                                                    "flex items-center justify-betweenz gap-4 rounded-xl px-1 py-1 text-sm font-medium transition-colors duration-100 ease-in-out",
                                                     isActive
                                                         ? "bg-border text-foreground"
                                                         : "text-foreground hover:bg-foreground/10"
                                                 )}
                                             >
+                                                <span className={cn("bg-foreground/0 p-2.5 rounded-lg", isActive ? "text-foreground" : "text-muted group-hover:text-foreground text-[16px]")}>
+                                                    {link.svg}
+                                                </span>
                                                 <span className={cn(
                                                     "font-inter-tight flex items-center gap-1.5 transition-colors duration-200",
                                                     isActive ? "text-foreground" : "text-muted group-hover:text-foreground"
@@ -957,9 +971,6 @@ export default function Navbar() {
                                                         </span>
                                                     )}
                                                     <StatusBadge status={link.status} badge={link.badge} size="sm" />
-                                                </span>
-                                                <span className={cn(isActive ? "text-foreground" : "text-muted group-hover:text-foreground")}>
-                                                    {link.svg}
                                                 </span>
                                             </Link>
                                         );
@@ -1184,28 +1195,27 @@ export default function Navbar() {
                                                             initial={{ opacity: 0, x: 15 }}
                                                             animate={{ opacity: 1, x: 0 }}
                                                             transition={{ delay: index * 0.035, duration: 0.3 }}
-                                                            className="flex sm:flex-row-reverse items-center justify-between sm:justify-end sm:gap-4 py-2 md:py-2.5"
+                                                            className="flex items-center justify-betweenz gap-4 sm:gap-4 py-2 md:py-2.5"
                                                         >
+                                                            <span className={cn("bg-foreground/10 p-2.5 rounded-lg", isActive ? "text-foreground" : "text-muted group-hover:text-foreground text-[16px]")}>
+                                                                {link.svg}
+                                                            </span>
                                                             <span
                                                                 className={cn(
-                                                                    "font-inter-tight text-[2rem] sm:text-[2rem] leading-none transition-colors duration-200 flex items-center",
+                                                                    "font-inter text-[22px] leading-none transition-colors duration-200 flex items-center",
                                                                     isActive ? "text-foreground" : "text-muted/60 group-hover:text-foreground"
                                                                 )}
                                                             >
                                                                 {link.name}
                                                                 <StatusBadge status={link.status} badge={link.badge} size="lg" />
                                                             </span>
-
-                                                            <span className={cn("sm:hiddenz", isActive ? "text-foreground" : "text-muted/60 group-hover:text-foreground")}>
-                                                                {link.svg}
-                                                            </span>
                                                         </motion.div>
                                                     </Link>
                                                 );
                                             })}
                                         </div>
-                                        <div className="mt-6 flex-1 bg-card-background px-6 py-4 rounded-3xl">
-                                            {otherLinks.map((link, index) => {
+                                        <div className="mt-6 sm:mt-0 flex-1 sm:bg-card-background sm:px-4 sm:py-2 sm:rounded-3xl">
+                                            {userLinks.map((link, index) => {
                                                 const isActive = location.pathname === link.path;
                                                 if (link.disabled) {
                                                     return (
@@ -1251,14 +1261,15 @@ export default function Navbar() {
                                                             initial={{ opacity: 0, x: 15 }}
                                                             animate={{ opacity: 1, x: 0 }}
                                                             transition={{ delay: index * 0.035, duration: 0.3 }}
-                                                            className="flex items-center justify-between py-2 md:py-2.5"
+                                                            className="flex items-center justify-betweenz gap-4 py-2 md:py-2.5"
                                                         >
-                                                            <span
-                                                                className={cn(
-                                                                    "font-inter-tight text-[2rem] sm:text-[2rem] leading-none transition-colors duration-200 flex items-center",
-                                                                    isActive ? "text-foreground" : "text-muted/60 group-hover:text-foreground"
-                                                                )}
-                                                            >
+                                                            <span className={cn("bg-foreground/10 p-2.5 rounded-lg", isActive ? "text-foreground" : "text-muted group-hover:text-foreground text-[16px]")}>
+                                                                {link.svg}
+                                                            </span>
+                                                            <span className={cn(
+                                                                "font-inter text-[22px] leading-none transition-colors duration-200 flex items-center",
+                                                                isActive ? "text-foreground" : "text-muted/60 group-hover:text-foreground"
+                                                            )}>
                                                                 {link.name}
                                                                 {link.name === "Bag" && bagCount > 0 && (
                                                                     <span className="ml-2 text-lg bg-foreground/90 text-background tracking-normal px-2 py-0 rounded-full">
@@ -1266,10 +1277,6 @@ export default function Navbar() {
                                                                     </span>
                                                                 )}
                                                                 <StatusBadge status={link.status} badge={link.badge} size="lg" />
-                                                            </span>
-
-                                                            <span className={cn(isActive ? "text-foreground" : "text-muted/60 group-hover:text-foreground")}>
-                                                                {link.svg}
                                                             </span>
                                                         </motion.div>
                                                     </Link>
