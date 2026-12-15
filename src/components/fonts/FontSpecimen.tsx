@@ -474,7 +474,7 @@ function FontSpecimen({
                             }}
                             aria-label={`Save ${font.name} to a board`}
                             title="Save to board"
-                            className="group/save flex items-center justify-center h-9 px-2.5 rounded-full overflow-hidden cursor-pointer transition-all duration-300 ease-out bg-foreground/6 hover:bg-foreground/10 text-foreground max-w-9 hover:max-w-36"
+                            className="group/save flex items-center justify-center h-9 px-2.5 rounded-lg overflow-hidden cursor-pointer transition-all duration-300 ease-out bg-foreground/8 hover:bg-foreground/12 text-foreground max-w-9 hover:max-w-36"
                         >
                             <svg
                                 className="flex h-9 w-4 shrink-0 items-center justify-center"
@@ -509,7 +509,7 @@ function FontSpecimen({
                                     : `Add ${font.name} to bag`
                             }
                             title={fontIsInBag ? "View in bag" : "Add to bag"}
-                            className="flex justify-center items-center group/bag h-9 px-2.5 rounded-full overflow-hidden cursor-pointer transition-all duration-500 ease-out bg-foreground/6 hover:bg-foreground/10 text-foreground max-w-9 hover:max-w-36"
+                            className="flex justify-center items-center group/bag h-9 px-2.5 rounded-lg overflow-hidden cursor-pointer transition-all duration-500 ease-out bg-foreground/8 hover:bg-foreground/12 text-foreground max-w-9 hover:max-w-36"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -540,7 +540,7 @@ function FontSpecimen({
                                 to={fontHref}
                                 aria-label={`View ${font.name} font details and specimen`}
                                 onClick={handleSpecimenNavigate}
-                                className="rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 pl-3 pr-1 group-hover/arrow:pr-3 rounded-l-2xl text-sm font-medium cursor-pointer"
+                                className="rounded-r-none group-hover/arrow:rounded-r-lg group-hover/arrow:rounded-l-lg flex justify-center items-center gap-1 text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 pl-3 pr-1 group-hover/arrow:pr-3 rounded-l-lg text-sm font-medium cursor-pointer"
                             >
                                 View
                             </Link>
@@ -548,7 +548,7 @@ function FontSpecimen({
                                 to={fontHref}
                                 aria-label={`View ${font.name} font details and specimen`}
                                 onClick={handleSpecimenNavigate}
-                                className="flex justify-center items-center text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 group-hover/arrow:rounded-l-2xl pl-1 pr-3 group-hover/arrow:pl-3 rounded-l-none rounded-r-2xl cursor-pointer"
+                                className="flex justify-center items-center text-card-background bg-card-foreground group-hover/arrow:text-background transition-all duration-300 ease-in-out h-8 group-hover/arrow:rounded-l-2xl pl-1 pr-3 group-hover/arrow:pl-3 rounded-l-none rounded-r-lg group-hover/arrow:rounded-r-2xl cursor-pointer"
                             >
                                 <svg
                                     className="group-hover/arrow:rotate-45 transition-transform duration-300 ease-in-out"

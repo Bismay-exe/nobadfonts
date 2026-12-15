@@ -35,17 +35,17 @@ export default function CuratedBoards() {
     fetchBoards();
   }, [fetchBoards]);
 
-  const allTags = useMemo(() => {
-    const counts = new Map<string, number>();
-    boards.forEach((b) => {
-      b.tags.forEach((tag) => {
-        counts.set(tag, (counts.get(tag) ?? 0) + 1);
-      });
-    });
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([tag]) => tag);
-  }, [boards]);
+  // const allTags = useMemo(() => {
+  //   const counts = new Map<string, number>();
+  //   boards.forEach((b) => {
+  //     b.tags.forEach((tag) => {
+  //       counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  //     });
+  //   });
+  //   return Array.from(counts.entries())
+  //     .sort((a, b) => b[1] - a[1])
+  //     .map(([tag]) => tag);
+  // }, [boards]);
 
   const filteredBoards = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

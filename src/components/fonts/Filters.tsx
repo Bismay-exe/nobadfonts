@@ -5,8 +5,6 @@ import {
     Pencil,
     X,
     ChevronDown,
-    LayoutGrid,
-    List,
 } from "lucide-react";
 import type { FontFilterParams } from "../../types/font";
 import React, { useState, useRef, useEffect } from "react";
