@@ -17,6 +17,182 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   // ─────────────────────────────────────────────
+  // DECEMBER 2026
+  // ─────────────────────────────────────────────
+  {
+    date: 'December 18',
+    year: '2026',
+    title: 'Homepage Navigation Refinement',
+    image: '/changelogs/dec26/nav.webp',
+    description:
+      'A small but meaningful improvement to the homepage experience, making the next step into font discovery more predictable.',
+    sections: [
+      {
+        type: 'Improved',
+        items: [
+          'Replaced the browser-history back action in the homepage hero with a direct link to browse all fonts.',
+          'Made the primary hero action consistent regardless of how visitors arrive at the homepage.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 8',
+    year: '2026',
+    title: 'Navigation & Catalogue Improvements',
+    description:
+      'A more organized application experience, with clearer navigation, improved catalogue controls, and better font-processing management.',
+    sections: [
+      {
+        type: 'New',
+        items: [
+          'Admin processing queue for reviewing and managing pending font imports.',
+          'Dedicated navigation structure for fonts, pairing, CLI, boards, and role-based sections.',
+        ],
+      },
+      {
+        type: 'Improved',
+        items: [
+          'Catalogue layout preferences now persist between visits.',
+          'Expanded and collapsed font-card preferences are remembered.',
+          'Search controls and administrative interfaces refined.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 7',
+    year: '2026',
+    title: 'Authentication & Onboarding Refresh',
+    image: '/changelogs/dec26/auth.webp',
+    description:
+      'A redesigned account experience that makes signing in, creating an account, and completing profile setup more consistent.',
+    sections: [
+      {
+        type: 'Improved',
+        items: [
+          'Authentication screens redesigned with a refreshed visual experience.',
+          'Google sign-in and OAuth return handling made more consistent.',
+          'Onboarding now preserves the intended destination after profile setup.',
+          'Account setup and authentication state handling improved.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 7',
+    year: '2026',
+    title: 'Favourites & Font Sorting',
+    image: '/changelogs/dec26/favourites.webp',
+    description:
+      'A dedicated place to revisit favourite typefaces, along with more flexibility when browsing the catalogue.',
+    sections: [
+      {
+        type: 'New',
+        items: [
+          'Dedicated favourites page for collecting liked typefaces.',
+          'Public viewing of user favourite collections.',
+          'Favourites accessible directly from account navigation.',
+        ],
+      },
+      {
+        type: 'Improved',
+        items: [
+          'Added oldest-first font sorting to the catalogue.',
+          'Favourite collections remain publicly readable while changes are restricted to their owners.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 6',
+    year: '2026',
+    title: 'Not Found & Empty State Improvements',
+    image: '/changelogs/dec26/not-found.webp',
+    description:
+      'A more consistent experience when a page, search, or collection has nothing to display.',
+    sections: [
+      {
+        type: 'Improved',
+        items: [
+          'Unified not-found experience across font, mood, member, and board pages.',
+          'Empty states now provide clearer descriptions and useful next actions.',
+          'Catalogue empty states can reset active search and category filters directly.',
+          'Navigation and responsive catalogue controls refined.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 6',
+    year: '2026',
+    title: 'Curated Font Boards',
+    image: '/changelogs/dec26/curated-boards.webp',
+    description:
+      'Introducing editorially curated font collections, giving visitors another way to discover typefaces beyond personal boards and categories.',
+    sections: [
+      {
+        type: 'New',
+        items: [
+          'Public curated boards directory at /boards.',
+          'Dedicated pages for individual curated collections.',
+          'Curated collections with descriptions, subtitles, tags, and accent colours.',
+          'Featured collections and custom display ordering.',
+          'Custom font previews and cover-image presentation for board cards.',
+          'Administrative tools to create, edit, organise, and publish curated boards.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 4',
+    year: '2026',
+    title: 'Smarter Similar Font Recommendations',
+    image: '/changelogs/dec26/similar-fonts.webp',
+    description:
+      'The font discovery experience now offers more relevant recommendations based on the actual characteristics of each typeface.',
+    sections: [
+      {
+        type: 'Improved',
+        items: [
+          'Similar font recommendations now consider categories, subcategories, styles, tags, moods, and recommended uses.',
+          'Recommendation ranking improved to surface more relevant typefaces.',
+          'The You might also like section now supports font and image viewing modes.',
+          'Favourite interactions are available directly within recommended font cards.',
+          'Font previews handle unavailable font files more gracefully.',
+        ],
+      },
+    ],
+  },
+  {
+    date: 'December 4',
+    year: '2026',
+    title: 'Reliable Font Gallery Image Hosting',
+    description:
+      'Font gallery and preview images can now be synchronised into NoBadFonts storage instead of relying indefinitely on external image hosts.',
+    sections: [
+      {
+        type: 'New',
+        items: [
+          'Automated and manually triggered gallery image synchronisation.',
+          'External font preview and gallery images mirrored to Supabase Storage.',
+          'Duplicate image detection and reuse to avoid unnecessary uploads.',
+          'Image synchronisation history with per-image processing results.',
+          'Administrative Image Sync dashboard for reviewing synchronisation runs.',
+        ],
+      },
+      {
+        type: 'Improved',
+        items: [
+          'Gallery image references are updated while preserving their original order.',
+          'Failed and skipped image links can be reviewed and resolved.',
+          'External gallery image URLs can be edited directly from the gallery editor.',
+        ],
+      },
+    ],
+  },
+
+  // ─────────────────────────────────────────────
   // NOVEMBER 2026
   // ─────────────────────────────────────────────
   {
