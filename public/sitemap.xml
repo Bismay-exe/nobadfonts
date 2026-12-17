@@ -105,14 +105,26 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/bitend</loc>
+        <lastmod>2026-12-03T21:59:57.275Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/fira-sans</loc>
         <lastmod>2026-12-03T22:01:29.466Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/concreto</loc>
-        <lastmod>2026-10-24T09:55:20.573Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/centers-george</loc>
+        <lastmod>2026-12-03T21:55:42.754Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/dx-lactos</loc>
+        <lastmod>2026-12-03T21:54:48.459Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -125,12 +137,6 @@
     <url>
         <loc>https://nobadfonts.in/fonts/beni</loc>
         <lastmod>2026-10-06T22:16:54.533Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/fonts/canobis</loc>
-        <lastmod>2026-12-03T21:53:07.557Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -149,6 +155,12 @@
     <url>
         <loc>https://nobadfonts.in/fonts/monicho</loc>
         <lastmod>2026-12-03T22:01:18.064Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/canobis</loc>
+        <lastmod>2026-12-03T21:53:07.557Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -177,8 +189,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/cs-beatrix</loc>
-        <lastmod>2026-12-03T21:50:46.950Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/athofas</loc>
+        <lastmod>2026-12-17T20:38:49.087Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -197,6 +209,18 @@
     <url>
         <loc>https://nobadfonts.in/fonts/ncl-gasdrifo</loc>
         <lastmod>2026-11-22T17:34:57.010Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/concreto</loc>
+        <lastmod>2026-10-24T09:55:20.573Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/chuckies</loc>
+        <lastmod>2026-12-17T20:39:12.111Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -237,6 +261,12 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/cs-beatrix</loc>
+        <lastmod>2026-12-03T21:50:46.950Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/thunder</loc>
         <lastmod>2026-10-06T19:34:19.644Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -249,8 +279,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/advine</loc>
-        <lastmod>2026-12-03T21:50:53.003Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/shivaraja</loc>
+        <lastmod>2026-12-17T20:55:50.568Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/lct-mogi</loc>
+        <lastmod>2026-10-06T22:16:48.687Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -267,20 +303,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/lct-mogi</loc>
-        <lastmod>2026-10-06T22:16:48.687Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
         <loc>https://nobadfonts.in/fonts/veissey-modern</loc>
         <lastmod>2026-11-21T17:48:31.158Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/krisle</loc>
-        <lastmod>2026-12-03T21:55:31.702Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/comic-roasting</loc>
+        <lastmod>2026-12-17T20:56:42.182Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -297,14 +327,20 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/amolin</loc>
-        <lastmod>2026-12-03T21:57:28.841Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/luthon-southard</loc>
+        <lastmod>2026-10-24T09:41:20.725Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/luthon-southard</loc>
-        <lastmod>2026-10-24T09:41:20.725Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/disko-phonic</loc>
+        <lastmod>2026-12-03T21:51:49.682Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/hagrid</loc>
+        <lastmod>2026-12-03T21:55:36.488Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -321,14 +357,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/hagrid</loc>
-        <lastmod>2026-12-03T21:55:36.488Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/neue-metana-next</loc>
+        <lastmod>2026-12-03T21:53:01.086Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/neue-metana-next</loc>
-        <lastmod>2026-12-03T21:53:01.086Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/nittego</loc>
+        <lastmod>2026-12-17T20:38:01.317Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -363,8 +399,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/oleragie</loc>
-        <lastmod>2026-11-23T03:56:10.428Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/kelany-rafenza</loc>
+        <lastmod>2026-12-07T15:52:09.461Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -375,8 +411,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/kelany-rafenza</loc>
-        <lastmod>2026-12-07T15:52:09.461Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/oakla</loc>
+        <lastmod>2026-12-17T20:54:56.443Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -405,6 +441,12 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/affinik</loc>
+        <lastmod>2026-12-17T20:55:22.343Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/abc-gravity</loc>
         <lastmod>2026-10-06T19:36:47.469Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -417,14 +459,20 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/geraldine</loc>
+        <lastmod>2026-12-17T20:56:14.827Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/youth</loc>
         <lastmod>2026-10-06T19:34:58.696Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/quivert</loc>
-        <lastmod>2026-12-03T21:51:03.933Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/lunavera</loc>
+        <lastmod>2026-12-17T20:57:10.665Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -435,14 +483,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/bitend</loc>
-        <lastmod>2026-12-03T21:59:57.275Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/advine</loc>
+        <lastmod>2026-12-03T21:50:53.003Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/vanelo</loc>
-        <lastmod>2026-12-03T21:57:55.500Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/krisle</loc>
+        <lastmod>2026-12-03T21:55:31.702Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -465,8 +513,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/bhf-beats</loc>
-        <lastmod>2026-10-24T09:36:19.511Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/cutcraft</loc>
+        <lastmod>2026-12-17T19:53:11.765Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -483,8 +531,26 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/amolin</loc>
+        <lastmod>2026-12-03T21:57:28.841Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/gigaform</loc>
+        <lastmod>2026-12-17T19:53:39.431Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/blogh</loc>
         <lastmod>2026-10-24T09:40:11.689Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/noctra-drip</loc>
+        <lastmod>2026-12-03T21:58:31.623Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -495,8 +561,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/noctra-drip</loc>
-        <lastmod>2026-12-03T21:58:31.623Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/quizlo</loc>
+        <lastmod>2026-12-17T20:57:46.645Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -555,6 +621,12 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/znamya</loc>
+        <lastmod>2026-12-17T19:52:39.839Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/rock-salt</loc>
         <lastmod>2026-12-03T21:58:12.549Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -579,8 +651,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/centers-george</loc>
-        <lastmod>2026-12-03T21:55:42.754Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/timeless-artisans</loc>
+        <lastmod>2026-12-17T21:17:28.582Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -603,6 +675,12 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/fonts/vanelo</loc>
+        <lastmod>2026-12-03T21:57:55.500Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/fonts/modernline</loc>
         <lastmod>2026-12-03T21:52:18.344Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -615,8 +693,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/basse</loc>
-        <lastmod>2026-11-22T17:39:22.248Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/gumply</loc>
+        <lastmod>2026-12-17T19:52:07.356Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -693,8 +771,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/aveltin</loc>
-        <lastmod>2026-12-03T21:57:32.470Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/oleragie</loc>
+        <lastmod>2026-11-23T03:56:10.428Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -717,14 +795,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/blackout</loc>
-        <lastmod>2026-12-03T21:50:09.936Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/dx-bloop</loc>
+        <lastmod>2026-12-03T21:53:32.671Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/dx-bloop</loc>
-        <lastmod>2026-12-03T21:53:32.671Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/basse</loc>
+        <lastmod>2026-11-22T17:39:22.248Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -771,8 +849,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/bring-tha-noize</loc>
-        <lastmod>2026-12-03T21:59:14.322Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/aveltin</loc>
+        <lastmod>2026-12-03T21:57:32.470Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -783,8 +861,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/elons</loc>
-        <lastmod>2026-12-04T23:33:32.876Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/coral-pixels</loc>
+        <lastmod>2026-12-04T23:31:04.026Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -803,6 +881,12 @@
     <url>
         <loc>https://nobadfonts.in/fonts/nority</loc>
         <lastmod>2026-12-03T21:50:41.435Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/elons</loc>
+        <lastmod>2026-12-04T23:33:32.876Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -863,12 +947,6 @@
     <url>
         <loc>https://nobadfonts.in/fonts/hugas</loc>
         <lastmod>2026-11-23T03:54:38.184Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/fonts/mellar</loc>
-        <lastmod>2026-12-03T21:51:14.764Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -951,8 +1029,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/dx-lactos</loc>
-        <lastmod>2026-12-03T21:54:48.459Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/mellar</loc>
+        <lastmod>2026-12-03T21:51:14.764Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1029,14 +1107,14 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/rybe-bold</loc>
-        <lastmod>2026-10-24T09:56:32.933Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/nobulina</loc>
+        <lastmod>2026-12-03T20:33:00.798Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/disko-phonic</loc>
-        <lastmod>2026-12-03T21:51:49.682Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/rybe-bold</loc>
+        <lastmod>2026-10-24T09:56:32.933Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1065,8 +1143,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/nobulina</loc>
-        <lastmod>2026-12-03T20:33:00.798Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/quivert</loc>
+        <lastmod>2026-12-03T21:51:03.933Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1083,8 +1161,8 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/game-paused</loc>
-        <lastmod>2026-12-03T21:50:33.477Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/bring-tha-noize</loc>
+        <lastmod>2026-12-03T21:59:14.322Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1097,6 +1175,12 @@
     <url>
         <loc>https://nobadfonts.in/fonts/romans-story</loc>
         <lastmod>2026-10-06T22:16:52.754Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/game-paused</loc>
+        <lastmod>2026-12-03T21:50:33.477Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1149,14 +1233,20 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/fonts/coral-pixels</loc>
-        <lastmod>2026-12-04T23:31:04.026Z</lastmod>
+        <loc>https://nobadfonts.in/fonts/bhf-beats</loc>
+        <lastmod>2026-10-24T09:36:19.511Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://nobadfonts.in/fonts/laora</loc>
         <lastmod>2026-12-03T21:56:38.281Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/fonts/blackout</loc>
+        <lastmod>2026-12-03T21:50:09.936Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -1199,12 +1289,22 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/Lettertype%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Carrois%20Apostrophe</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/iframe%20type%20foundry</loc>
+        <loc>https://nobadfonts.in/designers/177%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/dirtyline</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1219,22 +1319,12 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Craft%20Supply%20Co</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/designers/dirtyline</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/designers/177%20Studio</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://nobadfonts.in/designers/Dikas%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/Craft%20Supply%20Co</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1254,6 +1344,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/Dhimas%20Habibie</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Askar%20Fadhilah</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -1265,6 +1360,11 @@
     </url>
     <url>
         <loc>https://nobadfonts.in/designers/Enxyclo%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/iframe%20type%20foundry</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1294,7 +1394,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Muflieart</loc>
+        <loc>https://nobadfonts.in/designers/Pekotype</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1304,7 +1404,12 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Say%20Studio</loc>
+        <loc>https://nobadfonts.in/designers/Muflieart</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/Figuree%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1319,22 +1424,22 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Ermedia%20Studio</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://nobadfonts.in/designers/Lemonthe</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Donis%20Miftahudin</loc>
+        <loc>https://nobadfonts.in/designers/%20alitdesign</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://nobadfonts.in/designers/Zetafonts</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/Donis%20Miftahudin</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1354,7 +1459,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Hishand%20Studio</loc>
+        <loc>https://nobadfonts.in/designers/Say%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1384,17 +1489,17 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/Billy%20Argel</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Jan%20Nov%C3%A1k</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Dhabee%20Studio</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/designers/Lettertype%20Studio</loc>
+        <loc>https://nobadfonts.in/designers/Thomas%20Aradea</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1404,7 +1509,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/f37foundry</loc>
+        <loc>https://nobadfonts.in/designers/Letterlays</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1414,7 +1519,17 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/Ermedia%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Eko%20Bimantara</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/Cikareotype%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1424,7 +1539,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Cikareotype%20Studio</loc>
+        <loc>https://nobadfonts.in/designers/Pandeka%20Foundry</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1464,6 +1579,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/177Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Holismjd</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -1479,17 +1599,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Aqeel%20Art</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://nobadfonts.in/designers/Hendra%20Maulia</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/designers/Figuree%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1529,6 +1639,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/Hishand%20Studio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Mike%20Emory</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -1544,7 +1659,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Tyler%20Finck</loc>
+        <loc>https://nobadfonts.in/designers/Aqeel%20Art</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1569,22 +1684,22 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Jakob%20Fischer</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://nobadfonts.in/designers/Lars%20Manenschijn</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/imoodev%20Studio</loc>
+        <loc>https://nobadfonts.in/designers/Tanukizamurai</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://nobadfonts.in/designers/%20mawns</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/imoodev%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1610,11 +1725,6 @@
     </url>
     <url>
         <loc>https://nobadfonts.in/designers/Aqeel%20Art%20Studio</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nobadfonts.in/designers/creativemedialab</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1649,6 +1759,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nobadfonts.in/designers/creativemedialab</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nobadfonts.in/designers/Florian%20Karsten</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -1679,12 +1794,12 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Idealx</loc>
+        <loc>https://nobadfonts.in/designers/Zarma%20Type</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/%20alitdesign</loc>
+        <loc>https://nobadfonts.in/designers/Idealx</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1704,7 +1819,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Zarma%20Type</loc>
+        <loc>https://nobadfonts.in/designers/Dhabee%20Studio</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1715,6 +1830,11 @@
     </url>
     <url>
         <loc>https://nobadfonts.in/designers/Shrenik18</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nobadfonts.in/designers/Jakob%20Fischer</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1749,12 +1869,12 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/177Studio</loc>
+        <loc>https://nobadfonts.in/designers/f37foundry</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nobadfonts.in/designers/Tanukizamurai</loc>
+        <loc>https://nobadfonts.in/designers/Tyler%20Finck</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
