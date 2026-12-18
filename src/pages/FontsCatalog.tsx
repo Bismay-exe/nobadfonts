@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } fr
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { scrollPositions } from '../components/layout/ScrollRestoration';
 import { useExpandedMode, useLayoutMode, useViewMode } from '../hooks/useViewMode';
+import { syncLenisScroll } from '../hooks/useLenis';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { Filters } from '../components/fonts/Filters';
 import FontCard from '../components/fonts/FontCard';
@@ -10,9 +11,57 @@ import EmptyState from '../components/shared/EmptyState';
 import { useFonts } from '../hooks/useFonts';
 import type { FontFilterParams } from '../types/font';
 import SEO from '../components/shared/SEO';
-import { Masonry } from "masonic";
+import {
+    MasonryScroller,
+    useContainerPosition,
+    usePositioner,
+    useResizeObserver,
+} from "masonic";
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
+
+interface FontsCatalogProps {
+    embedded?: boolean;
+    showDock?: boolean;
+}
+
+function CatalogMasonryGrid({
+    items,
+    columns,
+    windowWidth,
+    windowHeight,
+    embedded,
+}: {
+    items: any[];
+    columns: number;
+    windowWidth: number;
+    windowHeight: number;
+    embedded: boolean;
+}) {
+    const containerRef = useRef<HTMLDivElement | null>(null);
+    const containerPos = useContainerPosition(containerRef, [windowWidth, windowHeight, embedded]);
+    const positioner = usePositioner({
+        width: containerPos.width || windowWidth,
+        columnCount: columns,
+        columnGutter: 16,
+    });
+    const resizeObserver = useResizeObserver(positioner);
+
+    return (
+        <MasonryScroller
+            containerRef={containerRef}
+            positioner={positioner}
+            resizeObserver={resizeObserver}
+            offset={containerPos.offset}
+            height={windowHeight}
+            items={items}
+            itemKey={(data) => data.id}
+            itemHeightEstimate={280}
+            overscanBy={3}
+            render={MasonryCard}
+        />
+    );
+}
 
 const MasonryCard = ({ data, width }: { data: any; width: number }) => (
     <FontCard
@@ -27,7 +76,10 @@ const MasonryCard = ({ data, width }: { data: any; width: number }) => (
     />
 );
 
-export default function FontsCatalog() {
+export default function FontsCatalog({
+    embedded = false,
+    showDock = true,
+}: FontsCatalogProps = {}) {
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = useMemo<FontFilterParams>(() => {
@@ -126,17 +178,18 @@ export default function FontsCatalog() {
     const restoredRef = useRef(false);
 
     useLayoutEffect(() => {
+        if (embedded) return;
         if (!loading && fonts.length > 0 && !restoredRef.current) {
             const savedPosition = scrollPositions.get((location as any).key);
             if (savedPosition !== undefined) {
                 // Small timeout to ensure DOM is fully painted
                 setTimeout(() => {
-                    window.scrollTo(0, savedPosition);
+                    syncLenisScroll(savedPosition);
                 }, 0);
             }
             restoredRef.current = true;
         }
-    }, [loading, fonts.length, (location as any).key]);
+    }, [embedded, loading, fonts.length, (location as any).key]);
 
     // Reset restoredRef on location change
     useEffect(() => {
@@ -160,7 +213,7 @@ export default function FontsCatalog() {
         }
     }, [expandedFontId, globalExpanded]);
 
-    const { width } = useWindowSize();
+    const { width, height } = useWindowSize();
 
     const items = useMemo(() => {
         return fonts
@@ -220,14 +273,16 @@ export default function FontsCatalog() {
     };
 
     return (
-        <div className="pt-24 min-h-screen w-full">
-            <SEO
-                title={dynamicTitle}
-                description={dynamicDescription}
-                url={location.pathname + location.search}
-                keywords={['free fonts', 'font catalog', 'typography', ...activeCategories]}
-                schema={catalogSchema}
-            />
+        <div className="relative pt-24 min-h-screen w-full">
+            {!embedded && (
+                <SEO
+                    title={dynamicTitle}
+                    description={dynamicDescription}
+                    url={location.pathname + location.search}
+                    keywords={['free fonts', 'font catalog', 'typography', ...activeCategories]}
+                    schema={catalogSchema}
+                />
+            )}
             <div className={`${layoutMode === 'list' ? 'px-0' : 'px-4'}  relative pt-0 md:pt-6 w-full`}>
                 {/* Header */}
                 <div className="mb-10 text-center px-4 sm:px-8 relative z-30">
@@ -258,6 +313,7 @@ export default function FontsCatalog() {
                         }}
                         customText={customText}
                         onCustomTextChange={setCustomText}
+                        dockVisible={showDock}
                     />
                 </aside>
 
@@ -332,14 +388,12 @@ export default function FontsCatalog() {
                                 </div>
                             ) : (
                                 <div className={`masonic-grid select-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
-                                    <Masonry
+                                    <CatalogMasonryGrid
                                         items={items}
-                                        itemKey={(data) => data.id}
-                                        columnCount={columns}
-                                        columnGutter={16}
-                                        itemHeightEstimate={280}
-                                        overscanBy={3}
-                                        render={MasonryCard}
+                                        columns={columns}
+                                        windowWidth={width}
+                                        windowHeight={height}
+                                        embedded={embedded}
                                     />
                                 </div>
                             )}

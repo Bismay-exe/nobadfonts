@@ -17,7 +17,7 @@ import { UpdateModal } from './components/modals/UpdateModal';
 import { UpdateProvider } from './contexts/UpdateContext';
 import { BagProvider } from './contexts/BagContext';
 import { PageTransition, PageTransitionTracker } from './components/transitions/PageTransition';
-const FontsCatalog = React.lazy(() => import('./pages/FontsCatalog'));
+const HomeCatalogRoute = React.lazy(() => import('./pages/HomeCatalogRoute'));
 const Bag = React.lazy(() => import('./pages/Bag'));
 const FontDetails = React.lazy(() => import('./pages/FontDetails'));
 const Auth = React.lazy(() => import('./pages/Auth'));
@@ -30,7 +30,6 @@ const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard'));
 const FontPairing = React.lazy(() => import('./pages/FontPairing'));
 const Cli = React.lazy(() => import('./pages/Cli'));
 const DesignerFonts = React.lazy(() => import('./pages/DesignerFonts'));
-const Home = React.lazy(() => import('./pages/Home'));
 const TermsOfService = React.lazy(() => import('./pages/legal/TermsOfService'));
 const PrivacyPolicy = React.lazy(() => import('./pages/legal/PrivacyPolicy'));
 const DmcaPolicy = React.lazy(() => import('./pages/legal/DmcaPolicy'));
@@ -56,6 +55,7 @@ const Changelog = React.lazy(() => import('./pages/Changelog'));
 const About = React.lazy(() => import('./pages/About'));
 import CookieConsent from './components/layout/CookieConsent';
 import { useAuth } from './contexts/AuthContext';
+import { useLenis } from './hooks/useLenis';
 
 /**
  * OnboardingGuard — intercepts navigation for users who haven't completed onboarding.
@@ -93,6 +93,8 @@ function RedirectUserProfileToBoards() {
 }
 
 function AppContent() {
+  useLenis();
+
   useEffect(() => {
     const init = async () => {
       await SplashScreen.hide();
@@ -149,7 +151,14 @@ function AppContent() {
                 </div>
               }>
                 <PageTransitionTracker />
-                <Routes location={displayLocation} key={displayLocation.pathname}>
+                <Routes
+                  location={displayLocation}
+                  key={
+                    displayLocation.pathname === '/' || displayLocation.pathname === '/fonts'
+                      ? 'home-fonts-shell'
+                      : displayLocation.pathname
+                  }
+                >
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/oauth/consent" element={<OAuthConsent />} />
                   <Route path="/onboarding" element={<Onboarding />} />
@@ -161,8 +170,8 @@ function AppContent() {
                     <Route path="*" element={<DocRenderer />} />
                   </Route>
                   <Route path="/" element={<Layout />}>
-                    <Route index element={<Home />} />
-                    <Route path="fonts" element={<FontsCatalog />} />
+                    <Route index element={<HomeCatalogRoute />} />
+                    <Route path="fonts" element={<HomeCatalogRoute />} />
                     <Route path="pairing" element={<FontPairing />} />
                     <Route path="boards" element={<CuratedBoards />} />
                     <Route path="boards/:slug" element={<CuratedBoardDetail />} />

@@ -1,34 +1,38 @@
 import { useLayoutEffect } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import 'lenis/dist/lenis.css';
 
 let lenis: Lenis | null = null;
-const refs = new Set();
-
-const update = (time: number) => {
-    lenis?.raf(time * 1000);
-};
+const refs = new Set<symbol>();
 
 export const useLenis = () => {
     useLayoutEffect(() => {
+        if (
+            typeof window !== 'undefined' &&
+            window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return;
+        }
+
         const symbol = Symbol();
         refs.add(symbol);
 
         if (!lenis) {
-            lenis = new Lenis();
-            lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add(update);
-            gsap.ticker.lagSmoothing(0);
+            lenis = new Lenis({
+                autoRaf: true,
+                lerp: 0.12,
+                smoothWheel: true,
+                syncTouch: false,
+                allowNestedScroll: true,
+                stopInertiaOnNavigate: true,
+            });
         }
 
         return () => {
             refs.delete(symbol);
-            // Only destroy if no one is using it anymore
             if (refs.size === 0 && lenis) {
                 lenis.destroy();
                 lenis = null;
-                gsap.ticker.remove(update);
             }
         };
     }, []);
@@ -36,10 +40,21 @@ export const useLenis = () => {
     return lenis;
 };
 
+export const getLenis = () => lenis;
+
 export const stopLenis = () => {
     lenis?.stop();
 };
 
 export const startLenis = () => {
     lenis?.start();
+};
+
+export const syncLenisScroll = (y: number) => {
+    const target = Math.max(0, y);
+    if (lenis) {
+        lenis.scrollTo(target, { immediate: true, force: true });
+    } else if (typeof window !== 'undefined') {
+        window.scrollTo(0, target);
+    }
 };

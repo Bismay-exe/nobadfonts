@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useLayoutEffect } from 'react';
+import { syncLenisScroll } from '../../hooks/useLenis';
 
 export const scrollPositions = new Map<string, number>();
 
@@ -18,13 +19,18 @@ export function ScrollRestoration({ location: propLocation }: { location?: Retur
         // This saves the scroll position of the *leaving* page.
 
         const key = location.key;
+        const preserveScroll = Boolean(
+            (location.state as { preserveScroll?: boolean } | null)?.preserveScroll
+        );
 
-        // Restore if we have a saved position
-        const y = scrollPositions.get(key);
-        if (y !== undefined) {
-            window.scrollTo(0, y);
-        } else {
-            window.scrollTo(0, 0);
+        if (!preserveScroll) {
+            // Restore if we have a saved position
+            const y = scrollPositions.get(key);
+            if (y !== undefined) {
+                syncLenisScroll(y);
+            } else {
+                syncLenisScroll(0);
+            }
         }
 
         return () => {

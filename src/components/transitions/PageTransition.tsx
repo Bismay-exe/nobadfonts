@@ -466,6 +466,16 @@ export function PageTransition({
       return;
     }
 
+    const isSilentTransition = Boolean(
+      (routerLocation.state as { silentTransition?: boolean } | null)?.silentTransition
+    );
+
+    if (isSilentTransition) {
+      targetLocationRef.current = routerLocation;
+      setDisplayLocation(routerLocation);
+      return;
+    }
+
     /*
      * Same pathname:
      * query/hash changes shouldn't trigger

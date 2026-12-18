@@ -24,6 +24,7 @@ interface FiltersProps {
     onToggleAll?: () => void;
     customText?: string;
     onCustomTextChange?: (text: string) => void;
+    dockVisible?: boolean;
 }
 
 const CATEGORIES = [
@@ -142,6 +143,7 @@ export const Filters = React.memo(
         onToggleAll,
         customText,
         onCustomTextChange,
+        dockVisible = true,
     }: FiltersProps) => {
         const [localQuery, setLocalQuery] = useState(filters.query || "");
         const [localCustomText, setLocalCustomText] = useState(customText || "");
@@ -224,7 +226,14 @@ export const Filters = React.memo(
                 ?.label || "Trending";
 
         return (
-            <div className="fixed bottom-8 inset-x-4 md:bottom-8 lg:bottom-8 lg:inset-auto lg:left-1/2 lg:-translate-x-1/2 flex flex-col-reverse items-center z-50 font-inter-tight">
+            <div
+                aria-hidden={!dockVisible}
+                className={`fixed bottom-8 inset-x-4 md:bottom-8 lg:bottom-8 lg:inset-auto lg:left-1/2 lg:-translate-x-1/2 flex flex-col-reverse items-center z-50 font-inter-tight transition-all duration-300 ease-out ${
+                    dockVisible
+                        ? "opacity-100 translate-y-0 visible"
+                        : "opacity-0 translate-y-4 invisible pointer-events-none"
+                }`}
+            >
                 {/* Main Filter Dock */}
                 {/* <Squircle className='w-full h-full bg-foreground/5' radius={70}></Squircle> */}
                 <Squircle
