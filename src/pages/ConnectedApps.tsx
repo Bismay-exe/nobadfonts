@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Loader2, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, TriangleAlert } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import ConnectedAppCard, { type ConnectedApp } from '../components/connected-apps/ConnectedAppCard';
 import SEO from '../components/shared/SEO';
+import { Skeleton, SkeletonReveal } from '../components/ui/Skeleton';
 import { getSafeReturnPath } from '../lib/oauthReturn';
 
 const returnTo = '/settings/connected-apps';
@@ -45,18 +46,12 @@ export default function ConnectedApps() {
         setApps(previous => (previous ?? []).filter(app => app.client.id !== clientId));
     }, []);
 
-    if (loading) {
-        return (
-            <div className="flex min-h-[60vh] items-center justify-center">
-                <Loader2 className="animate-spin text-muted" size={26} />
-            </div>
-        );
-    }
-
-    if (!user) {
+    if (!loading && !user) {
         const safeReturn = getSafeReturnPath(returnTo) ?? returnTo;
         return <Navigate to={`/auth?returnTo=${encodeURIComponent(safeReturn)}`} replace />;
     }
+
+    const appsLoading = loading || apps === null;
 
     return (
         <div className="pt-24 min-h-screen mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
@@ -84,24 +79,40 @@ export default function ConnectedApps() {
                 </div>
             )}
 
-            {apps === null ? (
-                <div className="mt-10 flex justify-center">
-                    <Loader2 className="animate-spin text-muted" size={22} />
-                </div>
-            ) : apps.length === 0 ? (
-                <div className="mt-10 rounded-4xl border border-dashed border-border p-10 text-center">
-                    <p className="text-lg font-medium">No connected applications</p>
-                    <p className="mt-2 font-space-mono text-sm text-muted">
-                        When you sign in to the NoBadFonts extension, it will appear here.
-                    </p>
-                </div>
-            ) : (
-                <ul className="mt-10 flex flex-col gap-4">
-                    {apps.map(app => (
-                        <ConnectedAppCard key={app.client.id} app={app} onRevoke={revoke} />
-                    ))}
-                </ul>
-            )}
+            <SkeletonReveal
+                loading={appsLoading}
+                skeleton={
+                    <div className="mt-10 flex flex-col gap-4">
+                        {[1, 2, 3].map((i) => (
+                            <div key={i} className="flex items-center justify-between gap-4 rounded-3xl border border-border bg-card-background p-5">
+                                <div className="flex items-center gap-4 flex-1">
+                                    <Skeleton rounded="2xl" className="h-12 w-12 shrink-0" />
+                                    <div className="space-y-2 flex-1">
+                                        <Skeleton rounded="full" className="h-5 w-48" />
+                                        <Skeleton rounded="full" className="h-3.5 w-32" />
+                                    </div>
+                                </div>
+                                <Skeleton rounded="full" className="h-9 w-24 shrink-0" />
+                            </div>
+                        ))}
+                    </div>
+                }
+            >
+                {apps && apps.length === 0 ? (
+                    <div className="mt-10 rounded-4xl border border-dashed border-border p-10 text-center">
+                        <p className="text-lg font-medium">No connected applications</p>
+                        <p className="mt-2 font-space-mono text-sm text-muted">
+                            When you sign in to the NoBadFonts extension, it will appear here.
+                        </p>
+                    </div>
+                ) : (
+                    <ul className="mt-10 flex flex-col gap-4">
+                        {(apps ?? []).map(app => (
+                            <ConnectedAppCard key={app.client.id} app={app} onRevoke={revoke} />
+                        ))}
+                    </ul>
+                )}
+            </SkeletonReveal>
         </div>
     );
 }

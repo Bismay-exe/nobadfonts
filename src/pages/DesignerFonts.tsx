@@ -5,6 +5,8 @@ import { useWindowSize } from '../hooks/useWindowSize';
 import { supabase } from '../lib/supabase';
 import FontCard from '../components/fonts/FontCard';
 import EmptyState from '../components/shared/EmptyState';
+import { FontMasonrySkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 import Filters from '../components/fonts/Filters';
 import type { Font, FontFilterParams } from '../types/font';
 import { ArrowLeft } from 'lucide-react';
@@ -214,18 +216,8 @@ export default function DesignerFonts() {
                     </div>
                 )}
 
-                {loading ? (
-                    <div className="gap-6"
-                        style={{
-                            columnWidth: 'clamp(320px, 20vw, 420px)',
-                        }}
-                    >
-                        {[...Array(16)].map((_, i) => (
-                            <div key={i} className="bg-card-background/60 mb-4 sm:mb-6 rounded-4xl border border-border h-64 animate-pulse" />
-                        ))}
-                    </div>
-                ) : filteredFonts.length > 0 ? (
-                    <>
+                <SkeletonReveal loading={loading} skeleton={<FontMasonrySkeleton count={12} expanded={globalExpanded} className="p-4" />}>
+                    {filteredFonts.length > 0 ? (
                         <div className={`masonic-grid ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
                             <Masonry
                                 items={items}
@@ -237,15 +229,15 @@ export default function DesignerFonts() {
                                 render={MasonryCard}
                             />
                         </div>
-                    </>
-                ) : (
-                    <div className="py-20">
-                        <EmptyState
-                            title={fonts.length > 0 ? "No matching fonts" : `No fonts found for ${decodeURIComponent(designerName || '')}`}
-                            description={fonts.length > 0 ? "Try adjusting your filters or search terms." : "This designer hasn't uploaded any fonts yet."}
-                        />
-                    </div>
-                )}
+                    ) : (
+                        <div className="py-20">
+                            <EmptyState
+                                title={fonts.length > 0 ? "No matching fonts" : `No fonts found for ${decodeURIComponent(designerName || '')}`}
+                                description={fonts.length > 0 ? "Try adjusting your filters or search terms." : "This designer hasn't uploaded any fonts yet."}
+                            />
+                        </div>
+                    )}
+                </SkeletonReveal>
             </div>
         </div>
     );

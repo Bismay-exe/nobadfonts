@@ -30,9 +30,9 @@ import {
 } from '../components/font-details';
 import AdminOgImageManager from '../components/fonts/AdminOgImageManager';
 // import ContextPreview from '../components/fonts/ContextPreview';
-import LoadingState from '../components/shared/LoadingState';
+import { FontDetailsPageSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 import FontFamilyOverview from '../components/font-details/FontFamilyOverview';
-import { usePageReady } from '../components/transitions/PageTransition';
 import { useAdminControls } from '../hooks/useAdminControls';
 import NotFound from './NotFound';
 
@@ -42,7 +42,6 @@ export default function FontDetails() {
     const { showAdminControls } = useAdminControls();
     const navigate = useNavigate();
     const { font, setFont, loading, error, isFavorited, setIsFavorited } = useFont(id);
-    usePageReady(!loading);
     const [isFontLoaded, setIsFontLoaded] = useState(false);
 
     // Social Share State
@@ -63,12 +62,14 @@ export default function FontDetails() {
 
     // Similar Fonts State
     const [similarFonts, setSimilarFonts] = useState<Font[]>([]);
+    const [similarLoading, setSimilarLoading] = useState(true);
     const fontRef = useRef<Font | null>(null);
     fontRef.current = font;
 
     useEffect(() => {
         setIsFontLoaded(false);
         setSimilarFonts([]);
+        setSimilarLoading(true);
     }, [id]);
 
     useEffect(() => {
@@ -76,6 +77,7 @@ export default function FontDetails() {
         if (!currentFont) return;
 
         let isMounted = true;
+        setSimilarLoading(true);
 
         // Increment Views
         const incrementViews = async () => {
@@ -90,6 +92,11 @@ export default function FontDetails() {
         fetchSimilarFonts(currentFont, 4).then((similar) => {
             if (isMounted) {
                 setSimilarFonts(similar);
+                setSimilarLoading(false);
+            }
+        }).catch(() => {
+            if (isMounted) {
+                setSimilarLoading(false);
             }
         });
 
@@ -347,7 +354,7 @@ export default function FontDetails() {
         return list;
     }, [similarFonts]);
 
-    if (loading) return <LoadingState />;
+    if (loading) return <FontDetailsPageSkeleton />;
     if (error || !font) {
         return <NotFound />;
     }
@@ -416,6 +423,7 @@ export default function FontDetails() {
         'https://nobadfonts.in/banner/og.png';
 
     return (
+        <SkeletonReveal loading={false} skeleton={<FontDetailsPageSkeleton />}>
         <div className="min-h-screen bg-background text-foreground relative selection:bg-selection-bg selection:text-selection-text">
             <SEO
                 title={`${font.name} by ${(font as any).taxonomy?.creator?.foundry || (font as any).taxonomy?.creator?.publisher || font.designer || 'Unknown'}`}
@@ -576,7 +584,7 @@ export default function FontDetails() {
 
                 {/* 8. Similar Fonts */}
                 <div id="similar" className="scroll-mt-24 pb-24">
-                    <FontSimilarSection similarFonts={similarFonts} />
+                    <FontSimilarSection similarFonts={similarFonts} loading={similarLoading} />
                 </div>
             </div>
 
@@ -596,5 +604,6 @@ export default function FontDetails() {
                 />
             )}
         </div>
+        </SkeletonReveal>
     );
 }

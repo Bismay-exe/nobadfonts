@@ -2,6 +2,8 @@ import { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { Eye, Download, Heart, TrendingUp, BarChart3, ArrowUpRight } from 'lucide-react';
+import { AnalyticsSkeleton } from '../shared/PageSkeletons';
+import { SkeletonReveal } from '../ui/Skeleton';
 
 interface FontStats {
     id: string;
@@ -39,14 +41,16 @@ export default function AnalyticsDashboard() {
         favorites: acc.favorites + (curr.favorites_count || 0)
     }), { views: 0, downloads: 0, favorites: 0 }), [stats]);
 
-    if (loading) return <div className="p-8 text-center text-muted">Loading stats...</div>;
+    if (loading) return <AnalyticsSkeleton />;
 
     if (stats.length === 0) return (
-        <div className="flex flex-col items-center justify-center py-16 bg-card-background border border-dashed border-border rounded-4xl">
-            <BarChart3 className="text-muted/30" size={48} />
-            <h3 className="text-xl font-bold text-foreground">No Data Yet</h3>
-            <p className="text-muted">Upload your first font to start tracking analytics.</p>
-        </div>
+        <SkeletonReveal loading={false} skeleton={<AnalyticsSkeleton />}>
+            <div className="flex flex-col items-center justify-center py-16 bg-card-background border border-dashed border-border rounded-4xl">
+                <BarChart3 className="text-muted/30" size={48} />
+                <h3 className="text-xl font-bold text-foreground">No Data Yet</h3>
+                <p className="text-muted">Upload your first font to start tracking analytics.</p>
+            </div>
+        </SkeletonReveal>
     );
 
     return (

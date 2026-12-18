@@ -179,6 +179,7 @@ function FontCard({
         font ? loadedFontsCache.has(font.id) : false,
     );
     const [hasFontFailed, setHasFontFailed] = useState(false);
+    const [loadedImageSrc, setLoadedImageSrc] = useState<string | null>(null);
     const [localIsFavorited, setLocalIsFavorited] = useState(
         () => propIsFavorited ?? false,
     );
@@ -406,22 +407,28 @@ function FontCard({
                         <div className="relative z-10 overflow-hidden rounded-4xl">
                             {viewMode === "image" &&
                                 (font.preview_image_url ||
-                                    (font.gallery_images && font.gallery_images.length > 0)) ? (
-                                <div
-                                    className={`w-full h-full bg-foreground/5 rounded-4xl flex items-center justify-center transition-all duration-300 ease-in-out min-h-40
-                                    ${isExpanded ? "p-0" : "p-0"}`}
-                                >
-                                    <div className="w-full border border-foreground/10 rounded-4xl overflow-hidden">
-                                        <img
-                                            src={font.preview_image_url || font.gallery_images?.[0]}
-                                            alt={`${font.name} font preview specimen`}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="w-full h-full object-cover"
-                                        />
+                                    (font.gallery_images && font.gallery_images.length > 0)) ? (() => {
+                                const imageSrc = font.preview_image_url || font.gallery_images?.[0] || "";
+                                const imageReady = Boolean(imageSrc && loadedImageSrc === imageSrc);
+                                return (
+                                    <div
+                                        className={`w-full h-full bg-foreground/5 rounded-4xl flex items-center justify-center transition-all duration-300 ease-in-out min-h-40
+                                        ${isExpanded ? "p-0" : "p-0"}`}
+                                    >
+                                        <div className="relative w-full min-h-48 zborder border-foreground/10 rounded-4xl overflow-hidden">
+                                            <img
+                                                src={imageSrc}
+                                                alt={`${font.name} font preview specimen`}
+                                                loading="lazy"
+                                                decoding="async"
+                                                onLoad={() => setLoadedImageSrc(imageSrc)}
+                                                onError={() => setLoadedImageSrc(imageSrc)}
+                                                className={`w-full h-full object-cover transition-opacity duration-300 ${imageReady ? "opacity-100" : "opacity-0"}`}
+                                            />
+                                        </div>
                                     </div>
-                                </div>
-                            ) : (
+                                );
+                            })() : (
                                 <div className="py-4 sm:py-8 md:py-12 px-0 sm:px-2 md:px-4 relative z-10 bg-card-background rounded-4xl">
                                     <AutoSizingText
                                         text={customText || font.name}

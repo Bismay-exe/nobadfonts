@@ -3,11 +3,13 @@ import { useSearchParams, useLocation } from 'react-router-dom';
 import { scrollPositions } from '../components/layout/ScrollRestoration';
 import { useExpandedMode, useLayoutMode, useViewMode } from '../hooks/useViewMode';
 import { syncLenisScroll } from '../hooks/useLenis';
-import { useWindowSize } from '../hooks/useWindowSize';
+import { getMasonryColumnCount, useWindowSize } from '../hooks/useWindowSize';
 import { Filters } from '../components/fonts/Filters';
 import FontCard from '../components/fonts/FontCard';
 import FontSpecimen from '../components/fonts/FontSpecimen';
 import EmptyState from '../components/shared/EmptyState';
+import { FontCardSkeleton, FontMasonrySkeleton, FontSpecimenListSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 import { useFonts } from '../hooks/useFonts';
 import type { FontFilterParams } from '../types/font';
 import SEO from '../components/shared/SEO';
@@ -39,12 +41,25 @@ function CatalogMasonryGrid({
     embedded: boolean;
 }) {
     const containerRef = useRef<HTMLDivElement | null>(null);
+    const prevLengthRef = useRef(items.length);
+    const [positionerResetKey, setPositionerResetKey] = useState(0);
+
+    useLayoutEffect(() => {
+        if (items.length < prevLengthRef.current) {
+            setPositionerResetKey((k) => k + 1);
+        }
+        prevLengthRef.current = items.length;
+    }, [items.length]);
+
     const containerPos = useContainerPosition(containerRef, [windowWidth, windowHeight, embedded]);
-    const positioner = usePositioner({
-        width: containerPos.width || windowWidth,
-        columnCount: columns,
-        columnGutter: 16,
-    });
+    const positioner = usePositioner(
+        {
+            width: containerPos.width || windowWidth,
+            columnCount: columns,
+            columnGutter: 16,
+        },
+        [positionerResetKey]
+    );
     const resizeObserver = useResizeObserver(positioner);
 
     return (
@@ -55,7 +70,7 @@ function CatalogMasonryGrid({
             offset={containerPos.offset}
             height={windowHeight}
             items={items}
-            itemKey={(data) => data.id}
+            itemKey={(data, index) => data?.id ?? `empty-${index}`}
             itemHeightEstimate={280}
             overscanBy={3}
             render={MasonryCard}
@@ -63,18 +78,31 @@ function CatalogMasonryGrid({
     );
 }
 
-const MasonryCard = ({ data, width }: { data: any; width: number }) => (
-    <FontCard
-        font={data}
-        viewMode={data.viewMode}
-        customText={data.customText}
-        isExpanded={data.isExpanded}
-        onToggle={data.onToggle}
-        isFavorited={data.isFavorited}
-        onFavoriteChange={data.onFavoriteChange}
-        cardWidth={width}
-    />
-);
+const MasonryCard = ({ data, width }: { data: any; width: number }) => {
+    if (!data) return null;
+    if (data.__isSkeleton) {
+        return (
+            <FontCardSkeleton
+                expanded={data.isExpanded}
+                index={data.skeletonIndex}
+                className="skeleton-reveal-enter"
+            />
+        );
+    }
+
+    return (
+        <FontCard
+            font={data}
+            viewMode={data.viewMode}
+            customText={data.customText}
+            isExpanded={data.isExpanded}
+            onToggle={data.onToggle}
+            isFavorited={data.isFavorited}
+            onFavoriteChange={data.onFavoriteChange}
+            cardWidth={width}
+        />
+    );
+};
 
 export default function FontsCatalog({
     embedded = false,
@@ -236,15 +264,19 @@ export default function FontsCatalog({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fonts, viewMode, customText, getCardProps, handleFavoriteToggle, bulkToggleVersion, favoriteVersion]);
 
-    const columns =
-        width > 3000 ? 7 :
-            width > 2560 ? 6 : // 4k Tvs
-                width > 1920 ? 5 : // Large TVs / Ultra-wide monitors
-                    width > 1440 ? 4 : // Large Laptops / Standard Desktops
-                        width > 1024 ? 3 : // Standard Laptops / Large Tablets
-                            width > 768 ? 2 : // Medium Tablets (Portrait)
-                                width > 480 ? 2 : // Large Phones (Landscape)
-                                    1;  // Standard Mobile Phones
+    const columns = getMasonryColumnCount(width);
+
+    const masonryItems = useMemo(() => {
+        if (!loadingMore || layoutMode !== 'masonry') return items;
+        const skeletonCount = Math.max(8, columns);
+        const skeletons = Array.from({ length: skeletonCount }, (_, i) => ({
+            id: `__loading-skeleton-${i}`,
+            __isSkeleton: true,
+            isExpanded: !globalExpanded,
+            skeletonIndex: items.length + i,
+        }));
+        return [...items, ...skeletons];
+    }, [items, loadingMore, layoutMode, columns, globalExpanded]);
 
 
     const activeCategories = filters.categories && filters.categories.length > 0 ? filters.categories : [];
@@ -325,90 +357,58 @@ export default function FontsCatalog({
                         </div>
                     )}
 
-                    {loading ? (
-                        <div className="absolute z-40 h-[80vh] bg-background w-full inset-0 flex flex-col gap-4 items-center justify-center py-20 text-center">
-                            <div className="h-64 animate-pulse flex justify-center items-center text-foreground" >
-                                <svg
-                                    className='opacity-25'
-                                    width="120"
-                                    height="120"
-                                    viewBox="0 0 680 678"
-                                    fill="currentColor"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path d="M27.7539 678C27.7539 678 4.99807 663 0.500015 598C-3.99804 533 22 418 72.5 353.5C123 289 226.5 226 226.5 226C226.5 226 319.5 0 452.5 0C585.5 0 680 213.239 680 415.5C680 617.761 639.5 678 639.5 678H403C403 678 366.5 625 345 537C323.5 449 384.5 291 384.5 218.5C384.5 146 226.5 226 226.5 226C226.5 226 191 320.5 191 452C191 583.5 250 678 250 678H27.7539Z" />
-
-                                    <path
-                                        className="origin-[113.5px_113px] animate-[spin_2s_linear_infinite]"
-                                        d="M30.508 20.5896C21.5794 14.4189 11.648 7.55723 0.503116 0.0105563C8.0698 11.1837 14.9155 21.091 21.0703 29.9942C49.3078 70.8509 63.4278 91.2869 63.4272 113.006C63.4278 134.69 49.3555 155.092 21.2122 195.813L21.0862 195.999C14.915 204.928 8.05273 214.86 0.506647 226.005C11.6816 218.44 21.5883 211.595 30.4915 205.439C71.3464 177.201 91.7824 163.081 113.501 163.081C135.187 163.079 155.588 177.152 196.309 205.297L196.497 205.42C205.425 211.592 215.356 218.456 226.5 226.002C218.935 214.827 212.09 204.92 205.935 196.016C177.698 155.16 163.576 134.726 163.576 113.006C163.576 91.3234 177.648 70.9203 205.792 30.199L205.918 30.0119C212.09 21.0839 218.952 11.1508 226.497 0.00820215C215.323 7.57253 205.417 14.4171 196.512 20.5731C155.657 48.8118 135.222 62.9323 113.502 62.9317C91.8183 62.9317 71.417 48.8582 30.6945 20.7161L30.508 20.5896Z"
-                                    />
-                                </svg>
-                            </div>
-                        </div>
-                        // <div className="gap-6"
-                        //     style={{
-                        //         columnWidth: 'clamp(320px, 20vw, 420px)',
-                        //     }}
-                        // >
-                        //     {[...Array(16)].map((_, i) => (
-                        //         <div key={i} className="bg-card-background/60 mb-4 sm:mb-6 rounded-4xl zborder border-foreground/20 h-64 animate-pulse
-                        //         flex justify-center items-center text-foreground" >
-                        //             <svg
-                        //                 className='overflow-visible opacity-25'
-                        //                 width="60"
-                        //                 height="60"
-                        //                 viewBox="0 0 680 678"
-                        //                 fill="currentColor"
-                        //                 xmlns="http://www.w3.org/2000/svg"
-                        //             >
-                        //                 <path d="M27.7539 678C27.7539 678 4.99807 663 0.500015 598C-3.99804 533 22 418 72.5 353.5C123 289 226.5 226 226.5 226C226.5 226 319.5 0 452.5 0C585.5 0 680 213.239 680 415.5C680 617.761 639.5 678 639.5 678H403C403 678 366.5 625 345 537C323.5 449 384.5 291 384.5 218.5C384.5 146 226.5 226 226.5 226C226.5 226 191 320.5 191 452C191 583.5 250 678 250 678H27.7539Z" />
-
-                        //                 <path
-                        //                     className="origin-[113.5px_113px] animate-[spin_2s_linear_infinite]"
-                        //                     d="M30.508 20.5896C21.5794 14.4189 11.648 7.55723 0.503116 0.0105563C8.0698 11.1837 14.9155 21.091 21.0703 29.9942C49.3078 70.8509 63.4278 91.2869 63.4272 113.006C63.4278 134.69 49.3555 155.092 21.2122 195.813L21.0862 195.999C14.915 204.928 8.05273 214.86 0.506647 226.005C11.6816 218.44 21.5883 211.595 30.4915 205.439C71.3464 177.201 91.7824 163.081 113.501 163.081C135.187 163.079 155.588 177.152 196.309 205.297L196.497 205.42C205.425 211.592 215.356 218.456 226.5 226.002C218.935 214.827 212.09 204.92 205.935 196.016C177.698 155.16 163.576 134.726 163.576 113.006C163.576 91.3234 177.648 70.9203 205.792 30.199L205.918 30.0119C212.09 21.0839 218.952 11.1508 226.497 0.00820215C215.323 7.57253 205.417 14.4171 196.512 20.5731C155.657 48.8118 135.222 62.9323 113.502 62.9317C91.8183 62.9317 71.417 48.8582 30.6945 20.7161L30.508 20.5896Z"
-                        //                 />
-                        //             </svg>
-                        //         </div>
-                        //     ))}
-                        // </div>
-                    ) : fonts.length > 0 ? (
-                        <>
-                            {layoutMode === 'list' ? (
-                                <div className={`${viewMode == "image" ? 'space-y-5' : ''} border-t border-foreground/10`}>
-                                    {items.map((item) => (
-                                        <FontSpecimen
-                                            key={item.id}
-                                            font={item}
-                                            viewMode={item.viewMode}
-                                            customText={item.customText}
-                                            isFavorited={item.isFavorited}
-                                            onFavoriteChange={item.onFavoriteChange}
-                                        />
-                                    ))}
-                                </div>
+                    <SkeletonReveal
+                        loading={loading}
+                        skeleton={
+                            layoutMode === 'list' ? (
+                                <FontSpecimenListSkeleton count={6} />
                             ) : (
-                                <div className={`masonic-grid select-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
-                                    <CatalogMasonryGrid
-                                        items={items}
-                                        columns={columns}
-                                        windowWidth={width}
-                                        windowHeight={height}
-                                        embedded={embedded}
-                                    />
-                                </div>
-                            )}
-                            {/* Invisible div that triggers intersection observer when user scrolls near the bottom */}
-                            <div ref={bottomRef} className="h-1 w-full" />
-                        </>
-                    ) : (
-                        <EmptyState
-                            onReset={
-                                filters.query || (filters.categories && filters.categories.length > 0)
-                                    ? () => handleFiltersChange({ ...filters, query: '', categories: [] })
-                                    : undefined
-                            }
-                        />
-                    )}
+                                <FontMasonrySkeleton count={16} expanded={!globalExpanded} columns={columns} />
+                            )
+                        }
+                    >
+                        {fonts.length > 0 ? (
+                            <>
+                                {layoutMode === 'list' ? (
+                                    <div className={`${viewMode == "image" ? 'space-y-5' : ''} border-t border-foreground/10`}>
+                                        {items.map((item) => (
+                                            <FontSpecimen
+                                                key={item.id}
+                                                font={item}
+                                                viewMode={item.viewMode}
+                                                customText={item.customText}
+                                                isFavorited={item.isFavorited}
+                                                onFavoriteChange={item.onFavoriteChange}
+                                            />
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className={`masonic-grid select-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
+                                        <CatalogMasonryGrid
+                                            items={masonryItems}
+                                            columns={columns}
+                                            windowWidth={width}
+                                            windowHeight={height}
+                                            embedded={embedded}
+                                        />
+                                    </div>
+                                )}
+                                {/* Invisible div that triggers intersection observer when user scrolls near the bottom */}
+                                <div ref={bottomRef} className="h-1 w-full" />
+                                {loadingMore && layoutMode === 'list' && (
+                                    <FontSpecimenListSkeleton count={8} />
+                                )}
+                            </>
+                        ) : (
+                            <EmptyState
+                                onReset={
+                                    filters.query || (filters.categories && filters.categories.length > 0)
+                                        ? () => handleFiltersChange({ ...filters, query: '', categories: [] })
+                                        : undefined
+                                }
+                            />
+                        )}
+                    </SkeletonReveal>
                 </div>
             </div>
         </div>

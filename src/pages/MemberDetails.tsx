@@ -13,6 +13,8 @@ import { useExpandedMode } from '../hooks/useViewMode';
 import Filters from '../components/fonts/Filters';
 import { CustomLock } from '../components/ui/CustomIcons';
 import SEO from '../components/shared/SEO';
+import { FontMasonrySkeleton, MemberDetailsPageSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 
 type Profile = Database['public']['Tables']['profiles']['Row'];
 type Font = Database['public']['Tables']['fonts']['Row'];
@@ -34,6 +36,7 @@ export default function MemberDetails() {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [fonts, setFonts] = useState<Font[]>([]);
     const [loading, setLoading] = useState(true);
+    const [fontsLoading, setFontsLoading] = useState(true);
     const [isExpanded, setIsExpanded] = useState(false);
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
     const { width } = useWindowSize();
@@ -74,7 +77,8 @@ export default function MemberDetails() {
         if (!id) return;
 
         const fetchData = async () => {
-            // Fetch profile
+            setLoading(true);
+            setFontsLoading(true);
             // Fetch profile - smart check for ID (uuid) vs username (slug)
             const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
@@ -93,9 +97,11 @@ export default function MemberDetails() {
             if (profileError) {
                 console.error('Error fetching profile:', profileError);
                 setLoading(false);
+                setFontsLoading(false);
                 return;
             }
             setProfile(profileData);
+            setLoading(false);
 
             // Fetch fonts uploaded by this member
             // We need the profile ID first, which we now have in profileData.id
@@ -108,7 +114,7 @@ export default function MemberDetails() {
             if (fontsError) console.error('Error fetching fonts:', fontsError);
             else setFonts(fontsData || []);
 
-            setLoading(false);
+            setFontsLoading(false);
         };
 
         fetchData();
@@ -179,11 +185,7 @@ export default function MemberDetails() {
         );
     }
 
-    if (loading) return (
-        <div className="pt-24 flex justify-center items-center min-h-[50vh]">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-foreground"></div>
-        </div>
-    );
+    if (loading) return <MemberDetailsPageSkeleton />;
 
     if (!profile) return <NotFound />;
 
@@ -302,23 +304,25 @@ export default function MemberDetails() {
                 />
             </aside>
 
-            {fonts.length > 0 ? (
-                <div className={`masonic-grid ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
-                    <Masonry
-                        items={masonryItems}
-                        itemKey={(data) => data.id}
-                        columnCount={columns}
-                        columnGutter={24}
-                        itemHeightEstimate={280}
-                        overscanBy={1}
-                        render={MasonryCard}
-                    />
-                </div>
-            ) : (
-                <div className="text-center py-24 bg-muted/30 rounded-4xl border-2 border-dashed border-border">
-                    <p className="text-xl font-bold text-muted">This member hasn't uploaded any fonts yet.</p>
-                </div>
-            )}
+            <SkeletonReveal loading={fontsLoading} skeleton={<FontMasonrySkeleton count={8} expanded={globalExpanded} className="px-4" />}>
+                {fonts.length > 0 ? (
+                    <div className={`masonic-grid ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
+                        <Masonry
+                            items={masonryItems}
+                            itemKey={(data) => data.id}
+                            columnCount={columns}
+                            columnGutter={24}
+                            itemHeightEstimate={280}
+                            overscanBy={1}
+                            render={MasonryCard}
+                        />
+                    </div>
+                ) : (
+                    <div className="text-center py-24 bg-muted/30 rounded-4xl border-2 border-dashed border-border">
+                        <p className="text-xl font-bold text-muted">This member hasn't uploaded any fonts yet.</p>
+                    </div>
+                )}
+            </SkeletonReveal>
         </div >
     );
 }

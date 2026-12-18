@@ -8,6 +8,8 @@ import { useSavedBoards } from '../../hooks/useSavedBoards';
 import BoardCard from '../../components/boards/BoardCard2';
 import { Bookmark } from 'lucide-react';
 import NotFound from '../NotFound';
+import { BoardsGridSkeleton, UserProfileHeaderSkeleton } from '../../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../../components/ui/Skeleton';
 
 interface UserProfile {
   id: string;
@@ -40,6 +42,7 @@ export default function UserBoards() {
   const [ownerProfile, setOwnerProfile] = useState<UserProfile | null>(null);
   const [boards, setBoards] = useState<Board[]>([]);
   const [loading, setLoading] = useState(true);
+  const [boardsLoading, setBoardsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('boards');
 
@@ -150,14 +153,16 @@ export default function UserBoards() {
     if (!username) return;
     const load = async () => {
       setLoading(true);
+      setBoardsLoading(true);
       const { data: profileData, error: profileError } = await supabase
         .from('profiles')
         .select('id, full_name, username, avatar_url, bio')
         .eq('username', username)
         .maybeSingle();
 
-      if (profileError || !profileData) { setNotFound(true); setLoading(false); return; }
+      if (profileError || !profileData) { setNotFound(true); setLoading(false); setBoardsLoading(false); return; }
       setOwnerProfile(profileData as UserProfile);
+      setLoading(false);
 
       const query = supabase
         .from('boards')
@@ -191,7 +196,7 @@ export default function UserBoards() {
       }));
 
       setBoards(formattedBoards as Board[]);
-      setLoading(false);
+      setBoardsLoading(false);
     };
     load();
   }, [username, isOwnProfile]);
@@ -204,8 +209,11 @@ export default function UserBoards() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 rounded-full border-2 border-foreground/10 border-t-accent animate-spin" />
+      <div className="pt-24 min-h-screen bg-background">
+        <UserProfileHeaderSkeleton />
+        <div className="max-w-5xl mx-auto px-4 py-8">
+          <BoardsGridSkeleton count={6} />
+        </div>
       </div>
     );
   }
@@ -379,29 +387,31 @@ export default function UserBoards() {
               </div>
             </div>
 
-            {boards.length === 0 ? (
-              <div className="text-center py-16 text-muted">
-                <p className="text-4xl mb-3">📋</p>
-                <p className="font-semibold text-foreground">{isOwnProfile ? "You don't have any boards yet" : "No public boards yet"}</p>
-                <p className="text-sm mt-1">
-                  {isOwnProfile ? 'Save fonts to boards from any font page.' : 'This user hasn\'t created any public boards.'}
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 zgrid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2 sm:gap-4">
-                {boards.map(board => (
-                  <BoardCard
-                    key={board.id}
-                    board={board}
-                    username={username!}
-                    ownerAvatar={ownerProfile.avatar_url}
-                    selectionMode={selectionMode}
-                    isSelected={selectedBoards.has(board.id)}
-                    onToggleSelect={() => toggleBoardSelection(board.id)}
-                  />
-                ))}
-              </div>
-            )}
+            <SkeletonReveal loading={boardsLoading} skeleton={<BoardsGridSkeleton count={6} />}>
+              {boards.length === 0 ? (
+                <div className="text-center py-16 text-muted">
+                  <p className="text-4xl mb-3">📋</p>
+                  <p className="font-semibold text-foreground">{isOwnProfile ? "You don't have any boards yet" : "No public boards yet"}</p>
+                  <p className="text-sm mt-1">
+                    {isOwnProfile ? 'Save fonts to boards from any font page.' : 'This user hasn\'t created any public boards.'}
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 zgrid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2 sm:gap-4">
+                  {boards.map(board => (
+                    <BoardCard
+                      key={board.id}
+                      board={board}
+                      username={username!}
+                      ownerAvatar={ownerProfile.avatar_url}
+                      selectionMode={selectionMode}
+                      isSelected={selectedBoards.has(board.id)}
+                      onToggleSelect={() => toggleBoardSelection(board.id)}
+                    />
+                  ))}
+                </div>
+              )}
+            </SkeletonReveal>
           </>
         )}
 
@@ -413,36 +423,33 @@ export default function UserBoards() {
               </h2>
             </div>
 
-            {savedLoading ? (
-              <div className="flex justify-center py-16">
-                <div className="w-8 h-8 rounded-full border-2 border-foreground/10 border-t-foreground animate-spin" />
-              </div>
-            ) : savedBoardList.length === 0 ? (
-              <div className="text-center py-16 text-muted">
-                <p className="text-4xl mb-3">🔖</p>
-                <p className="font-semibold text-foreground">No saved boards yet</p>
-                <p className="text-sm mt-1">Browse other users' boards and save the ones you love.</p>
-                <Link to="/fonts" className="inline-block mt-4 text-sm font-semibold text-accent hover:underline">
-                  Discover fonts →
-                </Link>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-                {savedBoards.map((sb: any) => {
-                  const board: Board = sb.boards;
-                  const ownerUsername = sb.boards?.profiles?.username || '';
-                  if (!board) return null;
-                  return (
-                    <div key={sb.id} className="relative">
-                      <BoardCard
-                        board={board}
-                        username={ownerUsername}
-                        ownerAvatar={sb.boards?.profiles?.avatar_url}
-                        selectionMode={false}
-                        isSelected={false}
-                        onToggleSelect={() => { }}
-                      />
-                      {/* Owner attribution */}
+            <SkeletonReveal loading={savedLoading} skeleton={<BoardsGridSkeleton count={6} />}>
+              {savedBoardList.length === 0 ? (
+                <div className="text-center py-16 text-muted">
+                  <p className="text-4xl mb-3">🔖</p>
+                  <p className="font-semibold text-foreground">No saved boards yet</p>
+                  <p className="text-sm mt-1">Browse other users' boards and save the ones you love.</p>
+                  <Link to="/fonts" className="inline-block mt-4 text-sm font-semibold text-accent hover:underline">
+                    Discover fonts →
+                  </Link>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+                  {savedBoards.map((sb: any) => {
+                    const board: Board = sb.boards;
+                    const ownerUsername = sb.boards?.profiles?.username || '';
+                    if (!board) return null;
+                    return (
+                      <div key={sb.id} className="relative">
+                        <BoardCard
+                          board={board}
+                          username={ownerUsername}
+                          ownerAvatar={sb.boards?.profiles?.avatar_url}
+                          selectionMode={false}
+                          isSelected={false}
+                          onToggleSelect={() => { }}
+                        />
+                        {/* Owner attribution */}
                       <p className="text-[10px] text-muted mt-1 px-1">
                         by @{ownerUsername}
                       </p>
@@ -451,6 +458,7 @@ export default function UserBoards() {
                 })}
               </div>
             )}
+            </SkeletonReveal>
           </>
         )}
       </div>

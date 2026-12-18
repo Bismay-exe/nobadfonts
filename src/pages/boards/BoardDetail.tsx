@@ -15,6 +15,8 @@ import type { FontFilterParams } from '../../types/font';
 import { Masonry } from "masonic";
 import { useSavedBoards } from '../../hooks/useSavedBoards';
 import NotFound from '../NotFound';
+import { BoardDetailPageSkeleton, FontMasonrySkeleton } from '../../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../../components/ui/Skeleton';
 
 interface BoardOwner {
   id: string;
@@ -71,6 +73,7 @@ const username = rawUsername?.replace(/^@/, '');
   const [owner, setOwner] = useState<BoardOwner | null>(null);
   const [fonts, setFonts] = useState<BoardFont[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fontsLoading, setFontsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
@@ -138,12 +141,13 @@ const username = rawUsername?.replace(/^@/, '');
     if (!username || !boardSlug) return;
     const load = async () => {
       setLoading(true);
+      setFontsLoading(true);
       const { data: profileData } = await supabase
         .from('profiles')
         .select('id, full_name, username, avatar_url')
         .eq('username', username)
         .maybeSingle();
-      if (!profileData) { setNotFound(true); setLoading(false); return; }
+      if (!profileData) { setNotFound(true); setLoading(false); setFontsLoading(false); return; }
       setOwner(profileData as BoardOwner);
 
       const { data: boardData } = await supabase
@@ -152,14 +156,15 @@ const username = rawUsername?.replace(/^@/, '');
         .eq('user_id', profileData.id)
         .eq('slug', boardSlug)
         .maybeSingle();
-      if (!boardData) { setNotFound(true); setLoading(false); return; }
+      if (!boardData) { setNotFound(true); setLoading(false); setFontsLoading(false); return; }
       const b = boardData as Board;
 
       const viewerIsOwner = user?.id === profileData.id;
       if (b.visibility === 'private' && !viewerIsOwner) {
-        setNotFound(true); setLoading(false); return;
+        setNotFound(true); setLoading(false); setFontsLoading(false); return;
       }
       setBoard(b);
+      setLoading(false);
 
       const { data: bfData } = await supabase
         .from('board_fonts')
@@ -170,7 +175,7 @@ const username = rawUsername?.replace(/^@/, '');
         .eq('board_id', b.id)
         .order('position', { ascending: true });
       setFonts((bfData as unknown as BoardFont[]) || []);
-      setLoading(false);
+      setFontsLoading(false);
     };
     load();
   }, [username, boardSlug, user?.id]);
@@ -256,11 +261,7 @@ const username = rawUsername?.replace(/^@/, '');
                 width > 480 ? 2 : // Large Phones (Landscape)
                   1;  // Standard Mobile Phones
 
-  if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-8 h-8 rounded-full border-2 border-foreground/10 border-t-foreground animate-spin" />
-    </div>
-  );
+  if (loading) return <BoardDetailPageSkeleton />;
 
   if (notFound || !board || !owner) return <NotFound />;
 
@@ -479,37 +480,39 @@ const username = rawUsername?.replace(/^@/, '');
         </aside>
 
         <div className="w-full h-full pb-20">
-          {fonts.length === 0 ? (
-            <div className="text-center py-20 text-muted">
-              <p className="text-4xl mb-3">🎨</p>
-              <p className="font-medium text-foreground">This board is empty</p>
-              {isOwner && (
-                <p className="text-sm mt-1">
-                  <Link to="/fonts" className="text-foreground hover:underline">Browse fonts</Link> and save them to this board.
-                </p>
-              )}
-            </div>
-          ) : items.length > 0 ? (
-            <div className={`masonic-grid zselect-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
-              <Masonry
-                key={`masonry-grid-${deleteCount}`}
-                items={items}
-                itemKey={(data) => data.id}
-                columnCount={columns}
-                columnGutter={16}
-                itemHeightEstimate={280}
-                overscanBy={1}
-                render={MasonryCard}
-              />
-            </div>
-          ) : (
-            <div className="text-center py-20 text-muted/50">
-              <p className="text-xl mb-2">No fonts match your filters</p>
-              <button onClick={() => setFilters({ query: '', categories: [], sortBy: 'trending' })} className="text-foreground hover:underline text-sm font-medium cursor-pointer">
-                Clear all filters
-              </button>
-            </div>
-          )}
+          <SkeletonReveal loading={fontsLoading} skeleton={<FontMasonrySkeleton count={8} expanded={!globalExpanded} />}>
+            {fonts.length === 0 ? (
+              <div className="text-center py-20 text-muted">
+                <p className="text-4xl mb-3">🎨</p>
+                <p className="font-medium text-foreground">This board is empty</p>
+                {isOwner && (
+                  <p className="text-sm mt-1">
+                    <Link to="/fonts" className="text-foreground hover:underline">Browse fonts</Link> and save them to this board.
+                  </p>
+                )}
+              </div>
+            ) : items.length > 0 ? (
+              <div className={`masonic-grid zselect-none ${isBulkToggling ? 'is-bulk-toggling' : ''}`}>
+                <Masonry
+                  key={`masonry-grid-${deleteCount}`}
+                  items={items}
+                  itemKey={(data) => data.id}
+                  columnCount={columns}
+                  columnGutter={16}
+                  itemHeightEstimate={280}
+                  overscanBy={1}
+                  render={MasonryCard}
+                />
+              </div>
+            ) : (
+              <div className="text-center py-20 text-muted/50">
+                <p className="text-xl mb-2">No fonts match your filters</p>
+                <button onClick={() => setFilters({ query: '', categories: [], sortBy: 'trending' })} className="text-foreground hover:underline text-sm font-medium cursor-pointer">
+                  Clear all filters
+                </button>
+              </div>
+            )}
+          </SkeletonReveal>
         </div>
       </div>
     </div>

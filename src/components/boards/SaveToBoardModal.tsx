@@ -5,6 +5,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import type { Board } from '../../hooks/useBoards';
 import { Check, CheckCheck, Globe, Lock, Plus, X } from 'lucide-react';
 import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton, SkeletonReveal } from '../ui/Skeleton';
 
 interface SaveToBoardModalProps {
   fontId: string;
@@ -130,11 +131,17 @@ export default function SaveToBoardModal({ fontId, isOpen, onClose }: SaveToBoar
 
         {/* Board list */}
         <div className="max-h-[75dvh] overflow-y-auto px-5 py-3">
-          {loading ? (
-            <div className="flex justify-center py-8">
-              <div className="w-6 h-6 rounded-full border-2 border-foreground/15 border-t-foreground animate-spin" />
-            </div>
-          ) : boards.length === 0 ? (
+          <SkeletonReveal
+            loading={loading}
+            skeleton={
+              <div className="space-y-2 py-1">
+                {[1, 2, 3].map((i) => (
+                  <Skeleton key={i} rounded="2xl" className="h-12 w-full" />
+                ))}
+              </div>
+            }
+          >
+            {boards.length === 0 ? (
             <p className="text-sm text-center text-muted py-6">
               You don't have any boards yet.<br />Create one below to get started.
             </p>
@@ -187,6 +194,7 @@ export default function SaveToBoardModal({ fontId, isOpen, onClose }: SaveToBoar
               })}
             </ul>
           )}
+          </SkeletonReveal>
         </div>
 
         {/* Create new board */}

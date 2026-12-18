@@ -9,6 +9,8 @@ import { useWindowSize } from '../../hooks/useWindowSize';
 import type { Font, FontFilterParams } from '../../types/font';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMasonry, usePositioner, useResizeObserver } from "masonic";
+import { FontMasonrySkeleton } from '../shared/PageSkeletons';
+import { SkeletonReveal } from '../ui/Skeleton';
 
 const MasonryCard = ({ data, width }: { data: any; width: number }) => (
     <FontCard
@@ -187,26 +189,18 @@ export default function FontPicker({ isOpen, onClose, onSelect, activeSection }:
                                     </div>
                                 )}
 
-                                {loading ? (
-                                    <div className="gap-6"
-                                        style={{
-                                            columnWidth: 'clamp(320px, 20vw, 420px)',
-                                        }}
-                                    >
-                                        {[...Array(16)].map((_, i) => (
-                                            <div key={i} className="bg-zinc-900/60 mb-4 sm:mb-6 rounded-4xl border border-white/20 h-64 animate-pulse" />
-                                        ))}
-                                    </div>
-                                ) : fonts.length > 0 ? (
-                                    <>
-                                        <div ref={setGridContainerNode} className="w-full">
-                                            {gridWidth > 0 && masonryGrid}
-                                        </div>
-                                        <div ref={bottomRef} className="h-1 w-full" />
-                                    </>
-                                ) : (
-                                    <EmptyState />
-                                )}
+                                <SkeletonReveal loading={loading} skeleton={<FontMasonrySkeleton count={12} />}>
+                                    {fonts.length > 0 ? (
+                                        <>
+                                            <div ref={setGridContainerNode} className="w-full">
+                                                {gridWidth > 0 && masonryGrid}
+                                            </div>
+                                            <div ref={bottomRef} className="h-1 w-full" />
+                                        </>
+                                    ) : (
+                                        <EmptyState />
+                                    )}
+                                </SkeletonReveal>
                             </div>
                         </div>
 

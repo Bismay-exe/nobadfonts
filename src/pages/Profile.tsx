@@ -8,12 +8,11 @@ import { motion } from 'framer-motion';
 import ProfileHeader from '../components/profile/ProfileHeader';
 import SettingsForm from '../components/profile/SettingsForm';
 import SEO from '../components/shared/SEO';
-import LoadingState from '../components/shared/LoadingState';
-import { usePageReady } from '../components/transitions/PageTransition';
+import { ProfilePageSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 
 export default function Profile() {
     const { user, profile, loading, refreshProfile } = useAuth();
-    usePageReady(!loading);
     const [activeTab, setActiveTab] = useState<'favorites' | 'downloads' | 'settings' | 'analytics'>('favorites');
     const [isEditing, setIsEditing] = useState(false);
     const [requestLoading, setRequestLoading] = useState(false);
@@ -69,11 +68,11 @@ export default function Profile() {
         });
     }, []);
 
-    if (loading) return <LoadingState />;
+    if (loading) return <ProfilePageSkeleton />;
     if (!user) return <Navigate to="/auth" replace />;
 
     return (
-        <>
+        <SkeletonReveal loading={false} skeleton={<ProfilePageSkeleton />}>
             <div className="relative flex flex-col gap-4">
                 <SEO title="User Profile | NoBadFonts" noindex url="/@me" />
 
@@ -154,6 +153,6 @@ export default function Profile() {
                 }}
             />
 
-        </>
+        </SkeletonReveal>
     );
 }

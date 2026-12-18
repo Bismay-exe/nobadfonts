@@ -7,6 +7,7 @@ import { DocsPager } from '../../components/docs/DocsPager';
 import { DocsTableOfContents } from '../../components/docs/DocsTableOfContents';
 import { DocsNotFound } from './DocsNotFound';
 import { getDocItemBySlug, getPrevNextDoc } from '../../config/docsNav';
+import { Skeleton } from '../../components/ui/Skeleton';
 
 // Dynamically discover all MDX files in src/content/docs/
 const mdxModules = import.meta.glob<{
@@ -76,15 +77,12 @@ export const DocRenderer: React.FC<DocRendererProps> = ({ defaultSlug }) => {
 
   if (loading) {
     return (
-      <div className="animate-pulse space-y-4 py-8">
-        {[['w-1/4', 'h-4', 'mb-6'], ['w-3/4', 'h-8', 'mb-4'], ['w-full', 'h-4', ''], ['w-5/6', 'h-4', '']].map(([w, h, mb], i) => (
-          <div
-            key={i}
-            className={`${h} ${w} ${mb} rounded`}
-            style={{ backgroundColor: 'var(--color-card-background)' }}
-          />
-        ))}
-        <div className="h-32 rounded-xl mt-6" style={{ backgroundColor: 'var(--color-card-background)' }} />
+      <div className="space-y-4 py-8" aria-busy="true" aria-label="Loading documentation">
+        <Skeleton rounded="full" className="h-4 w-1/4 mb-6" />
+        <Skeleton rounded="xl" className="h-8 w-3/4 mb-4" />
+        <Skeleton rounded="full" className="h-4 w-full" />
+        <Skeleton rounded="full" className="h-4 w-5/6" />
+        <Skeleton rounded="xl" className="h-32 w-full mt-6" />
       </div>
     );
   }

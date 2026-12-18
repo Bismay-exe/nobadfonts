@@ -32,6 +32,7 @@ import {
   type CuratedBoardInput,
 } from '../../hooks/useCuratedBoards';
 import { useAdminControls } from '../../hooks/useAdminControls';
+import { CuratedBoardDetailPageSkeleton } from '../../components/shared/PageSkeletons';
 import { useAuth } from '../../contexts/AuthContext';
 import { useExpandedMode, useLayoutMode, useViewMode } from '../../hooks/useViewMode';
 import NotFound from '../NotFound';
@@ -463,11 +464,7 @@ export default function CuratedBoardDetail() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 rounded-full border-2 border-foreground/15 border-t-foreground animate-spin" />
-      </div>
-    );
+    return <CuratedBoardDetailPageSkeleton />;
   }
 
   if (notFound || !board) {
@@ -477,7 +474,7 @@ export default function CuratedBoardDetail() {
   const accentColor = board.accent_color || 'var(--color-foreground)';
 
   return (
-    <div className="min-h-screen pt-24 pb-28 bg-background text-foreground">
+    <div className="min-h-screen pt-24 pb-28 bg-background text-foreground skeleton-reveal-enter">
       <SEO
         title={`${board.title} — Curated Boards | NoBadFonts`}
         description={

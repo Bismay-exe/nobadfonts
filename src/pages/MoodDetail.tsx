@@ -17,6 +17,8 @@ import KawaiiFontCard from '../components/mood/KawaiiFontCard';
 import PixelFontCard from '../components/mood/PixelFontCard';
 import { Masonry } from 'masonic';
 import { useWindowSize } from '../hooks/useWindowSize';
+import { FontMasonrySkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 import { useViewMode } from '../hooks/useViewMode';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -241,46 +243,47 @@ export default function MoodDetail() {
 
             {/* Font grid */}
             <div className="px-1 sm:px-2 md:px-4 pt-4 pb-24 relative z-10">
-                {loading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 px-3">
-                        {[...Array(12)].map((_, i) => (
-                            <div
-                                key={i}
-                                className="rounded-3xl animate-pulse h-56"
-                                style={{ background: `${mood.accentColor}15` }}
-                            />
-                        ))}
-                    </div>
-                ) : fonts.length > 0 ? (
-                    <>
-                        <div className="masonic-grid">
-                            <Masonry
-                                items={items}
-                                itemKey={(data) => data.id}
-                                columnCount={columns}
-                                columnGutter={16}
-                                itemHeightEstimate={280}
-                                overscanBy={1}
-                                render={MasonryCard}
-                            />
+                <SkeletonReveal
+                    loading={loading}
+                    skeleton={
+                        <FontMasonrySkeleton
+                            count={12}
+                            className="px-3"
+                            cardStyle={{ backgroundColor: `${mood.accentColor}12`, borderColor: `${mood.accentColor}22` }}
+                        />
+                    }
+                >
+                    {fonts.length > 0 ? (
+                        <>
+                            <div className="masonic-grid">
+                                <Masonry
+                                    items={items}
+                                    itemKey={(data) => data.id}
+                                    columnCount={columns}
+                                    columnGutter={16}
+                                    itemHeightEstimate={280}
+                                    overscanBy={1}
+                                    render={MasonryCard}
+                                />
+                            </div>
+                            <div ref={infiniteRef} className="h-1 w-full" />
+                        </>
+                    ) : (
+                        <div className="text-center py-20">
+                            <p className="text-4xl mb-3">🔍</p>
+                            <p className="font-semibold" style={{ color: `rgb(${mood.cssVars['--mood-text']})` }}>
+                                No fonts found
+                            </p>
+                            <button
+                                onClick={() => { setSearchQuery(''); setActiveCategory(null); }}
+                                className="mt-3 text-sm underline cursor-pointer"
+                                style={{ color: mood.accentColor }}
+                            >
+                                Clear filters
+                            </button>
                         </div>
-                        <div ref={infiniteRef} className="h-1 w-full" />
-                    </>
-                ) : (
-                    <div className="text-center py-20">
-                        <p className="text-4xl mb-3">🔍</p>
-                        <p className="font-semibold" style={{ color: `rgb(${mood.cssVars['--mood-text']})` }}>
-                            No fonts found
-                        </p>
-                        <button
-                            onClick={() => { setSearchQuery(''); setActiveCategory(null); }}
-                            className="mt-3 text-sm underline cursor-pointer"
-                            style={{ color: mood.accentColor }}
-                        >
-                            Clear filters
-                        </button>
-                    </div>
-                )}
+                    )}
+                </SkeletonReveal>
             </div>
 
             {/* Back to moods */}

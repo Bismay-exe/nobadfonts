@@ -5,6 +5,7 @@ import type { Font, FontFilterParams } from '../../types/font';
 import FontCard from '../fonts/FontCard';
 import EmptyState from '../shared/EmptyState';
 import FontPairingFilters from '../fonts/FontPairingFilters';
+import { Skeleton, SkeletonReveal } from '../ui/Skeleton';
 
 interface FontPickerSidebarProps {
     isOpen: boolean;
@@ -72,31 +73,36 @@ export default function FontPickerSidebar({ isOpen, onClose, onSelect, activeSec
                                 </div>
                             )}
 
-                            {loading ? (
-                                <div className="columns-1 gap-0">
-                                    {[...Array(6)].map((_, i) => (
-                                        <div key={i} className="bg-card-background rounded-4xl h-48 animate-pulse border-2 border-border/20" />
-                                    ))}
-                                </div>
-                            ) : fonts.length > 0 ? (
-                                <div className="columns-1 gap-0">
-                                    {fonts.map((font) => (
-                                        <div key={font.id}>
-                                            <FontCard
-                                                font={font}
-                                                viewMode={viewMode}
-                                                disableLink={true}
-                                                onClick={(f) => {
-                                                    onSelect(f);
-                                                    onClose();
-                                                }}
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <EmptyState />
-                            )}
+                            <SkeletonReveal
+                                loading={loading}
+                                skeleton={
+                                    <div className="space-y-4 p-2">
+                                        {[1, 2, 3, 4, 5].map((i) => (
+                                            <Skeleton key={i} rounded="4xl" className="h-44 w-full" />
+                                        ))}
+                                    </div>
+                                }
+                            >
+                                {fonts.length > 0 ? (
+                                    <div className="columns-1 gap-0">
+                                        {fonts.map((font) => (
+                                            <div key={font.id}>
+                                                <FontCard
+                                                    font={font}
+                                                    viewMode={viewMode}
+                                                    disableLink={true}
+                                                    onClick={(f) => {
+                                                        onSelect(f);
+                                                        onClose();
+                                                    }}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <EmptyState />
+                                )}
+                            </SkeletonReveal>
                         </div>
                     </div>
                 </div>

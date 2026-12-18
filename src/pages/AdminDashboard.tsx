@@ -16,6 +16,8 @@ import ProcessingQueueTab from '../components/admin/ProcessingQueueTab';
 import ImageSyncTab from '../components/admin/ImageSyncTab';
 import SEO from '../components/shared/SEO';
 import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton, SkeletonReveal } from '../components/ui/Skeleton';
+import { AnalyticsSkeleton } from '../components/shared/PageSkeletons';
 
 type FontResearchRow = Database['public']['Tables']['font_research']['Row'];
 type FontSourceRow = Database['public']['Tables']['font_sources']['Row'];
@@ -495,11 +497,17 @@ export default function AdminDashboard() {
             </div>
 
             <div className="bg-card-background border-2 border-foreground/15 rounded-4xl px-4 md:px-8 pt-8 md:pt-8 pb-4 md:pb-8 min-h-[50vh]">
-                {loading ? (
-                    <div className="flex justify-center p-8">
-                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-foreground/15"></div>
-                    </div>
-                ) : (
+                <SkeletonReveal
+                    loading={loading}
+                    skeleton={
+                        <div className="space-y-4">
+                            <Skeleton rounded="full" className="h-7 w-56 mb-6" />
+                            {[1, 2, 3, 4].map((i) => (
+                                <Skeleton key={i} rounded="2xl" className="h-20 w-full" />
+                            ))}
+                        </div>
+                    }
+                >
                     <>
                         {activeTab === 'requests' && (
                             <div>
@@ -862,11 +870,7 @@ export default function AdminDashboard() {
                                     Analytics (Last 30 Days)
                                 </h2>
 
-                                {analyticsLoading && !downloadStats.length ? (
-                                    <div className="flex items-center justify-center py-20">
-                                        <div className="animate-spin rounded-full h-12 w-12 border-4 border-foreground/10 border-t-[var(--color-foreground)]"></div>
-                                    </div>
-                                ) : (
+                                <SkeletonReveal loading={analyticsLoading && !downloadStats.length} skeleton={<AnalyticsSkeleton />}>
                                     <>
                                         <AnalyticsSection
                                             title="Downloads Overview"
@@ -882,7 +886,7 @@ export default function AdminDashboard() {
                                             accentColor
                                         />
                                     </>
-                                )}
+                                </SkeletonReveal>
                             </div>
                         )}
 
@@ -1046,7 +1050,7 @@ export default function AdminDashboard() {
                             <ProcessingQueueTab onPendingCountChange={setPendingQueueCount} />
                         )}
                     </>
-                )}
+                </SkeletonReveal>
             </div>
         </div>
     );

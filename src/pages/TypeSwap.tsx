@@ -4,6 +4,7 @@ import SEO from '../components/shared/SEO';
 import { ChevronDown, RefreshCw } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton } from '../components/ui/Skeleton';
 
 interface TemplateFont {
     id: string;
@@ -521,8 +522,10 @@ function FontSelectorDropdown({
                             </div>
                             <div className="overflow-y-auto" style={{ maxHeight: '220px' }}>
                                 {loading ? (
-                                    <div className="flex justify-center py-6">
-                                        <div className="w-5 h-5 rounded-full border-2 border-foreground/10 border-t-[var(--color-foreground)] animate-spin" />
+                                    <div className="space-y-1.5 p-2">
+                                        {[1, 2, 3, 4].map((i) => (
+                                            <Skeleton key={i} rounded="xl" className="h-9 w-full" />
+                                        ))}
                                     </div>
                                 ) : fonts.map(font => (
                                     <button

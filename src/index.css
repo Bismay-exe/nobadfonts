@@ -211,6 +211,55 @@ body {
 }
 
 
+@layer base {
+
+  /* 1. Default Arrow (hotspot at top-left tip: 4 4) */
+  html,
+  body {
+    cursor: url('/cursors/default.png') 4 4, auto;
+  }
+
+  /* 2. Clickable Links & Buttons (hotspot at index fingertip: 10 2) */
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  select,
+  label[for] {
+    cursor: url('/cursors/pointer.png') 10 2, pointer;
+  }
+
+  /* 3. Text Inputs & Selectable Text (hotspot at center of I-beam: 16 16) */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: url('/cursors/text.png') 10 10, text !important;
+  }
+}
+
+.cursor-pointer {
+  cursor: url('/cursors/pointer.png') 10 2, pointer !important;
+}
+
+
+/* 4. Utility classes for draggable elements (hotspot at center palm: 16 16) */
+.cursor-grab {
+  cursor: url('/cursors/grab.png') 16 16, grab;
+}
+
+.cursor-grabbing,
+.cursor-grab:active {
+  cursor: url('/cursors/grabbing.png') 16 16, grabbing;
+}
+
+
+
 
 @font-face {
   font-family: "Baleron";
@@ -441,30 +490,76 @@ body,
 
 
 button {
-    &:active {
-        --tw-scale-x: 80%;
-        --tw-scale-y: 80%;
-        --tw-scale-z: 80%;
-        scale: var(--tw-scale-x) var(--tw-scale-y);
-        transition: all 300ms ease-in-out;
-    }
-}
-@property --tw-scale-x {
-    syntax: "*";
-    inherits: false;
-    initial-value: 1;
-}
-@property --tw-scale-y {
-    syntax: "*";
-    inherits: false;
-    initial-value: 1;
-}
-@property --tw-scale-z {
-    syntax: "*";
-    inherits: false;
-    initial-value: 1;
+  &:active {
+    --tw-scale-x: 80%;
+    --tw-scale-y: 80%;
+    --tw-scale-z: 80%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+    transition: all 300ms ease-in-out;
+  }
 }
 
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes skeleton-content-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-foreground) 7%, var(--color-card-background));
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-foreground) 6%, transparent) 50%,
+      transparent 100%);
+  animation: skeleton-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.skeleton-reveal-enter {
+  animation: skeleton-content-enter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 button {
   cursor: pointer;

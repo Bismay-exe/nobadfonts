@@ -1,6 +1,7 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { Skeleton } from '../ui/Skeleton';
 
 interface ProfileHeadingProps {
     onEditClick: () => void;
@@ -40,8 +41,11 @@ const formatCount = (count: number) => {
 
 export default memo(function ProfileHeading({ onEditClick, isEditing, fontsLiked = 0, boardsCount = 0, savedBoardsCount = 0 }: ProfileHeadingProps) {
     const { user, profile, signOut } = useAuth();
+    const [loadedAvatarUrl, setLoadedAvatarUrl] = useState<string | null>(null);
 
     if (!user) return null;
+    const avatarSrc = profile?.avatar_url || '/profile/profile.png';
+    const isAvatarLoaded = loadedAvatarUrl === avatarSrc;
 
     const extendedProfile = profile as typeof profile & {
         profession?: string;
@@ -136,14 +140,28 @@ export default memo(function ProfileHeading({ onEditClick, isEditing, fontsLiked
             <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center">
 
                 {/* Avatar */}
-                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-0.5 bg-foreground/50 shrink-0">
-                    <img src={profile?.avatar_url || '/profile/profile.png'} alt={profile?.full_name ? `${profile.full_name}'s avatar` : 'User profile avatar'} className="w-full h-full object-cover rounded-full" />
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-0.5 bg-foreground/50 shrink-0 overflow-hidden">
+                    <Skeleton
+                        rounded="full"
+                        className={`absolute inset-0.5 transition-opacity duration-300 pointer-events-none ${isAvatarLoaded ? 'opacity-0' : 'opacity-100'}`}
+                    />
+                    <img
+                        src={avatarSrc}
+                        alt={profile?.full_name ? `${profile.full_name}'s avatar` : 'User profile avatar'}
+                        onLoad={() => setLoadedAvatarUrl(avatarSrc)}
+                        onError={() => setLoadedAvatarUrl(avatarSrc)}
+                        className={`w-full h-full object-cover rounded-full transition-opacity duration-300 ${isAvatarLoaded ? 'opacity-100' : 'opacity-0'}`}
+                    />
                 </div>
 
                 {/* Name */}
-                <h1 className="mt-5 text-4xl sm:text-4xl lg:text-4xl font-medium tracking-[-0.045em] leading-none text-foreground/92">
-                    {profile?.full_name || 'User'}
-                </h1>
+                {profile ? (
+                    <h1 className="mt-5 text-4xl sm:text-4xl lg:text-4xl font-medium tracking-[-0.045em] leading-none text-foreground/92 skeleton-reveal-enter">
+                        {profile.full_name || 'User'}
+                    </h1>
+                ) : (
+                    <Skeleton rounded="full" className="mt-5 h-9 w-48" />
+                )}
 
                 {/* Stats */}
                 <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mt-4 font-light text-foreground/92">

@@ -7,6 +7,8 @@ import BoardCard from '../components/boards/BoardCard2';
 import type { Board } from '../hooks/useBoards';
 import { LayoutGrid, ArrowRight } from 'lucide-react';
 import NotFound from './NotFound';
+import { BoardsGridSkeleton, UserProfileHeaderSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 
 interface OtherUserProfile {
   id: string;
@@ -39,6 +41,7 @@ export default function UserProfile() {
   const [userProfile, setUserProfile] = useState<OtherUserProfile | null>(null);
   const [boards, setBoards] = useState<Board[]>([]);
   const [loading, setLoading] = useState(true);
+  const [boardsLoading, setBoardsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
   const isSelf = Boolean(user && profile?.username && username && profile.username.toLowerCase() === username.toLowerCase());
@@ -50,6 +53,7 @@ export default function UserProfile() {
 
     const loadProfileAndBoards = async () => {
       setLoading(true);
+      setBoardsLoading(true);
       setNotFound(false);
 
       try {
@@ -63,12 +67,14 @@ export default function UserProfile() {
           if (isMounted) {
             setNotFound(true);
             setLoading(false);
+            setBoardsLoading(false);
           }
           return;
         }
 
         if (isMounted) {
           setUserProfile(profileData as OtherUserProfile);
+          setLoading(false);
         }
 
         // Fetch public boards for this user
@@ -108,9 +114,15 @@ export default function UserProfile() {
         }
       } catch (err) {
         console.error('Error loading public profile:', err);
-        if (isMounted) setNotFound(true);
+        if (isMounted) {
+          setNotFound(true);
+          setLoading(false);
+        }
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+          setBoardsLoading(false);
+        }
       }
     };
 
@@ -128,8 +140,11 @@ export default function UserProfile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 rounded-full border-2 border-foreground/10 border-t-accent animate-spin" />
+      <div className="pt-24 min-h-screen bg-background">
+        <UserProfileHeaderSkeleton />
+        <div className="max-w-5xl mx-auto px-4 py-12">
+          <BoardsGridSkeleton count={4} />
+        </div>
       </div>
     );
   }
@@ -340,25 +355,27 @@ export default function UserProfile() {
           )}
         </div>
 
-        {boards.length === 0 ? (
-          <div className="py-16 text-center border border-dashed border-foreground/15 rounded-3xl">
-            <p className="text-4xl mb-3">📋</p>
-            <p className="text-base font-semibold text-foreground mb-1">No Public Boards Yet</p>
-            <p className="text-sm text-muted">@{userProfile.username} has not shared any font boards publicly.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {boards.slice(0, 8).map((board) => (
-              <BoardCard
-                key={board.id}
-                board={board}
-                username={userProfile.username}
-                ownerAvatarUrl={userProfile.avatar_url}
-                ownerName={userProfile.full_name}
-              />
-            ))}
-          </div>
-        )}
+        <SkeletonReveal loading={boardsLoading} skeleton={<BoardsGridSkeleton count={4} />}>
+          {boards.length === 0 ? (
+            <div className="py-16 text-center border border-dashed border-foreground/15 rounded-3xl">
+              <p className="text-4xl mb-3">📋</p>
+              <p className="text-base font-semibold text-foreground mb-1">No Public Boards Yet</p>
+              <p className="text-sm text-muted">@{userProfile.username} has not shared any font boards publicly.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {boards.slice(0, 8).map((board) => (
+                <BoardCard
+                  key={board.id}
+                  board={board}
+                  username={userProfile.username}
+                  ownerAvatarUrl={userProfile.avatar_url}
+                  ownerName={userProfile.full_name}
+                />
+              ))}
+            </div>
+          )}
+        </SkeletonReveal>
       </div>
     </div>
   );

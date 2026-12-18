@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, memo, useCallback } from 'react';
+import { Skeleton } from '../ui/Skeleton';
 
 const AUTO_CYCLE_INTERVAL = 4000;
 
@@ -16,6 +17,7 @@ export const PreviewAccordion = memo(function PreviewAccordion({
     const containerRef = useRef<HTMLDivElement>(null);
     const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
     const [aspectRatios, setAspectRatios] = useState<Record<string, number>>({});
+    const [loadedUrls, setLoadedUrls] = useState<Record<string, boolean>>({});
 
     const touchStartX = useRef<number | null>(null);
     const intervalRef = useRef<number | null>(null);
@@ -235,26 +237,38 @@ export const PreviewAccordion = memo(function PreviewAccordion({
                         `}
                     >
                         {shouldLoad && (
-                            <img
-                                src={img}
-                                alt={`Typography specimen preview image ${index + 1}`}
-                                loading={isActive ? 'eager' : 'lazy'}
-                                decoding="async"
-                                onLoad={(e) => {
-                                    const target = e.currentTarget;
-                                    if (target.naturalWidth && target.naturalHeight) {
-                                        const ratio = target.naturalWidth / target.naturalHeight;
-                                        setAspectRatios((prev) => {
-                                            if (prev[img] === ratio) return prev;
-                                            return { ...prev, [img]: ratio };
-                                        });
-                                    }
-                                }}
-                                className={`absolute inset-0 w-full h-full transition-all duration-100 ease-in-out ${
-                                    isActive ? 'object-cover object-center' : 'object-cover object-center'
-                                } ${images.length === 1 ? 'relative' : ''}`}
-                                draggable={false}
-                            />
+                            <>
+                                <Skeleton
+                                    rounded="3xl"
+                                    className={`absolute inset-0 w-full h-full transition-opacity duration-300 pointer-events-none ${
+                                        loadedUrls[img] ? 'opacity-0' : 'opacity-100'
+                                    }`}
+                                />
+                                <img
+                                    src={img}
+                                    alt={`Typography specimen preview image ${index + 1}`}
+                                    loading={isActive ? 'eager' : 'lazy'}
+                                    decoding="async"
+                                    onLoad={(e) => {
+                                        const target = e.currentTarget;
+                                        setLoadedUrls((prev) => (prev[img] ? prev : { ...prev, [img]: true }));
+                                        if (target.naturalWidth && target.naturalHeight) {
+                                            const ratio = target.naturalWidth / target.naturalHeight;
+                                            setAspectRatios((prev) => {
+                                                if (prev[img] === ratio) return prev;
+                                                return { ...prev, [img]: ratio };
+                                            });
+                                        }
+                                    }}
+                                    onError={() => {
+                                        setLoadedUrls((prev) => (prev[img] ? prev : { ...prev, [img]: true }));
+                                    }}
+                                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
+                                        loadedUrls[img] ? 'opacity-100' : 'opacity-0'
+                                    } ${images.length === 1 ? 'relative' : ''}`}
+                                    draggable={false}
+                                />
+                            </>
                         )}
 
                         {/* Overlay */}

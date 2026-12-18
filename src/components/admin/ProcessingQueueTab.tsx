@@ -8,6 +8,7 @@ import {
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Toast } from '@capacitor/toast';
 import { SmoothInput } from '../ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton, SkeletonReveal } from '../ui/Skeleton';
 
 export interface DownloadUrlItem {
     url: string;
@@ -310,11 +311,17 @@ export default function ProcessingQueueTab({ onPendingCountChange }: ProcessingQ
             </div>
 
             {/* Main Queue Table */}
-            {loading ? (
-                <div className="flex justify-center p-12">
-                    <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-foreground/30"></div>
-                </div>
-            ) : filteredItems.length === 0 ? (
+            <SkeletonReveal
+                loading={loading}
+                skeleton={
+                    <div className="space-y-2.5 py-2">
+                        {[1, 2, 3, 4, 5].map((i) => (
+                            <Skeleton key={i} rounded="2xl" className="h-14 w-full" />
+                        ))}
+                    </div>
+                }
+            >
+                {filteredItems.length === 0 ? (
                 <div className="text-center py-16 text-muted font-bold border-2 border-dashed border-border rounded-2xl">
                     <p className="text-base text-foreground font-bold">No queue items match your filter</p>
                     <p className="text-xs text-muted mt-1">Upload fonts on the /upload page with release ZIPs or 1001fonts URLs to see them here.</p>
@@ -521,6 +528,7 @@ export default function ProcessingQueueTab({ onPendingCountChange }: ProcessingQ
                     </table>
                 </div>
             )}
+            </SkeletonReveal>
         </div>
     );
 }

@@ -7,6 +7,7 @@ import CuratedBoardModal from '../../components/boards/CuratedBoardModal';
 import CuratedBoardPreviewModal from '../../components/boards/CuratedBoardPreviewModal';
 import { useCuratedBoards, type CuratedBoard, type CuratedBoardInput } from '../../hooks/useCuratedBoards';
 import { useAdminControls } from '../../hooks/useAdminControls';
+import { Skeleton, SkeletonReveal } from '../../components/ui/Skeleton';
 
 type StatusFilter = 'all' | 'published' | 'draft';
 
@@ -236,16 +237,21 @@ export default function CuratedBoards() {
           </div>
         )}
 
-        {loading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="h-96 rounded-2xl bg-card-background border border-foreground/8 animate-pulse"
-              />
-            ))}
-          </div>
-        ) : filteredBoards.length === 0 ? (
+        <SkeletonReveal
+          loading={loading}
+          skeleton={
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="rounded-2xl bg-card-background border border-foreground/8 p-5 space-y-4">
+                  <Skeleton rounded="2xl" className="h-64 w-full" />
+                  <Skeleton rounded="full" className="h-6 w-1/2" />
+                  <Skeleton rounded="full" className="h-4 w-3/4" />
+                </div>
+              ))}
+            </div>
+          }
+        >
+          {filteredBoards.length === 0 ? (
           <div className="py-20 text-center rounded-4xl border border-dashed border-foreground/15 bg-card-background/40 px-6">
             <p className="text-2xl font-inter-tight font-medium text-foreground mb-2">
               {hasActiveFilter ? 'No matching curated boards' : 'No curated boards published yet'}
@@ -302,6 +308,7 @@ export default function CuratedBoards() {
             ))}
           </div>
         )}
+        </SkeletonReveal>
       </div>
 
       {showAdminControls && (

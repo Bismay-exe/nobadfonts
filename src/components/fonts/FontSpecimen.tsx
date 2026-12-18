@@ -4,6 +4,7 @@ import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { Toast } from "@capacitor/toast";
 import Like from "../ui/LikeEffect";
 import SaveToBoardModal from "../boards/SaveToBoardModal";
+import { Skeleton } from "../ui/Skeleton";
 import { useAuth } from "../../contexts/AuthContext";
 import { useBag } from "../../contexts/BagContext";
 import { supabase } from "../../lib/supabase";
@@ -598,8 +599,16 @@ function FontSpecimen({
                     <Link
                         to={fontHref}
                         onClick={handleSpecimenNavigate}
-                        className="block w-full overflow-hidden px-4 sm:px-6 py-4 sm:py-6"
+                        className="relative block w-full overflow-hidden px-4 sm:px-6 py-4 sm:py-6"
                     >
+                        <div
+                            aria-hidden={isFontLoaded || hasFontFailed}
+                            className={`absolute inset-x-4 sm:inset-x-6 inset-y-4 sm:inset-y-6 flex items-center transition-opacity duration-300 pointer-events-none ${
+                                isFontLoaded || hasFontFailed ? "opacity-0" : "opacity-100"
+                            }`}
+                        >
+                            <Skeleton rounded="2xl" className="h-14 sm:h-20 md:h-24 w-3/4 max-w-3xl" />
+                        </div>
                         <div
                             className="text-foreground text-5xl sm:text-7xl md:text-8xl leading-[1.15] wrap-break-word transition-opacity duration-300"
                             style={{

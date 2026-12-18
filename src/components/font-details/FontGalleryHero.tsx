@@ -1,5 +1,6 @@
 import React from 'react';
 import { PreviewAccordion } from '../fonts/PreviewAccordion';
+import { Skeleton } from '../ui/Skeleton';
 import type { Font } from '../../types/font';
 
 interface FontGalleryHeroProps {
@@ -29,6 +30,14 @@ export default function FontGalleryHero({ font, isFontLoaded }: FontGalleryHeroP
                 </div>
             ) : (
                 <div className="relative w-full h-full min-h-[60vh] bg-card-background rounded-4xl flex items-center justify-center p-8">
+                    <div
+                        aria-hidden={isFontLoaded}
+                        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-400 pointer-events-none ${
+                            isFontLoaded ? 'opacity-0' : 'opacity-100'
+                        }`}
+                    >
+                        <Skeleton rounded="3xl" className="w-64 sm:w-96 h-20 sm:h-28" />
+                    </div>
                     <h2
                         style={{
                             fontFamily: isFontLoaded ? `font-${font.id}` : 'sans-serif',

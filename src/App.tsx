@@ -56,6 +56,7 @@ const About = React.lazy(() => import('./pages/About'));
 import CookieConsent from './components/layout/CookieConsent';
 import { useAuth } from './contexts/AuthContext';
 import { useLenis } from './hooks/useLenis';
+import { RouteShellSkeleton } from './components/shared/PageSkeletons';
 
 /**
  * OnboardingGuard — intercepts navigation for users who haven't completed onboarding.
@@ -145,11 +146,7 @@ function AppContent() {
             <ScrollRestoration location={displayLocation} />
             <BackHandler />
             <OnboardingGuard>
-              <Suspense fallback={
-                <div className="fixed inset-0 flex items-center justify-center bg-background z-50">
-                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-foreground/10"></div>
-                </div>
-              }>
+              <Suspense fallback={<RouteShellSkeleton />}>
                 <PageTransitionTracker />
                 <Routes
                   location={displayLocation}

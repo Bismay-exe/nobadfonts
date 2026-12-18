@@ -27,3 +27,14 @@ export function useWindowSize() {
 
     return windowSize;
 }
+
+export function getMasonryColumnCount(width: number): number {
+    return width > 3000 ? 7
+        : width > 2560 ? 6
+            : width > 1920 ? 5
+                : width > 1440 ? 4
+                    : width > 1024 ? 3
+                        : width > 768 ? 2
+                            : width > 480 ? 2
+                                : 1;
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Loader2, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { ShieldCheck, TriangleAlert } from 'lucide-react';
+import { Skeleton } from '../components/ui/Skeleton';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import ConsentScopeList from '../components/oauth/ConsentScopeList';
@@ -229,9 +230,19 @@ export default function OAuthConsent() {
     if (view.status === 'loading') {
         return (
             <Shell>
-                <div className="flex flex-col items-center gap-4 py-6 text-center">
-                    <Loader2 className="animate-spin text-muted" size={28} />
-                    <p className="font-space-mono text-sm text-muted">Checking the request…</p>
+                <div className="space-y-5 py-2" aria-busy="true" aria-label="Loading consent request">
+                    <div className="flex items-center gap-3">
+                        <Skeleton rounded="2xl" className="h-12 w-12 shrink-0" />
+                        <div className="space-y-2 flex-1">
+                            <Skeleton rounded="full" className="h-5 w-48" />
+                            <Skeleton rounded="full" className="h-3.5 w-32" />
+                        </div>
+                    </div>
+                    <Skeleton rounded="2xl" className="h-24 w-full" />
+                    <div className="flex gap-3 pt-2">
+                        <Skeleton rounded="xl" className="h-11 flex-1" />
+                        <Skeleton rounded="xl" className="h-11 flex-1" />
+                    </div>
                 </div>
             </Shell>
         );

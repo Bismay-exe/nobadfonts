@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Type, Image as ImageIcon } from 'lucide-react';
 import FontCard from '../fonts/FontCard';
+import { Skeleton, SkeletonReveal } from '../ui/Skeleton';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import type { Font } from '../../types/font';
 
 interface FontSimilarSectionProps {
     similarFonts: Font[];
+    loading?: boolean;
 }
 
-export default function FontSimilarSection({ similarFonts }: FontSimilarSectionProps) {
+export default function FontSimilarSection({ similarFonts, loading = false }: FontSimilarSectionProps) {
     const { user } = useAuth();
     const [viewMode, setViewMode] = useState<'font' | 'image'>('font');
     const [expandedFontId, setExpandedFontId] = useState<string | null>(null);
@@ -54,7 +56,7 @@ export default function FontSimilarSection({ similarFonts }: FontSimilarSectionP
         });
     }, []);
 
-    if (!similarFonts || similarFonts.length === 0) return null;
+    if (!loading && (!similarFonts || similarFonts.length === 0)) return null;
 
     return (
         <div className="space-y-8 pt-12 mt-12">
@@ -97,7 +99,20 @@ export default function FontSimilarSection({ similarFonts }: FontSimilarSectionP
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+            <SkeletonReveal
+                loading={loading}
+                skeleton={
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+                        {[1, 2, 3, 4].map((i) => (
+                            <div key={i} className="rounded-4xl bg-card-background/70 border border-foreground/6 p-5 space-y-4">
+                                <Skeleton rounded="3xl" className="h-52 w-full" />
+                                <Skeleton rounded="full" className="h-5 w-2/3" />
+                            </div>
+                        ))}
+                    </div>
+                }
+            >
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
                 {similarFonts.map((f) => (
                     <FontCard
                         key={f.id}
@@ -112,6 +127,7 @@ export default function FontSimilarSection({ similarFonts }: FontSimilarSectionP
                     />
                 ))}
             </div>
+            </SkeletonReveal>
         </div>
     );
 }

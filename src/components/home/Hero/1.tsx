@@ -218,7 +218,7 @@ const Hero = () => {
                                     {/* <button className="flex bg-foreground text-background border-border border-2 rounded-xl px-4 py-2 cursor-pointer">
                                         Back to home
                                     </button> */}
-                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

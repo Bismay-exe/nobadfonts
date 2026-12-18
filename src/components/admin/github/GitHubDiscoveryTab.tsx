@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Toast } from '@capacitor/toast';
 import { SmoothInput } from '../../ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton, SkeletonReveal } from '../../ui/Skeleton';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -183,7 +184,23 @@ function DiscoveryHealth({ onRunNow }: { onRunNow: () => Promise<void> }) {
     };
 
     if (loading) {
-        return <div className="flex items-center justify-center py-16"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-foreground/20" /></div>;
+        return (
+            <div className="space-y-6">
+                <div className="flex justify-between items-center">
+                    <div className="space-y-2">
+                        <Skeleton rounded="full" className="h-6 w-44" />
+                        <Skeleton rounded="full" className="h-4 w-64" />
+                    </div>
+                    <Skeleton rounded="xl" className="h-10 w-28" />
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {[1, 2, 3, 4].map((i) => (
+                        <Skeleton key={i} rounded="2xl" className="h-24 w-full" />
+                    ))}
+                </div>
+                <Skeleton rounded="2xl" className="h-40 w-full" />
+            </div>
+        );
     }
 
     return (
@@ -354,20 +371,28 @@ function CandidateQueue({ onSelectCandidate }: { onSelectCandidate: (c: FontCand
 
             <p className="text-sm text-muted">{filtered.length} candidate{filtered.length !== 1 ? 's' : ''}</p>
 
-            {loading ? (
-                <div className="flex items-center justify-center py-12"><div className="animate-spin rounded-full h-7 w-7 border-t-2 border-b-2 border-foreground/20" /></div>
-            ) : filtered.length === 0 ? (
-                <div className="text-center py-12 border-2 border-dashed border-foreground/10 rounded-2xl text-muted font-medium">No candidates match your filters</div>
-            ) : (
-                <div className="space-y-2">
-                    {filtered.map(c => (
-                        <motion.div key={c.id} whileHover={{ scale: 1.002 }} onClick={() => onSelectCandidate(c)}
-                            className="flex flex-wrap items-center gap-3 p-4 rounded-2xl border-2 border-foreground/8 bg-background hover:border-foreground/25 cursor-pointer transition-all">
-                            <div className="flex-1 min-w-0">
-                                <div className="font-bold text-foreground truncate">{c.family_name}</div>
-                                <div className="text-xs text-muted truncate flex items-center gap-1 mt-0.5">
-                                    <GitBranch size={10} />
-                                    {c.github_font_repositories?.full_name ?? 'Unknown repo'}
+            <SkeletonReveal
+                loading={loading}
+                skeleton={
+                    <div className="space-y-2">
+                        {[1, 2, 3, 4, 5].map((i) => (
+                            <Skeleton key={i} rounded="2xl" className="h-18 w-full" />
+                        ))}
+                    </div>
+                }
+            >
+                {filtered.length === 0 ? (
+                    <div className="text-center py-12 border-2 border-dashed border-foreground/10 rounded-2xl text-muted font-medium">No candidates match your filters</div>
+                ) : (
+                    <div className="space-y-2">
+                        {filtered.map(c => (
+                            <motion.div key={c.id} whileHover={{ scale: 1.002 }} onClick={() => onSelectCandidate(c)}
+                                className="flex flex-wrap items-center gap-3 p-4 rounded-2xl border-2 border-foreground/8 bg-background hover:border-foreground/25 cursor-pointer transition-all">
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-bold text-foreground truncate">{c.family_name}</div>
+                                    <div className="text-xs text-muted truncate flex items-center gap-1 mt-0.5">
+                                        <GitBranch size={10} />
+                                        {c.github_font_repositories?.full_name ?? 'Unknown repo'}
                                     {c.github_font_repositories?.stars_count ? (
                                         <span className="flex items-center gap-0.5 ml-1"><Star size={9} />{c.github_font_repositories.stars_count}</span>
                                     ) : null}
@@ -388,6 +413,7 @@ function CandidateQueue({ onSelectCandidate }: { onSelectCandidate: (c: FontCand
                     ))}
                 </div>
             )}
+            </SkeletonReveal>
         </div>
     );
 }

@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import SEO from '../../components/shared/SEO';
 import type { Board, BoardFont } from '../../hooks/useBoards';
 import NotFound from '../NotFound';
+import { BoardDetailPageSkeleton } from '../../components/shared/PageSkeletons';
 
 interface BoardOwner {
   id: string;
@@ -53,16 +54,12 @@ export default function BoardShare() {
     load();
   }, [shareToken]);
 
-  if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-8 h-8 rounded-full border-2 border-foreground/10 border-t-foreground animate-spin" />
-    </div>
-  );
+  if (loading) return <BoardDetailPageSkeleton />;
 
   if (notFound || !board) return <NotFound />;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background skeleton-reveal-enter">
       <SEO
         title={`${board.name} — Shared Board on NoBadFonts`}
         description={board.description || `A curated font board shared via NoBadFonts.`}

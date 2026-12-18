@@ -5,6 +5,7 @@ import SEO from '../components/shared/SEO';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Share2, Plus, X, ChevronDown } from 'lucide-react';
 import { SmoothInput } from '../components/ui/skiper-ui/SmoothCarpetInput';
+import { Skeleton } from '../components/ui/Skeleton';
 
 interface PlaygroundFont {
     id: string;
@@ -284,8 +285,10 @@ export default function FontPlayground() {
                                             </div>
                                             <div className="overflow-y-auto" style={{ maxHeight: '240px' }}>
                                                 {fontsLoading ? (
-                                                    <div className="flex justify-center py-6">
-                                                        <div className="w-5 h-5 rounded-full border-2 border-foreground/10 border-t-foreground animate-spin" />
+                                                    <div className="space-y-1.5 p-2">
+                                                        {[1, 2, 3, 4].map((i) => (
+                                                            <Skeleton key={i} rounded="xl" className="h-9 w-full" />
+                                                        ))}
                                                     </div>
                                                 ) : filteredFonts.map(font => (
                                                     <button

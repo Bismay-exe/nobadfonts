@@ -5,6 +5,8 @@ import Filters from '../fonts/Filters';
 import type { Font, FontFilterParams } from '../../types/font';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import { useExpandedMode } from '../../hooks/useViewMode';
+import { FontMasonrySkeleton } from '../shared/PageSkeletons';
+import { SkeletonReveal } from '../ui/Skeleton';
 
 interface FontGridProps {
     fonts: Font[];
@@ -86,23 +88,11 @@ export default function FontGrid({ fonts, emptyMessage = "No fonts found.", load
         , [filteredFonts, viewMode, customText, expandedFontId, globalExpanded, bulkToggleVersion]);
 
     if (loading) {
-        return (
-            <div className="masonic-grid">
-                <div className="gap-6"
-                    style={{
-                        columnWidth: 'clamp(320px, 20vw, 420px)',
-                    }}
-                >
-                    {[...Array(16)].map((_, i) => (
-                        <div key={i} className="bg-card-background/60 mb-4 sm:mb-6 rounded-4xl zborder border-foreground/20 h-64 animate-pulse" />
-                    ))}
-                </div>
-            </div>
-        );
+        return <FontMasonrySkeleton count={12} expanded={globalExpanded} />;
     }
 
     return (
-        <>
+        <SkeletonReveal loading={false} skeleton={<FontMasonrySkeleton count={12} expanded={globalExpanded} />}>
             <aside className="w-full shrink-0 transition-all duration-300 ease-in-out">
                 <Filters
                     filters={filters}
@@ -134,6 +124,6 @@ export default function FontGrid({ fonts, emptyMessage = "No fonts found.", load
                     />
                 </div>
             )}
-        </>
+        </SkeletonReveal>
     );
 }

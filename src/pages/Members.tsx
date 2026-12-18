@@ -7,6 +7,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { CustomLock } from '../components/ui/CustomIcons';
 import SEO from '../components/shared/SEO';
+import { MembersPageSkeleton } from '../components/shared/PageSkeletons';
+import { SkeletonReveal } from '../components/ui/Skeleton';
 
 type Profile = Database['public']['Tables']['profiles']['Row'] & {
     font_count?: number;
@@ -115,13 +117,10 @@ export default function Members() {
         );
     }
 
-    if (loading) return (
-        <div className="pt-24 flex justify-center items-center min-h-[50vh]">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-foreground"></div>
-        </div>
-    );
+    if (loading) return <MembersPageSkeleton />;
 
     return (
+        <SkeletonReveal loading={false} skeleton={<MembersPageSkeleton />}>
         <div className="pt-24 mx-auto">
             <SEO
                 title="Members & Typeface Designers Directory"
@@ -219,6 +218,7 @@ export default function Members() {
                 </div>
             )}
         </div>
+        </SkeletonReveal>
     );
 }
 
