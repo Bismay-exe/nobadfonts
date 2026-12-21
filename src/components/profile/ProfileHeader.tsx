@@ -126,6 +126,20 @@ export default memo(function ProfileHeading({ onEditClick, isEditing, fontsLiked
 
     return (
         <div className={`${!isEditing ? '' : 'zhidden'} relative z-10 w-full min-h-screen flex flex-col items-center justify-between px-6 pt-24 pb-10 md:pb-18 sm:px-10 lg:px-16`}>
+
+            <div className={`absolute left-0 top-0 righ-0 w-full zrounded-t-4xl overflow-hidden -z-1`}>
+                <img src="/public/gradients/sky.png" alt="" className='w-full min-h-[50vh] max- h-screen zh-full object-cover zobject-top' />
+                <div className="absolute inset-0 w-full h-full backdrop-blur-md mask-[linear-gradient(to_bottom,transparent_0%,black_70%,black_100%)] bg-linear-to-b from-transparent zvia-background/70 to-background" />
+                {/* <div className="absolute inset-0 w-full h-full backdrop-blur-3xl mask-[linear-gradient(to_bottom,transparent_0%,black_70%,black_100%)]"
+                    style={{
+                        backgroundImage: `
+                            url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://w3.org"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="2.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.04"/%3E%3C/svg%3E'), 
+                            linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-background) 70%, transparent), var(--color-background))
+                        `
+                    }}
+                /> */}
+            </div>
+
             <div className='@container w-full flex justify-center items-center'>
                 {profile?.username && (
                     <p className={`${extendedProfile?.profession ? 'mt-1' : 'mt-4'} flex items-center gap-0.5 font-inter-tight text-center text-[6cqw] font-medium tracking-tightz text-foreground`}>
@@ -254,7 +268,7 @@ export default memo(function ProfileHeading({ onEditClick, isEditing, fontsLiked
                     )}
 
                     {/* Connected Apps */}
-                    <div className="flex flex-col justify-center gap-1 mt-6">
+                    <div className="hidden zflex flex-col justify-center gap-1 mt-6">
                         <Link to="/settings/connected-apps" className="flex items-center rounded-xl bg-card-background border border-border/50 p-1">
                             <div className="flex -space-x-3">
                                 {CONNECTED_APPS.map((app) => (
