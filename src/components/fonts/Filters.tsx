@@ -228,10 +228,10 @@ export const Filters = React.memo(
         return (
             <div
                 aria-hidden={!dockVisible}
-                className={`fixed bottom-8 inset-x-4 md:bottom-8 lg:bottom-8 lg:inset-auto lg:left-1/2 lg:-translate-x-1/2 flex flex-col-reverse items-center z-50 font-inter-tight transition-all duration-300 ease-out ${
+                className={`fixed bottom-8 inset-x-4 md:bottom-8 lg:bottom-8 lg:inset-auto lg:left-1/2 lg:-translate-x-1/2 flex flex-col-reverse items-center z-50 font-inter-tight transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     dockVisible
                         ? "opacity-100 translate-y-0 visible"
-                        : "opacity-0 translate-y-4 invisible pointer-events-none"
+                        : "opacity-0 translate-y-24 invisible pointer-events-none"
                 }`}
             >
                 {/* Main Filter Dock */}

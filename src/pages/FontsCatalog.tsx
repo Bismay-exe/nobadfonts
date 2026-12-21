@@ -110,13 +110,17 @@ export default function FontsCatalog({
 }: FontsCatalogProps = {}) {
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
+    const rawQuery = searchParams.get('query') || '';
+    const rawCategories = searchParams.get('categories') || '';
+    const rawSortBy = (searchParams.get('sortBy') as FontFilterParams['sortBy']) || 'trending';
+
     const filters = useMemo<FontFilterParams>(() => {
         return {
-            query: searchParams.get('query') || '',
-            categories: searchParams.get('categories') ? searchParams.get('categories')!.split(',').filter(Boolean) : [],
-            sortBy: (searchParams.get('sortBy') as any) || 'trending',
+            query: rawQuery,
+            categories: rawCategories ? rawCategories.split(',').filter(Boolean) : [],
+            sortBy: rawSortBy,
         };
-    }, [searchParams]);
+    }, [rawQuery, rawCategories, rawSortBy]);
 
     const handleFiltersChange = useCallback((nextFilters: FontFilterParams) => {
         const params = new URLSearchParams();
