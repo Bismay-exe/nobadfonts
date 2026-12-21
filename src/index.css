@@ -243,6 +243,10 @@ body {
   }
 }
 
+.cursor-text {
+  cursor: url('/cursors/text.png') 10 10, text !important;
+}
+
 .cursor-pointer {
   cursor: url('/cursors/pointer.png') 10 2, pointer !important;
 }
@@ -250,12 +254,12 @@ body {
 
 /* 4. Utility classes for draggable elements (hotspot at center palm: 16 16) */
 .cursor-grab {
-  cursor: url('/cursors/grab.png') 16 16, grab;
+  cursor: url('/cursors/grab.png') 16 16, grab !important;
 }
 
 .cursor-grabbing,
 .cursor-grab:active {
-  cursor: url('/cursors/grabbing.png') 16 16, grabbing;
+  cursor: url('/cursors/grabbing.png') 16 16, grabbing !important;
 }
 
 
